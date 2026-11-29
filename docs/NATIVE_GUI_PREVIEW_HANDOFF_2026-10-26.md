@@ -1,5 +1,16 @@
 # J2534Diag native CAN Listener GUI preview — October 26, 2026
 
+## November29,2026 Eastern — R32 Mode06 report milestone complete
+
+Current scoped offline product **R32/663290dd2ce0e282e93c594081500e726bce6ab4**. [Twenty-step record, failures, exact package and remaining limits](R32_MODE06_REPORT_2026-11-29.md). Separate schema1 .mode6.json exports raw support bitmaps, source-specific results/request outcomes and provenance from a consistent revision snapshot. New Export/Open Mode06 buttons; offline source/MID/search/raw-details viewer has no manager/transport. Save cancel/failure retains evidence; unsaved close/replacement prompts before disconnect. Existing scalar CSV format/viewer unchanged.
+
+First run46325604216/job141543546594 **FAILURE — application detail selection** after product compile/43model/16UI passes. Exact preserved first-R32 witness confirmed selected18/details1 while raw18 remained intact. Corrected event boundary: run46325890261/job141544455721 SUCCESS,11 scoped remaining UI checks;43+16 prior passes reused. Two builds of distinct source artifacts, no duplicate full/history/provider tests. Actual screenshots/logs inspected. Zero provider handles; no owner/vehicle repeat, transmission or merge. No all-green accounting.
+
+Exact ZIP1937172bytes SHA2561315afd6a9535c1d8c5a183ad71ce65b2eb0f91f400e31e039fb14b230323672, EXEc2d4f7568dc1a34eef03700b90d696fb0be87d38345bc1c11ed88895c058e860; Library libfile_b890fa9cfbdc8191abcdb648183d17d7. All9payloadhashes/source/run/CRC pass. Combined failed/corrected/local evidence libfile_456f5af55a6481918de313a2b0438ac2. **Preserved on master5114717e0b92f602ce81aaf677e6b971cb09f4ae**, exact script tree/remote bytes verified; --keep3 retains R30/R31/R32.
+
+R30 remains owner-PC fallback; R31 scoped discovery baseline retained. Example-Synthetic-Mode06.mode6.json is40 synthetic records for optional offline review; no install/launch/scan required to close acceptance. No installed-SRX support/TID/calibration or scalar-accuracy claim. PR29 open/Draft/unmerged; this remains Part4 Analyze J2534Diag, separate from other SRX software tracks. Historical pending entries below do not reopen completed gates.
+
+
 ## November 28, 2026 Eastern — R31 discovery software milestone complete
 
 Current scoped offline product **R31/251ea31474de339e754f9057c070e8fe375e365e**: [thirty-step acceptance, exact bytes and remaining limits](R31_MODE06_DISCOVERY_2026-11-28.md). One focused Windows gate46170048742/job141056183223 passed102 model/production UI checks with zero provider handles. Availability pages/continuation and result requests are isolated by responder; only advertised implemented enabled monitors queried; one bounded snapshot per start. Negative/missing/malformed support is not a zero. Actual rendered UI inspected. Earlier R30/R29/R28 results reused, no vehicle/owner repeat.

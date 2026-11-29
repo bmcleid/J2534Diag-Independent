@@ -4,7 +4,7 @@
  <Reference Include="J2534Diag"><HintPath>..\..\bin\Release\J2534Diag.exe</HintPath></Reference>
  <Reference Include="J2534-Sharp"><HintPath>..\..\bin\Release\J2534-Sharp.dll</HintPath></Reference>
  <Reference Include="Newtonsoft.Json"><HintPath>..\..\bin\Release\Newtonsoft.Json.dll</HintPath></Reference>
- <Compile Include="Mode6ReportTests.cs"/><Compile Include="ReportUiTests.cs"/>
+ <Compile Include="Mode6ReportTests.cs"/><Compile Include="ReportUiTests.cs"/><Compile Include="ReportUiRecovery.cs"/>
  <Content Include="Example-Synthetic-Session.csv"><Link>Example-Synthetic-Session.csv</Link><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content></ItemGroup>
  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets"/>
 </Project>

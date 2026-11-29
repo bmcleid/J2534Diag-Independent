@@ -21,6 +21,7 @@ public static class ReportUiTests
     {
         try
         {
+            if(args.Length>1 && args[1]=="--resume-detail")return ReportUiRecovery.Run(args[0]);
             string directory=args[0];var sample=Mode6ReportTests.Run(directory);Application.EnableVisualStyles();Control.CheckForIllegalCrossThreadCalls=true;
             using(var main=new MainForm())
             {

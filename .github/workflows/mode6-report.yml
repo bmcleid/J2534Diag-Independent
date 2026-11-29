@@ -14,6 +14,7 @@ concurrency:
   cancel-in-progress: true
 permissions:
   contents: read
+  actions: read
 jobs:
   focused:
     if: "contains(github.event.head_commit.message, '[mode6-report]')"
@@ -40,6 +41,31 @@ jobs:
             }
           }
           'RegisteredProviders=0;Physical=False' | Set-Content diagnostics/preflight.txt
+      - uses: actions/download-artifact@v4
+        if: "contains(github.event.head_commit.message, '[report-detail-fix]')"
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46325604216
+          name: J2534Diag-R32-failed-gate-runtime
+          path: baseline
+      - uses: actions/download-artifact@v4
+        if: "contains(github.event.head_commit.message, '[report-detail-fix]')"
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46325604216
+          name: J2534Diag-R32-report-evidence
+          path: baseline-evidence
+      - name: Reproduce exact first-R32 selection defect without rebuilding baseline
+        if: "contains(github.event.head_commit.message, '[report-detail-fix]')"
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ((Get-FileHash baseline/J2534Diag.exe -Algorithm SHA256).Hash -ne '354792512ef88a1f03e559c36cefba6dd262145e99139cc6b816da7dd2c94e3b') { throw 'Wrong baseline' }
+          $csc = Join-Path (Split-Path (Get-Command msbuild.exe).Source) 'Roslyn/csc.exe'
+          & $csc /nologo /out:diagnostics/DetailSelectionWitness.exe /r:System.Windows.Forms.dll /r:System.Core.dll Tests/mode6-report/DetailSelectionWitness.cs
+          if ($LASTEXITCODE -ne 0) { throw 'Witness compile failed' }
+          & diagnostics/DetailSelectionWitness.exe (Resolve-Path baseline/J2534Diag.exe).Path (Resolve-Path baseline-evidence/Example-Synthetic-Mode06.mode6.json).Path 2>&1 | Tee-Object diagnostics/detail-witness.log
+          if ($LASTEXITCODE -ne 0) { throw 'Defect witness did not reproduce' }
       - name: Build R32 and focused report harness
         shell: pwsh
         run: |
@@ -57,7 +83,9 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           $hash = (Get-FileHash bin/Release/J2534Diag.exe -Algorithm SHA256).Hash
-          $p = Start-Process Tests/mode6-report/bin/Release/ReportUiTests.exe -ArgumentList @((Join-Path $pwd diagnostics)) -PassThru -RedirectStandardOutput diagnostics/focused.log -RedirectStandardError diagnostics/focused-error.log
+          $arguments = @((Join-Path $pwd diagnostics))
+          if ('${{ contains(github.event.head_commit.message, '[report-detail-fix]') }}' -eq 'true') { $arguments += '--resume-detail' }
+          $p = Start-Process Tests/mode6-report/bin/Release/ReportUiTests.exe -ArgumentList $arguments -PassThru -RedirectStandardOutput diagnostics/focused.log -RedirectStandardError diagnostics/focused-error.log
           if (-not $p.WaitForExit(120000)) { Stop-Process -Id $p.Id -Force; throw 'Focused gate exceeded two minutes' }
           Get-Content diagnostics/focused.log
           Get-Content diagnostics/focused-error.log

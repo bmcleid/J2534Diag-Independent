@@ -35,7 +35,7 @@ namespace J2534Diag
             open.Click+=(sender,e)=>{using(var dialog=new OpenFileDialog{Filter="Mode06 report (*.mode6.json)|*.mode6.json|JSON files (*.json)|*.json",CheckFileExists=true,Multiselect=false})
             {if(dialog.ShowDialog(this)!=DialogResult.OK)return;try{LoadReport(dialog.FileName);}catch(Exception error){MessageBox.Show(this,"Could not open report: "+error.Message,"Mode06 report",MessageBoxButtons.OK,MessageBoxIcon.Error);}}};
             _sources.SelectedIndexChanged+=(sender,e)=>RefreshRows();_monitors.SelectedIndexChanged+=(sender,e)=>RefreshRows();_find.TextChanged+=(sender,e)=>RefreshRows();
-            _grid.SelectionChanged+=(sender,e)=>ShowDetails();
+            _grid.CurrentCellChanged+=(sender,e)=>ShowDetails();
         }
         internal void LoadReport(string path)
         {
@@ -75,7 +75,7 @@ namespace J2534Diag
         private static string Hex(byte? value)=>value.HasValue?"0x"+value.Value.ToString("X2"):"";
         private void ShowDetails()
         {
-            int id;if(_file==null || _grid.CurrentRow==null || !int.TryParse(Convert.ToString(_grid.CurrentRow.Cells[0].Value),out id)){_detail.Clear();return;}
+            int id;if(_loading || _file==null || _grid.CurrentRow==null || !int.TryParse(Convert.ToString(_grid.CurrentRow.Cells[0].Value),out id) || id<1 || id>_file.Document.Rows.Count){_detail.Clear();return;}
             var row=_file.Document.Rows[id-1];
             _detail.Text="Source record "+row.Sequence+"\r\n"+row.SearchText+"\r\nRaw application payload / request frame: "+row.PayloadHex+
                 "\r\nSaved claims only. No pass/fail diagnosis, supported TID or vehicle calibration is inferred.";

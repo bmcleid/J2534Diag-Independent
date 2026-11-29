@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
+using System.Globalization;
 using System.Threading;
 
 namespace J2534Diag
@@ -55,6 +56,50 @@ namespace J2534Diag
         private string _status = "Undiscovered";
         private int _requests;
         private int _ignored;
+        private readonly List<Mode6ReportRow> _evidence = new List<Mode6ReportRow>();
+        private readonly string _sessionId = Guid.NewGuid().ToString();
+        private readonly string _startedUtc = DateTime.UtcNow.ToString("O", CultureInfo.InvariantCulture);
+        private readonly string _exeSha = BuildIdentity.ExecutableSha256();
+        private string _connectionContext = "Unspecified", _vin = "";
+        private long _revision, _discardedEvidence;
+        private int _evidenceBudget;
+        public long EvidenceRevision { get { lock (_sync) return _revision; } }
+        public void ConfigureReportContext(string connectionContext, string vin)
+        { lock (_sync) { if (_started != 0) throw new InvalidOperationException("Configure before Start."); _connectionContext=connectionContext??""; _vin=vin??""; } }
+        private void Record(string kind, uint? source=null, byte? monitor=null, byte[] payload=null,
+            string detail="", uint? bitmap=null, Mode6Result result=null)
+        {
+            // Called only while holding the session lock; snapshots and protocol state share one boundary.
+            _revision++;
+            string raw=payload==null?"":BitConverter.ToString(payload.Take(4095).ToArray()).Replace("-","");
+            string note=(detail??"");if(note.Length>1024)note=note.Substring(0,1024);
+            // Conservative JSON budget (including worst-case escaped detail); keep every snapshot exportable.
+            int cost=raw.Length+note.Length*6+512;
+            if (_evidence.Count >= 3500 || _evidenceBudget+cost>4*1024*1024) { _discardedEvidence++; return; }
+            _evidenceBudget+=cost;
+            _evidence.Add(new Mode6ReportRow { Sequence=_evidence.Count+1,
+                Utc=DateTime.UtcNow.ToString("O",CultureInfo.InvariantCulture), Event=kind, Source=source,
+                MonitorId=monitor, PayloadHex=raw,
+                Detail=note, Bitmap=bitmap,
+                TestId=result?.TestId, ScalingId=result?.UnitsAndScalingId, RawValue=result?.RawValue,
+                RawMinimum=result?.RawMinimum, RawMaximum=result?.RawMaximum });
+        }
+        public Mode6ReportDocument CaptureReport()
+        {
+            lock (_sync)
+            {
+                var document=new Mode6ReportDocument { SessionId=_sessionId,StartedUtc=_startedUtc,
+                    SnapshotUtc=DateTime.UtcNow.ToString("O",CultureInfo.InvariantCulture),ExporterBuild=BuildIdentity.Release,
+                    ExporterCommit=BuildIdentity.SourceCommit,ExporterExeSha256=_exeSha,ConnectionContext=_connectionContext,
+                    Vin=_vin,ExtendedCan=_extended,SessionStatus=_status,Revision=_revision,DiscardedEvents=_discardedEvidence,
+                    Rows=_evidence.Select(r=>r.Copy()).ToList() };
+                foreach(var source in _peers.Keys.OrderBy(id=>id))
+                    for(int mid=0xA2;mid<=0xA9;mid++) document.Rows.Add(new Mode6ReportRow {
+                        Sequence=document.Rows.Count+1,Utc=document.SnapshotUtc,Event="Support",Source=source,
+                        MonitorId=(byte)mid,Detail=SupportFor(source,(byte)mid).ToString() });
+                return document;
+            }
+        }
         public const int MaximumRequests = 128;
         public const int MaximumMilliseconds = 30000;
         public const int ResponseWindowMilliseconds = 300;
@@ -72,8 +117,8 @@ namespace J2534Diag
                 { Source = p.Key, Status = p.Value.Status, Availability = new Dictionary<byte, uint>(p.Value.Pages) }).ToArray(); }
         }
         private void Notify() { Changed?.Invoke(); }
-        private void SetStatus(string value) { lock (_sync) _status = value; Notify(); }
-        public void Stop() { lock (_sync) { _stopped = true; _pending = null; _status = "Stopped — prior support/results retained"; } Notify(); }
+        private void SetStatus(string value) { lock (_sync) { _status = value; Record("Status",detail:value); } Notify(); }
+        public void Stop() { lock (_sync) { _stopped = true; _pending = null; _status = "Stopped — prior support/results retained"; Record("Status",detail:_status); } Notify(); }
         public static bool TryBitmap(byte[] payload, out byte page, out uint bitmap)
         {
             page = 0; bitmap = 0;
@@ -116,12 +161,13 @@ namespace J2534Diag
                 var pending = _pending;
                 if (_stopped || !ValidSource(source) || pending == null ||
                     (pending.ResponseSource.HasValue && pending.ResponseSource != source) || _answered.Contains(source))
-                { _ignored++; return false; }
+                { _ignored++; Record("IgnoredResponse", ValidSource(source)?(uint?)source:null, _pending?.MonitorId, payload, "Rejected source/request/format/duplicate; source=0x"+source.ToString("X")); return false; }
                 Peer peer;
                 bool known = _peers.TryGetValue(source, out peer);
                 if (payload != null && payload.Length == 3 && payload[0] == 0x7F && payload[1] == 6)
                 {
-                    if (!known) { if (_peers.Count >= 16) { _ignored++; return false; } peer = new Peer(); _peers.Add(source, peer); }
+                    if (!known) { if (_peers.Count >= 16) { _ignored++; Record("IgnoredResponse", ValidSource(source)?(uint?)source:null, _pending?.MonitorId, payload, "Rejected source/request/format/duplicate; source=0x"+source.ToString("X")); return false; } peer = new Peer(); _peers.Add(source, peer); }
+                    Record("NegativeResponse",source,pending.MonitorId,payload,"NRC 0x"+payload[2].ToString("X2"));
                     peer.Status = "Negative response NRC 0x" + payload[2].ToString("X2") + " — support/result unverified";
                     if (payload[2] != 0x78) { peer.Failures[pending.MonitorId] = peer.Status; _answered.Add(source); }
                 }
@@ -129,8 +175,9 @@ namespace J2534Diag
                 {
                     byte page; uint bits;
                     if (!TryBitmap(payload, out page, out bits) || page != pending.MonitorId)
-                    { _ignored++; return false; }
-                    if (!known) { if (_peers.Count >= 16) { _ignored++; return false; } peer = new Peer(); _peers.Add(source, peer); }
+                    { _ignored++; Record("IgnoredResponse", ValidSource(source)?(uint?)source:null, _pending?.MonitorId, payload, "Rejected source/request/format/duplicate; source=0x"+source.ToString("X")); return false; }
+                    if (!known) { if (_peers.Count >= 16) { _ignored++; Record("IgnoredResponse", ValidSource(source)?(uint?)source:null, _pending?.MonitorId, payload, "Rejected source/request/format/duplicate; source=0x"+source.ToString("X")); return false; } peer = new Peer(); _peers.Add(source, peer); }
+                    Record("Availability",source,page,payload,bitmap:bits);
                     peer.Pages[page] = bits;
                     peer.Failures.Remove(page);
                     peer.Status = "Advertised bitmap 0x" + page.ToString("X2") + "=" + bits.ToString("X8");
@@ -140,7 +187,8 @@ namespace J2534Diag
                 {
                     if (!known || SupportFor(source, pending.MonitorId) != Mode6SupportState.Advertised ||
                         !Mode6Response.TryRead(payload, out results) || results.Any(r => r.MonitorId != pending.MonitorId))
-                    { _ignored++; return false; }
+                    { _ignored++; Record("IgnoredResponse", ValidSource(source)?(uint?)source:null, _pending?.MonitorId, payload, "Rejected source/request/format/duplicate; source=0x"+source.ToString("X")); return false; }
+                    foreach(var record in results) Record("Result",source,record.MonitorId,payload,"Observed; interpretation unverified",result:record);
                     peer.Status = "Result received MID 0x" + pending.MonitorId.ToString("X2") + "; interpretation unverified";
                     _answered.Add(source);
                 }
@@ -156,24 +204,29 @@ namespace J2534Diag
             {
                 if (_stopped || _requests >= MaximumRequests || _milliseconds() - _start >= MaximumMilliseconds) return false;
                 _pending = request; _answered.Clear(); _requests++;
+                Record("Request",request.ResponseSource,request.MonitorId,request.ToCanFrame(_extended),"Scheduled; not proof of provider/vehicle delivery");
             }
             try
             {
-                send(request);
+                try { send(request); }
+                catch(Exception error) { lock(_sync) Record("SendFailure",request.ResponseSource,request.MonitorId,detail:error.GetType().Name+": "+error.Message); throw; }
                 if (wait(ResponseWindowMilliseconds, cancellation)) cancellation.ThrowIfCancellationRequested();
                 cancellation.ThrowIfCancellationRequested();
                 lock (_sync)
                 {
                     Peer peer;
+                    if (!request.ResponseSource.HasValue && _peers.Count==0) Record("NoResponse",monitor:0,detail:"No discovery responder; support unknown");
                     if (!request.ResponseSource.HasValue)
                         foreach (var item in _peers.Where(p => !_answered.Contains(p.Key)))
                         {
+                            Record("NoResponse",item.Key,0,detail:"No final discovery response");
                             item.Value.Status = "No final discovery response — support unverified";
                             item.Value.Failures[0] = item.Value.Status;
                         }
                     if (request.ResponseSource.HasValue && !_answered.Contains(request.ResponseSource.Value) &&
                         _peers.TryGetValue(request.ResponseSource.Value, out peer))
                     {
+                        Record("NoResponse",request.ResponseSource,request.MonitorId,detail:"Response window ended without final reply");
                         peer.Status = "No response MID 0x" + request.MonitorId.ToString("X2") + " — unverified";
                         peer.Failures[request.MonitorId] = peer.Status;
                     }
@@ -219,6 +272,7 @@ namespace J2534Diag
                     "Snapshot finished — last observed results; SRX interpretation unverified");
             }
             catch (OperationCanceledException) { SetStatus("Cancelled — prior support/results retained"); }
+            catch (Exception error) { SetStatus("Worker error — "+error.GetType().Name+": "+error.Message); throw; }
             finally { lock (_sync) { _pending = null; _stopped = true; } }
         }
     }

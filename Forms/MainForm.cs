@@ -178,6 +178,9 @@ namespace J2534Diag
                     ". Close the active diagnostic session before exiting."));
                 return;
             }
+            // Mode06 cancellation/save failure must keep the app and connection alive.
+            if (misfireForm != null && !misfireForm.ConfirmMode6ReportBeforeClose())
+            { e.Cancel = true; return; }
             try
             {
                 if (fuelTrimForm != null)

@@ -26,6 +26,12 @@ namespace J2534Diag
         private int _generation;
         private int _activeGeneration;
         private Mode6DiscoverySession _mode6Session;
+        private long _savedMode6Revision;
+        private readonly Button _exportMode6 = new Button { Text="Export Mode06 report...", AutoSize=true };
+        private readonly Button _openMode6 = new Button { Text="Open Mode06 report...", AutoSize=true };
+        private Func<string> _chooseMode6Path;
+        private Action<string,Mode6ReportDocument> _writeMode6 = Mode6ReportFile.Write;
+        private Func<DialogResult> _confirmMode6;
         private Action<byte[]> _sendMode6;
         private Func<int, CancellationToken, bool> _waitMode6;
         private bool _extendedMode6;
@@ -49,11 +55,18 @@ namespace J2534Diag
             _details = new ToolTip(components);
             _sendMode6 = frame => j2534Manager.SendDiagnosticMessage(frame);
             _waitMode6 = (milliseconds, token) => token.WaitHandle.WaitOne(milliseconds);
+            _chooseMode6Path = () => { using(var dialog=new SaveFileDialog { Filter="Mode06 report (*.mode6.json)|*.mode6.json",
+                DefaultExt="mode6.json",AddExtension=true,OverwritePrompt=true,FileName="J2534Diag-Mode06-"+DateTime.Now.ToString("yyyyMMdd-HHmmss")+".mode6.json" })
+                return dialog.ShowDialog(this)==DialogResult.OK?dialog.FileName:null; };
+            _confirmMode6 = () => MessageBox.Show(this,"Save the unexported Mode06 evidence before replacing this session or closing?",
+                "Mode06 evidence",MessageBoxButtons.YesNoCancel,MessageBoxIcon.Question);
+            _exportMode6.Click += (sender,e) => ExportMode6Report();
+            _openMode6.Click += (sender,e) => { using(var review=new Mode6ReportReviewForm())review.ShowDialog(this); };
 
             var bar = new FlowLayoutPanel { Dock = DockStyle.Top, AutoSize = true, WrapContents = true };
             bar.Controls.Add(new Label { AutoSize = true,
                 Text = "Mode06 advertised support ≠ diagnosis • GM labels unverified • not live counters" });
-            bar.Controls.Add(_sourceSelect); bar.Controls.Add(_status);
+            bar.Controls.Add(_sourceSelect); bar.Controls.Add(_exportMode6); bar.Controls.Add(_openMode6); bar.Controls.Add(_status);
             // Put the toolbar in its own measured row; a sibling Fill panel can
             // otherwise consume the entire embedded form and hide docked controls.
             tlpRight.Controls.Remove(flpMisfires);
@@ -91,6 +104,7 @@ namespace J2534Diag
             // This screen transmits Mode $06 requests; never start in capture-only mode.
             if (j2534Manager.CaptureOnlyMode) return;
             if (j2534Manager.Channel == null || j2534Manager.Channel.IsDisposed) return;
+            if (!ConfirmMode6ReportBeforeClose()) return;
             if (!j2534Manager.ReceiveGate.TryAcquire(ReceiveOwner))
             {
                 Debug.WriteLine("Misfire monitor cannot start; receiver owned by " + j2534Manager.ReceiveGate.CurrentOwner);
@@ -160,12 +174,34 @@ namespace J2534Diag
             int generation = _activeGeneration;
             _extendedMode6 = j2534Manager.BitMode == BitType.BITS_29;
             var session = new Mode6DiscoverySession(_extendedMode6);
+            session.ConfigureReportContext("J2534-Sharp managed CAN "+(_extendedMode6?"29-bit":"11-bit")+"; recorded application selection",j2534Manager.Vin);
             _mode6Session = session;
+            _savedMode6Revision = 0;
             _lastFailure = null;
             _observed.Clear(); _sourceSelect.Items.Clear(); RefreshObservedValues();
             lock (_frameSync) { _isoTpParser.Reset(); _acceptFrames = true; }
             session.Changed += () => Post(generation, RefreshDiscovery);
             session.Results += (source, records) => Post(generation, () => ApplyResults(source, records));
+        }
+        internal bool ExportMode6Report()
+        {
+            if (_mode6Session == null || _mode6Session.EvidenceRevision==0) { _status.Text="No Mode06 session evidence to export"; return false; }
+            try
+            {
+                string path=_chooseMode6Path();if(string.IsNullOrEmpty(path))return false;
+                var session=_mode6Session;var snapshot=session.CaptureReport();
+                _writeMode6(path,snapshot);
+                if(ReferenceEquals(session,_mode6Session))_savedMode6Revision=snapshot.Revision;
+                _status.Text="Mode06 report saved — "+snapshot.Rows.Count+" evidence records";
+                return true;
+            }
+            catch(Exception error){_status.Text="Mode06 save failed — evidence retained: "+error.Message;return false;}
+        }
+        internal bool ConfirmMode6ReportBeforeClose()
+        {
+            if(_mode6Session==null || _mode6Session.EvidenceRevision==_savedMode6Revision)return true;
+            var choice=_confirmMode6();
+            return choice==DialogResult.No || (choice==DialogResult.Yes && ExportMode6Report());
         }
         private void RunMode6Polling(CancellationToken token, int generation)
         {

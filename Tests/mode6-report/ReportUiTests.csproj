@@ -1,0 +1,10 @@
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+ <PropertyGroup><OutputType>Exe</OutputType><TargetFrameworkVersion>v4.8.1</TargetFrameworkVersion><AssemblyName>ReportUiTests</AssemblyName><OutputPath>bin\Release\</OutputPath><Prefer32Bit>false</Prefer32Bit><LangVersion>7.3</LangVersion></PropertyGroup>
+ <ItemGroup><Reference Include="System"/><Reference Include="System.Core"/><Reference Include="System.Data"/><Reference Include="System.Drawing"/><Reference Include="System.Windows.Forms"/>
+ <Reference Include="J2534Diag"><HintPath>..\..\bin\Release\J2534Diag.exe</HintPath></Reference>
+ <Reference Include="J2534-Sharp"><HintPath>..\..\bin\Release\J2534-Sharp.dll</HintPath></Reference>
+ <Reference Include="Newtonsoft.Json"><HintPath>..\..\bin\Release\Newtonsoft.Json.dll</HintPath></Reference>
+ <Compile Include="Mode6ReportTests.cs"/><Compile Include="ReportUiTests.cs"/>
+ <Content Include="Example-Synthetic-Session.csv"><Link>Example-Synthetic-Session.csv</Link><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content></ItemGroup>
+ <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets"/>
+</Project>

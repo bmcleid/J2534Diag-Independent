@@ -68,6 +68,14 @@ namespace J2534Diag
             double value;
             return _values.TryGetValue(pid, out value) ? (double?)value : null;
         }
+        // A disabled prerequisite must not produce a new history point from its cached value.
+        public bool TryBank(int bank, ISet<byte> enabled, out double throttle, out double rpm, out double total)
+        {
+            throttle = rpm = total = 0;
+            if (enabled == null || (bank != 1 && bank != 2) || !enabled.Contains(0x11) || !enabled.Contains(0x0C) ||
+                !enabled.Contains(bank == 1 ? (byte)6 : (byte)8) || !enabled.Contains(bank == 1 ? (byte)7 : (byte)9)) return false;
+            return TryBank(bank, out throttle, out rpm, out total);
+        }
         public bool TryBank(int bank, out double throttle, out double rpm, out double total)
         {
             throttle = rpm = total = 0;

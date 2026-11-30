@@ -63,6 +63,7 @@ namespace J2534Diag
         private Func<bool> _saveUnsavedReport;
         private Action _beforeCloseExport;
         private bool _layoutBusy;
+        private Func<long> _timestamp = Stopwatch.GetTimestamp; // Same monotonic clock in production; deterministic offline seam.
         public bool BatchMode { get; private set; } = false;
 
         public FuelTrimForm(J2534Manager j2534Manager)
@@ -109,10 +110,10 @@ namespace J2534Diag
             {
                 if (_cts != null && _cts.IsCancellationRequested)
                 {
-                    _sessionReport.Stop(Stopwatch.GetTimestamp(), DateTime.UtcNow, _sessionReport.SessionState);
+                    _sessionReport.Stop(_timestamp(), DateTime.UtcNow, _sessionReport.SessionState);
                     _samples.Clear();
                 }
-                _sessionReport.Refresh(Stopwatch.GetTimestamp(), DateTime.UtcNow);
+                _sessionReport.Refresh(_timestamp(), DateTime.UtcNow);
                 UpdateSessionHealth();
                 RefreshFuelDisplay(false);
             };
@@ -215,7 +216,7 @@ namespace J2534Diag
         internal void ExportSessionTo(string path)
         {
             _beforeCloseExport?.Invoke();
-            _sessionReport.Refresh(Stopwatch.GetTimestamp(), DateTime.UtcNow);
+            _sessionReport.Refresh(_timestamp(), DateTime.UtcNow);
             _sessionReport.Export(path, BuildIdentity.Description + " / " + BuildIdentity.SourceCommit,
                 BuildIdentity.ExecutableSha256(), j2534Manager.LastDisconnectOutcome);
             UpdateSessionHealth();
@@ -428,7 +429,7 @@ namespace J2534Diag
                 return;
             }
             if (input.Protocol == "Mode01") _pollReplyGate?.Observe(input.Pid);
-            long received = Stopwatch.GetTimestamp();
+            long received = _timestamp();
             if (!IsHandleCreated || IsDisposed || Disposing)
             {
                 _sessionReport.Account(FuelTrimEvidenceCounter.UnavailableUiDiscarded);
@@ -497,7 +498,7 @@ namespace J2534Diag
                 }
                 if (!_samples.Update(input.SourceKey, input.Pid, value, queued.Item2))
                 { _sessionReport.Account(FuelTrimEvidenceCounter.DecodeOrStateRejected); continue; }
-                if (!_sessionReport.Observe(input.SourceKey, input.Pid, value, queued.Item2, DateTime.UtcNow, Stopwatch.GetTimestamp()))
+                if (!_sessionReport.Observe(input.SourceKey, input.Pid, value, queued.Item2, DateTime.UtcNow, _timestamp()))
                     _sessionReport.Account(FuelTrimEvidenceCounter.ReportObservationRejected);
                 if (!_responseSource.Items.Contains(input.SourceKey))
                 {
@@ -533,7 +534,7 @@ namespace J2534Diag
 
         private void RefreshFuelDisplay(bool recordHistory)
         {
-            var snapshot = _samples.Snapshot(_responseSource.SelectedItem as string, Stopwatch.GetTimestamp());
+            var snapshot = _samples.Snapshot(_responseSource.SelectedItem as string, _timestamp());
             foreach (var definition in ObdPids)
             {
                 PidDisplayControl control;
@@ -547,10 +548,11 @@ namespace J2534Diag
             }
             if (recordHistory)
             {
+                var enabled = new HashSet<byte>(ObdPids.Where(p => p.Enabled).Select(p => p.Pid));
                 for (int bank = 1; bank <= 2; bank++)
                 {
                     double throttle, rpm, total;
-                    if (!snapshot.TryBank(bank, out throttle, out rpm, out total)) continue;
+                    if (!snapshot.TryBank(bank, enabled, out throttle, out rpm, out total)) continue;
                     int tBin = Math.Min((int)(throttle / 10.0), ThrottleBins - 1);
                     int rBin = Math.Min((int)(rpm / 500.0), RpmBins - 1);
                     (bank == 1 ? trimGridBank1 : trimGridBank2)[tBin, rBin] = total;
@@ -701,7 +703,7 @@ namespace J2534Diag
         public void StopListening()
         {
             if (!_ownsReceiveChannel) return;
-            _sessionReport.Stop(Stopwatch.GetTimestamp(), DateTime.UtcNow, "StopListening requested");
+            _sessionReport.Stop(_timestamp(), DateTime.UtcNow, "StopListening requested");
             Interlocked.Increment(ref _displayGeneration);
             DiscardPendingSamples(FuelTrimEvidenceCounter.InactiveOrGenerationDiscarded);
             _samples.Clear();

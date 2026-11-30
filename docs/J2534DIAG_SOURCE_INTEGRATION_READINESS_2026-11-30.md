@@ -150,3 +150,10 @@ This resolves the technical documentation conflict in a reviewable proposal. Rem
 |20|Ready for an integration decision; no merge/build/vehicle action taken.|
 
 Publication receipts follow after successful synchronization. The prospective tree was an unreferenced local Git object, not a merged branch or accepted executable.
+
+
+## Publication/readback receipts
+
+Owner preparation commit0117302e790120bb0c4fdc3c95697ab8c520f971: report, full JSON, unapplied resolution patch, portable audit helper and current handoff read back byte-for-byte. Shared registry6f73d4ea1ac0fdde6d46cedd0173589a13f4753a and cross-track7870f1319b38bcafdeba13ed16a4d79856c83708 read back with exact result entry. Shared Index same identitylibfile_e6eb5452640c8191baf62dbcbb1cc5ed guarded307→308 replacement succeeded, identity metadata applied and closure entry read back. Earlier306 attempt was rejected before mutation on concurrent version conflict; refreshed307 retained newer Vgate/OneApp records. No unrelated content overwritten.
+
+Portable pinned audit independently rerun locally: exact resolved tree reproduced, source/config/resources/project/test input and preservation checks PASS. Proposed document patch applies cleanly in a separate index; report links and git diff whitespace checks PASS. Remote master remainsdb741f8, runtime source unchanged; latest runtime Actions gate remains46336497073 with no new closeout run. All29PRs remain Draft/open/unmerged. This closes the twenty preparation steps, not the separately unauthorized integration/merge or vehicle qualification.

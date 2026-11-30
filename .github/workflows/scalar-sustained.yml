@@ -1,0 +1,115 @@
+name: Focused sustained scalar review
+on:
+  push:
+    paths:
+      - 'Forms/FuelTrimForm.cs'
+      - 'Services/FuelTrimSampleState.cs'
+      - 'Tests/scalar-sustained/**'
+      - '.github/workflows/scalar-sustained.yml'
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  focused:
+    if: "contains(github.event.head_commit.message, '[scalar-sustained]')"
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: microsoft/setup-msbuild@v2
+      - uses: NuGet/setup-nuget@v2
+      - name: Offline provider preflight
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force diagnostics | Out-Null
+          foreach ($view in @([Microsoft.Win32.RegistryView]::Registry64,[Microsoft.Win32.RegistryView]::Registry32)) {
+            foreach ($hive in @([Microsoft.Win32.RegistryHive]::LocalMachine,[Microsoft.Win32.RegistryHive]::CurrentUser)) {
+              $root = [Microsoft.Win32.RegistryKey]::OpenBaseKey($hive,$view)
+              try {
+                foreach ($name in @('SOFTWARE\PassThruSupport.04.04','SOFTWARE\PassThruSupport.05.00')) {
+                  $key = $root.OpenSubKey($name)
+                  if ($key) { try { if ($key.GetSubKeyNames().Count -ne 0) { throw 'Registered provider found' } } finally { $key.Dispose() } }
+                }
+              } finally { $root.Dispose() }
+            }
+          }
+          'RegisteredProviders=0;Physical=False' | Set-Content diagnostics/preflight.txt
+      - name: Exact accepted R32 disabled-history witness before candidate build
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          git fetch origin 5114717e0b92f602ce81aaf677e6b971cb09f4ae --depth=1
+          if ($LASTEXITCODE -ne 0) { throw 'Baseline fetch failed' }
+          python -c "import subprocess,pathlib; pathlib.Path('diagnostics/R32-original.zip').write_bytes(subprocess.check_output(['git','show','FETCH_HEAD:preserved-builds/j2534diag/vR32/J2534Diag-R32-Windows.zip']))"
+          if ((Get-FileHash diagnostics/R32-original.zip -Algorithm SHA256).Hash -ne '1315afd6a9535c1d8c5a183ad71ce65b2eb0f91f400e31e039fb14b230323672') { throw 'Wrong baseline package' }
+          Expand-Archive diagnostics/R32-original.zip baseline
+          if ((Get-FileHash baseline/J2534Diag.exe -Algorithm SHA256).Hash -ne 'c2d4f7568dc1a34eef03700b90d696fb0be87d38345bc1c11ed88895c058e860') { throw 'Wrong baseline executable' }
+          $csc = Join-Path (Split-Path (Get-Command msbuild.exe).Source) 'Roslyn/csc.exe'
+          & $csc /nologo /out:diagnostics/DisabledWitness.exe /r:System.Windows.Forms.dll /r:System.Core.dll Tests/scalar-sustained/DisabledWitness.cs
+          if ($LASTEXITCODE -ne 0) { throw 'Witness compile failed' }
+          & diagnostics/DisabledWitness.exe (Resolve-Path baseline/J2534Diag.exe).Path 2>&1 | Tee-Object diagnostics/r32-disabled-witness.log
+          if ($LASTEXITCODE -ne 0) { throw 'Baseline defect not reproduced; do not build candidate' }
+      - name: Build corrected product and narrow harness
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          nuget restore J2534Diag.sln -NonInteractive
+          if ($LASTEXITCODE -ne 0) { throw 'Restore failed' }
+          $identity = Get-Content Services/BuildIdentity.cs -Raw
+          $identity.Replace('SourceCommit = "workspace"',('SourceCommit = "'+$env:GITHUB_SHA+'"')) | Set-Content Services/BuildIdentity.cs -Encoding UTF8
+          & msbuild.exe J2534Diag.sln /p:Configuration=Release '/p:Platform=Any CPU' /verbosity:minimal 2>&1 | Tee-Object diagnostics/build.log
+          if ($LASTEXITCODE -ne 0) { throw 'Product build failed' }
+          & msbuild.exe Tests/scalar-sustained/SustainedUi.csproj /p:Configuration=Release /verbosity:minimal 2>&1 | Tee-Object diagnostics/harness-build.log
+          if ($LASTEXITCODE -ne 0) { throw 'Harness build failed' }
+      - name: New sustained production processing and CSV checks with zero handles
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $hash = (Get-FileHash bin/Release/J2534Diag.exe -Algorithm SHA256).Hash
+          $p = Start-Process Tests/scalar-sustained/bin/Release/SustainedUi.exe -ArgumentList @((Join-Path $pwd diagnostics)) -PassThru -RedirectStandardOutput diagnostics/focused.log -RedirectStandardError diagnostics/focused-error.log
+          if (-not $p.WaitForExit(120000)) { Stop-Process -Id $p.Id -Force; throw 'Focused gate exceeded two minutes' }
+          Get-Content diagnostics/focused.log
+          Get-Content diagnostics/focused-error.log
+          if ($p.ExitCode -ne 0) { throw "Focused acceptance failed $($p.ExitCode)" }
+          if ((Get-FileHash bin/Release/J2534Diag.exe -Algorithm SHA256).Hash -ne $hash) { throw 'Tested executable mutated' }
+      - name: Package exact tested R33 product
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          @('J2534Diag R33 - enabled Fuel Trims chart prerequisites',
+            'Disabled channels cannot create new dependent chart points from cached readings.',
+            'Existing observed history and saved observations remain preserved.',
+            'Five-minute logical-time offline fixture is not physical throughput or SRX accuracy qualification.',
+            'Included Mode06 example is the unchanged synthetic R32 report; exporter metadata correctly remains R32.',
+            'Keep R30 owner-PC fallback and accepted R32 separately. No new vehicle scan required.',
+            "SourceCommit=$env:GITHUB_SHA") | Set-Content bin/Release/R33_README.txt
+          Copy-Item baseline/Example-Synthetic-Mode06.mode6.json bin/Release/Example-Synthetic-Mode06.mode6.json
+          $out = (Resolve-Path bin/Release).Path
+          $hashes = Get-ChildItem $out -File | Sort-Object Name | ForEach-Object { (Get-FileHash $_.FullName -Algorithm SHA256).Hash+'  '+$_.Name }
+          @('Release=R33',"SourceCommit=$env:GITHUB_SHA","WorkflowRun=$env:GITHUB_RUN_ID",'FocusedScalar=PASS','Physical=False','ProviderHandles=0','Vehicle=UNVERIFIED','PayloadSHA256:') + $hashes | Set-Content bin/Release/ENGINEERING_PREVIEW_MANIFEST.txt
+          New-Item -ItemType Directory -Force deliverables | Out-Null
+          Compress-Archive bin/Release/* deliverables/J2534Diag-R33-Windows.zip
+          "ExecutableSHA256=$((Get-FileHash bin/Release/J2534Diag.exe -Algorithm SHA256).Hash)" | Set-Content diagnostics/package.txt
+          "PackageSHA256=$((Get-FileHash deliverables/J2534Diag-R33-Windows.zip -Algorithm SHA256).Hash)" | Add-Content diagnostics/package.txt
+          Copy-Item bin/Release/ENGINEERING_PREVIEW_MANIFEST.txt diagnostics/runtime-manifest.txt
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: J2534Diag-R33-Windows
+          path: deliverables/J2534Diag-R33-Windows.zip
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: J2534Diag-R33-failed-runtime
+          path: bin/Release/**
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: J2534Diag-R33-scalar-evidence
+          path: diagnostics/**
+          retention-days: 30

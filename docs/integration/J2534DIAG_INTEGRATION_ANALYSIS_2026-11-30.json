@@ -1,0 +1,1559 @@
+{
+  "tip": "9b9ca636fa7b0f9793f83831d94610641517320e",
+  "master": "db741f8ab03d6a1057f33e3f770dde3fd29c9574",
+  "accepted": "666e60440f4b5e7954ff7f15d0dcb421f0485d5e",
+  "common_ancestor": "d8cca62ebc86c059c9b2c062655123a597380a59",
+  "divergence": "15\t357",
+  "merge_exit": 1,
+  "prospective_conflicted_tree": "21f7baca3d48cfcccf1d1f6326e5de7698ecbf2b",
+  "runtime_config_assets_differ_from_accepted": [],
+  "project_item_count": 73,
+  "compile_item_count": 59,
+  "missing_project_items": [],
+  "duplicate_project_items": [],
+  "unlisted_non_test_cs": [],
+  "preserved_master_entries": 8,
+  "preserved_all_unchanged": true,
+  "prs": [
+    {
+      "number": 1,
+      "title": "CAN capture v2: timestamped full-snapshot CSV and legacy import",
+      "head_ref": "feature/can-capture-v2",
+      "head": "d5391e40e15d2a5029ee6169f0cff008b0fc01d1",
+      "base_ref": "dev/independent-baseline",
+      "base": "551bf2b5114420d4b2a1804bd9152995a3115836",
+      "merge_base": "e85d4db4c354901e4ae0eb30e6fe9d339816a58b",
+      "base_is_ancestor": false,
+      "head_is_in_preview": false,
+      "changed_files": [
+        ".github/workflows/windows-baseline.yml",
+        "AGENTS.md",
+        "Forms/CanListenerForm.cs",
+        "J2534Diag.csproj",
+        "Services/CanCaptureCsv.cs",
+        "Tests/CanCaptureCsvTests.cs",
+        "Tests/CanCaptureCsvTests.csproj",
+        "docs/CAN_CAPTURE_V2.md"
+      ],
+      "categories": {
+        "automation": 1,
+        "documentation": 2,
+        "runtime-config-assets": 3,
+        "test": 2
+      },
+      "commits_absent_preview": [
+        {
+          "sha": "d5391e40e15d2a5029ee6169f0cff008b0fc01d1",
+          "subject": "Eliminate duplicate Windows CI on legacy J2534 branch [skip ci]",
+          "paths": [
+            ".github/workflows/windows-baseline.yml",
+            "AGENTS.md"
+          ]
+        }
+      ],
+      "functional_parent_in_preview": true
+    },
+    {
+      "number": 2,
+      "title": "CAN capture reliability: exclusive receive leases and single-thread capture",
+      "head_ref": "feature/can-capture-reliability",
+      "head": "c0d2a7f4f9bbc0c464c68910e69cf4f6f80b44ea",
+      "base_ref": "feature/can-capture-v2",
+      "base": "d5391e40e15d2a5029ee6169f0cff008b0fc01d1",
+      "merge_base": "678d1dc0b491d4ac8236764b74d2135fe6512b64",
+      "base_is_ancestor": false,
+      "head_is_in_preview": false,
+      "changed_files": [
+        ".github/workflows/windows-baseline.yml",
+        "AGENTS.md",
+        "Forms/CanListenerForm.cs",
+        "Forms/FuelTrimForm.cs",
+        "Forms/MainForm.cs",
+        "Forms/MisfireForm.cs",
+        "J2534Diag.csproj",
+        "Services/J2534Manager.cs",
+        "Services/ReceiveChannelGate.cs",
+        "Tests/CanCaptureCsvTests.cs",
+        "Tests/CanCaptureCsvTests.csproj",
+        "docs/CAN_CAPTURE_RELIABILITY.md"
+      ],
+      "categories": {
+        "automation": 1,
+        "documentation": 2,
+        "runtime-config-assets": 7,
+        "test": 2
+      },
+      "commits_absent_preview": [
+        {
+          "sha": "c0d2a7f4f9bbc0c464c68910e69cf4f6f80b44ea",
+          "subject": "Eliminate duplicate Windows CI on legacy J2534 branch [skip ci]",
+          "paths": [
+            ".github/workflows/windows-baseline.yml",
+            "AGENTS.md"
+          ]
+        }
+      ],
+      "functional_parent_in_preview": true
+    },
+    {
+      "number": 3,
+      "title": "Capture pump with injected CAN source and 7 deterministic hardware-free scenarios",
+      "head_ref": "feature/can-capture-fake-transport-tests",
+      "head": "41f255dc7873cdfda8569519a0ef2d7872b0bdae",
+      "base_ref": "feature/can-capture-reliability",
+      "base": "c0d2a7f4f9bbc0c464c68910e69cf4f6f80b44ea",
+      "merge_base": "291f5bd40d6b25baa699b193b33e4418b9fa9af0",
+      "base_is_ancestor": false,
+      "head_is_in_preview": false,
+      "changed_files": [
+        ".github/workflows/windows-baseline.yml",
+        "AGENTS.md",
+        "Forms/CanListenerForm.cs",
+        "J2534Diag.csproj",
+        "Services/CanCapturePump.cs",
+        "Tests/CanCaptureCsvTests.cs",
+        "Tests/CanCaptureCsvTests.csproj",
+        "Tests/CanCapturePumpTests.cs",
+        "docs/CAN_CAPTURE_FAKE_SOURCE_TESTS.md"
+      ],
+      "categories": {
+        "automation": 1,
+        "documentation": 2,
+        "runtime-config-assets": 3,
+        "test": 3
+      },
+      "commits_absent_preview": [
+        {
+          "sha": "41f255dc7873cdfda8569519a0ef2d7872b0bdae",
+          "subject": "Eliminate duplicate Windows CI on legacy J2534 branch [skip ci]",
+          "paths": [
+            ".github/workflows/windows-baseline.yml",
+            "AGENTS.md"
+          ]
+        }
+      ],
+      "functional_parent_in_preview": true
+    },
+    {
+      "number": 4,
+      "title": "Preserve J2534 native timestamp, RxStatus and batch result in CAN captures",
+      "head_ref": "feature/j2534-native-rx-metadata",
+      "head": "a39a5e0819f65682c868dd2cf6983cef8bc9dc84",
+      "base_ref": "feature/can-capture-fake-transport-tests",
+      "base": "41f255dc7873cdfda8569519a0ef2d7872b0bdae",
+      "merge_base": "ce254290510e2cdf29c5f479c53253ad7e60c14c",
+      "base_is_ancestor": false,
+      "head_is_in_preview": false,
+      "changed_files": [
+        ".github/workflows/windows-baseline.yml",
+        "AGENTS.md",
+        "Forms/CanListenerForm.cs",
+        "J2534Diag.csproj",
+        "Services/CanCaptureCsv.cs",
+        "Services/CanCapturePump.cs",
+        "Services/J2534CanFrameSource.cs",
+        "Tests/CanCaptureCsvTests.cs",
+        "Tests/CanCaptureCsvTests.csproj",
+        "Tests/CanCapturePumpTests.cs",
+        "Tests/J2534CanFrameSourceTests.cs",
+        "docs/J2534_NATIVE_RX_METADATA.md"
+      ],
+      "categories": {
+        "automation": 1,
+        "documentation": 2,
+        "runtime-config-assets": 5,
+        "test": 4
+      },
+      "commits_absent_preview": [
+        {
+          "sha": "a39a5e0819f65682c868dd2cf6983cef8bc9dc84",
+          "subject": "Eliminate duplicate Windows CI on legacy J2534 branch [skip ci]",
+          "paths": [
+            ".github/workflows/windows-baseline.yml",
+            "AGENTS.md"
+          ]
+        }
+      ],
+      "functional_parent_in_preview": true
+    },
+    {
+      "number": 5,
+      "title": "Continuous disk-backed CAN logging with bounded queue and integrity sidecar",
+      "head_ref": "feature/disk-backed-can-logging",
+      "head": "7030df61c4e03d61dcd2e36c9a92b50c4a7b92b0",
+      "base_ref": "feature/j2534-native-rx-metadata",
+      "base": "a39a5e0819f65682c868dd2cf6983cef8bc9dc84",
+      "merge_base": "f35c8d0710dba2c7c65556fbb7bf5c3055c15722",
+      "base_is_ancestor": false,
+      "head_is_in_preview": false,
+      "changed_files": [
+        ".github/workflows/windows-baseline.yml",
+        "AGENTS.md",
+        "Forms/CanListenerForm.cs",
+        "J2534Diag.csproj",
+        "Services/CanCaptureCsv.cs",
+        "Services/CanCaptureIntegrityReport.cs",
+        "Services/CanCapturePump.cs",
+        "Services/CanDiskCaptureLogger.cs",
+        "Tests/CanCaptureCsvTests.cs",
+        "Tests/CanCaptureCsvTests.csproj",
+        "Tests/CanCaptureIntegrityReportTests.cs",
+        "Tests/CanCapturePumpTests.cs",
+        "Tests/CanDiskCaptureLoggerTests.cs",
+        "docs/DISK_BACKED_CAN_CAPTURE.md"
+      ],
+      "categories": {
+        "automation": 1,
+        "documentation": 2,
+        "runtime-config-assets": 6,
+        "test": 5
+      },
+      "commits_absent_preview": [
+        {
+          "sha": "7030df61c4e03d61dcd2e36c9a92b50c4a7b92b0",
+          "subject": "Eliminate duplicate Windows CI on legacy J2534 branch [skip ci]",
+          "paths": [
+            ".github/workflows/windows-baseline.yml",
+            "AGENTS.md"
+          ]
+        }
+      ],
+      "functional_parent_in_preview": true
+    },
+    {
+      "number": 6,
+      "title": "J2534 receive health: count empty reads, detect hardware overflow, report capture integrity",
+      "head_ref": "feature/j2534-read-health-integrity",
+      "head": "22e69df3a391bd286093b876f1544a05a2a9f02c",
+      "base_ref": "feature/disk-backed-can-logging",
+      "base": "7030df61c4e03d61dcd2e36c9a92b50c4a7b92b0",
+      "merge_base": "a0fd3b2b3815ac6d1be9fd200fc4e2f0af1dd7d3",
+      "base_is_ancestor": false,
+      "head_is_in_preview": false,
+      "changed_files": [
+        ".github/workflows/windows-baseline.yml",
+        "AGENTS.md",
+        "Forms/CanListenerForm.cs",
+        "Services/CanCaptureIntegrityReport.cs",
+        "Services/CanCapturePump.cs",
+        "Services/J2534CanFrameSource.cs",
+        "Tests/CanCaptureCsvTests.cs",
+        "Tests/CanCaptureIntegrityReportTests.cs",
+        "Tests/CanCapturePumpTests.cs",
+        "Tests/J2534CanFrameSourceTests.cs"
+      ],
+      "categories": {
+        "automation": 1,
+        "documentation": 1,
+        "runtime-config-assets": 4,
+        "test": 4
+      },
+      "commits_absent_preview": [
+        {
+          "sha": "22e69df3a391bd286093b876f1544a05a2a9f02c",
+          "subject": "Eliminate duplicate Windows CI on legacy J2534 branch [skip ci]",
+          "paths": [
+            ".github/workflows/windows-baseline.yml",
+            "AGENTS.md"
+          ]
+        }
+      ],
+      "functional_parent_in_preview": true
+    },
+    {
+      "number": 7,
+      "title": "Explicit capture-only J2534 CAN connection; default no diagnostic requests",
+      "head_ref": "feature/capture-only-connection",
+      "head": "9af31a9de5f9698577d3561d20b1c46d938feced",
+      "base_ref": "feature/j2534-read-health-integrity",
+      "base": "22e69df3a391bd286093b876f1544a05a2a9f02c",
+      "merge_base": "0467ab42e7bb8c1c4b08d2ae0180f2dd0d774312",
+      "base_is_ancestor": false,
+      "head_is_in_preview": false,
+      "changed_files": [
+        ".github/workflows/windows-baseline.yml",
+        "AGENTS.md",
+        "Forms/FuelTrimForm.cs",
+        "Forms/MainForm.cs",
+        "Forms/MisfireForm.cs",
+        "Forms/VehicleTabForm.cs",
+        "J2534Diag.csproj",
+        "Services/DiagnosticTransmitPolicy.cs",
+        "Services/J2534Manager.cs",
+        "Tests/CanCaptureCsvTests.cs",
+        "Tests/CanCaptureCsvTests.csproj",
+        "Tests/CaptureOnlySafetyTests.cs",
+        "docs/RLINK_X3_CAPTURE_ONLY_VALIDATION.md"
+      ],
+      "categories": {
+        "automation": 1,
+        "documentation": 2,
+        "runtime-config-assets": 7,
+        "test": 3
+      },
+      "commits_absent_preview": [
+        {
+          "sha": "9af31a9de5f9698577d3561d20b1c46d938feced",
+          "subject": "Eliminate duplicate Windows CI on legacy J2534 branch [skip ci]",
+          "paths": [
+            ".github/workflows/windows-baseline.yml",
+            "AGENTS.md"
+          ]
+        }
+      ],
+      "functional_parent_in_preview": true
+    },
+    {
+      "number": 8,
+      "title": "Guard J2534 disconnect/reconnect and VIN monitor lifecycle",
+      "head_ref": "feature/connection-lifecycle-guards",
+      "head": "9f4bdc6354f676b668afd26b1af0574a750c0f7e",
+      "base_ref": "feature/capture-only-connection",
+      "base": "9af31a9de5f9698577d3561d20b1c46d938feced",
+      "merge_base": "1e8c9d2b958fd298b19bb394e797a62ea227b4af",
+      "base_is_ancestor": false,
+      "head_is_in_preview": false,
+      "changed_files": [
+        ".github/workflows/windows-baseline.yml",
+        "AGENTS.md",
+        "Forms/MainForm.cs",
+        "Forms/VehicleTabForm.cs",
+        "J2534Diag.csproj",
+        "Services/ChannelLifecyclePolicy.cs",
+        "Services/J2534Manager.cs",
+        "Tests/CanCaptureCsvTests.cs",
+        "Tests/CanCaptureCsvTests.csproj",
+        "Tests/ChannelLifecyclePolicyTests.cs",
+        "docs/CONNECTION_LIFECYCLE_VALIDATION.md",
+        "docs/RLINK_X3_USB_IDLE_SMOKE_TEST_2026-10-14.md"
+      ],
+      "categories": {
+        "automation": 1,
+        "documentation": 3,
+        "runtime-config-assets": 5,
+        "test": 3
+      },
+      "commits_absent_preview": [
+        {
+          "sha": "9f4bdc6354f676b668afd26b1af0574a750c0f7e",
+          "subject": "Eliminate duplicate Windows CI on legacy J2534 branch [skip ci]",
+          "paths": [
+            ".github/workflows/windows-baseline.yml",
+            "AGENTS.md"
+          ]
+        }
+      ],
+      "functional_parent_in_preview": true
+    },
+    {
+      "number": 9,
+      "title": "Classify J2534 indications separately from classical CAN frames",
+      "head_ref": "feature/native-can-rejection-accounting",
+      "head": "300f3c1569ca066de03badecab6cf41b852aadc7",
+      "base_ref": "feature/connection-lifecycle-guards",
+      "base": "9f4bdc6354f676b668afd26b1af0574a750c0f7e",
+      "merge_base": "932e1d941186e32812d346ec243da0dfbae8a7e2",
+      "base_is_ancestor": false,
+      "head_is_in_preview": false,
+      "changed_files": [
+        ".github/workflows/windows-baseline.yml",
+        "AGENTS.md",
+        "Forms/CanListenerForm.cs",
+        "J2534Diag.csproj",
+        "Services/CanCaptureIntegrityReport.cs",
+        "Services/CanCapturePump.cs",
+        "Services/CanFrameClassifier.cs",
+        "Tests/CanCaptureCsvTests.cs",
+        "Tests/CanCaptureCsvTests.csproj",
+        "Tests/CanCaptureIntegrityReportTests.cs",
+        "Tests/CanCapturePumpTests.cs",
+        "Tests/CanFrameClassifierTests.cs",
+        "Tests/J2534CanFrameSourceTests.cs",
+        "docs/CROSS_PROJECT_REUSE_CHECKPOINT_2026-10-15.md",
+        "docs/NATIVE_CAN_REJECTION_ACCOUNTING.md"
+      ],
+      "categories": {
+        "automation": 1,
+        "documentation": 3,
+        "runtime-config-assets": 5,
+        "test": 6
+      },
+      "commits_absent_preview": [
+        {
+          "sha": "300f3c1569ca066de03badecab6cf41b852aadc7",
+          "subject": "Eliminate duplicate Windows CI on legacy J2534 branch [skip ci]",
+          "paths": [
+            ".github/workflows/windows-baseline.yml",
+            "AGENTS.md"
+          ]
+        }
+      ],
+      "functional_parent_in_preview": true
+    },
+    {
+      "number": 10,
+      "title": "Offline import of existing six-column RLink CAN captures without recapture",
+      "head_ref": "feature/native-six-column-offline-import",
+      "head": "de704a8867083e42df1d8060c180a67df18e70c4",
+      "base_ref": "feature/native-can-rejection-accounting",
+      "base": "300f3c1569ca066de03badecab6cf41b852aadc7",
+      "merge_base": "d99ef792110a1e5832a7bd7a2651fa2b64fa2e56",
+      "base_is_ancestor": false,
+      "head_is_in_preview": false,
+      "changed_files": [
+        ".github/workflows/windows-baseline.yml",
+        "AGENTS.md",
+        "Forms/CanListenerForm.cs",
+        "J2534Diag.csproj",
+        "Services/NativeSixColumnCanImport.cs",
+        "Tests/CanCaptureCsvTests.cs",
+        "Tests/CanCaptureCsvTests.csproj",
+        "Tests/NativeSixColumnCanImportTests.cs",
+        "docs/NATIVE_SIX_COLUMN_OFFLINE_IMPORT.md",
+        "docs/PART2_ANALYZE_J2534DIAG_HANDOFF_2026-10-16.md"
+      ],
+      "categories": {
+        "automation": 1,
+        "documentation": 3,
+        "runtime-config-assets": 3,
+        "test": 3
+      },
+      "commits_absent_preview": [
+        {
+          "sha": "de704a8867083e42df1d8060c180a67df18e70c4",
+          "subject": "Eliminate duplicate Windows CI on legacy J2534 branch [skip ci]",
+          "paths": [
+            ".github/workflows/windows-baseline.yml",
+            "AGENTS.md"
+          ]
+        }
+      ],
+      "functional_parent_in_preview": true
+    },
+    {
+      "number": 11,
+      "title": "Show SHA-256 source provenance for offline J2534Diag CAN imports",
+      "head_ref": "feature/offline-capture-provenance-20261016",
+      "head": "fa8528a09b98143d8bb0ac5b63e98377cf519085",
+      "base_ref": "feature/native-six-column-offline-import",
+      "base": "de704a8867083e42df1d8060c180a67df18e70c4",
+      "merge_base": "ae5876bf783485cf961435755bb2b0244587dcc5",
+      "base_is_ancestor": false,
+      "head_is_in_preview": false,
+      "changed_files": [
+        ".github/workflows/windows-baseline.yml",
+        "AGENTS.md",
+        "Forms/CanListenerForm.cs",
+        "J2534Diag.csproj",
+        "Services/OfflineCaptureProvenance.cs",
+        "Tests/CanCaptureCsvTests.cs",
+        "Tests/CanCaptureCsvTests.csproj",
+        "Tests/OfflineCaptureProvenanceTests.cs",
+        "docs/OFFLINE_CAPTURE_SOURCE_PROVENANCE_2026-10-16.md"
+      ],
+      "categories": {
+        "automation": 1,
+        "documentation": 2,
+        "runtime-config-assets": 3,
+        "test": 3
+      },
+      "commits_absent_preview": [
+        {
+          "sha": "fa8528a09b98143d8bb0ac5b63e98377cf519085",
+          "subject": "Eliminate duplicate Windows CI on legacy J2534 branch [skip ci]",
+          "paths": [
+            ".github/workflows/windows-baseline.yml",
+            "AGENTS.md"
+          ]
+        }
+      ],
+      "functional_parent_in_preview": true
+    },
+    {
+      "number": 12,
+      "title": "Bind offline CAN import and SHA-256 to one locked source handle",
+      "head_ref": "feature/consistent-offline-import",
+      "head": "e60e3de45525da3714d782909990076fd38107bc",
+      "base_ref": "feature/offline-capture-provenance-20261016",
+      "base": "fa8528a09b98143d8bb0ac5b63e98377cf519085",
+      "merge_base": "6648b3e80973fa40edae88ee04325e551f27042e",
+      "base_is_ancestor": false,
+      "head_is_in_preview": true,
+      "changed_files": [
+        ".github/workflows/windows-baseline.yml",
+        "AGENTS.md",
+        "Forms/CanListenerForm.cs",
+        "Services/OfflineCaptureProvenance.cs",
+        "Tests/OfflineCaptureProvenanceTests.cs",
+        "docs/OFFLINE_IMPORT_CONSISTENT_SOURCE_2026-10-16.md"
+      ],
+      "categories": {
+        "automation": 1,
+        "documentation": 2,
+        "runtime-config-assets": 2,
+        "test": 1
+      },
+      "commits_absent_preview": []
+    },
+    {
+      "number": 13,
+      "title": "Reject offline CAN imports when source bytes change during parsing",
+      "head_ref": "feature/detect-offline-source-mutation",
+      "head": "41fbb74fcc94f4cc557d699b7919631a5e7fcdfa",
+      "base_ref": "feature/consistent-offline-import",
+      "base": "e60e3de45525da3714d782909990076fd38107bc",
+      "merge_base": "e60e3de45525da3714d782909990076fd38107bc",
+      "base_is_ancestor": true,
+      "head_is_in_preview": true,
+      "changed_files": [
+        "Services/OfflineCaptureProvenance.cs",
+        "Tests/OfflineCaptureProvenanceTests.cs",
+        "docs/OFFLINE_SOURCE_MUTATION_GUARD_2026-10-19.md"
+      ],
+      "categories": {
+        "runtime-config-assets": 1,
+        "test": 1,
+        "documentation": 1
+      },
+      "commits_absent_preview": []
+    },
+    {
+      "number": 14,
+      "title": "Prevent leaving CAN capture tab while receiver shutdown is incomplete",
+      "head_ref": "feature/guard-capture-tab-transition",
+      "head": "1b4ef0f6d8f99697810d872cf645c0ae50719bbe",
+      "base_ref": "feature/detect-offline-source-mutation",
+      "base": "41fbb74fcc94f4cc557d699b7919631a5e7fcdfa",
+      "merge_base": "41fbb74fcc94f4cc557d699b7919631a5e7fcdfa",
+      "base_is_ancestor": true,
+      "head_is_in_preview": true,
+      "changed_files": [
+        "Forms/MainForm.cs",
+        "Tests/ChannelLifecyclePolicyTests.cs",
+        "docs/CAN_TAB_SHUTDOWN_GUARD_2026-10-20.md"
+      ],
+      "categories": {
+        "runtime-config-assets": 1,
+        "test": 1,
+        "documentation": 1
+      },
+      "commits_absent_preview": []
+    },
+    {
+      "number": 15,
+      "title": "Publish CAN integrity sidecars atomically after successful serialization",
+      "head_ref": "feature/atomic-capture-integrity-sidecar",
+      "head": "20fddd85d8b4553b011097bfa9400c5f77f2e635",
+      "base_ref": "feature/guard-capture-tab-transition",
+      "base": "1b4ef0f6d8f99697810d872cf645c0ae50719bbe",
+      "merge_base": "1b4ef0f6d8f99697810d872cf645c0ae50719bbe",
+      "base_is_ancestor": true,
+      "head_is_in_preview": true,
+      "changed_files": [
+        "Forms/CanListenerForm.cs",
+        "J2534Diag.csproj",
+        "Services/AtomicIntegritySidecar.cs",
+        "Tests/AtomicIntegritySidecarTests.cs",
+        "Tests/CanCaptureCsvTests.cs",
+        "Tests/CanCaptureCsvTests.csproj",
+        "docs/ATOMIC_INTEGRITY_SIDECAR_2026-10-21.md",
+        "docs/NEXT_INTEGRITY_RECOVERY_GAP_2026-10-21.md"
+      ],
+      "categories": {
+        "runtime-config-assets": 3,
+        "test": 3,
+        "documentation": 2
+      },
+      "commits_absent_preview": []
+    },
+    {
+      "number": 16,
+      "title": "Recover failed CAN integrity sidecar without reopening the vehicle",
+      "head_ref": "feature/retry-finalized-integrity-sidecar",
+      "head": "8291ee361c54eafc8130c5a4c6f36c7f4df0a4d1",
+      "base_ref": "feature/atomic-capture-integrity-sidecar",
+      "base": "20fddd85d8b4553b011097bfa9400c5f77f2e635",
+      "merge_base": "20fddd85d8b4553b011097bfa9400c5f77f2e635",
+      "base_is_ancestor": true,
+      "head_is_in_preview": true,
+      "changed_files": [
+        "Forms/CanListenerForm.cs",
+        "J2534Diag.csproj",
+        "Services/PendingIntegritySidecar.cs",
+        "Tests/CanCaptureCsvTests.cs",
+        "Tests/CanCaptureCsvTests.csproj",
+        "Tests/PendingIntegritySidecarTests.cs",
+        "docs/INTEGRATION_RELEASE_AUDIT_2026-10-21.md",
+        "docs/INTEGRITY_REPORT_RETRY_2026-10-21.md"
+      ],
+      "categories": {
+        "runtime-config-assets": 3,
+        "test": 3,
+        "documentation": 2
+      },
+      "commits_absent_preview": []
+    },
+    {
+      "number": 17,
+      "title": "Verify integrity retry source using SHA-256 and correct recovery dialogs",
+      "head_ref": "feature/release-readiness-retry-sha256",
+      "head": "fb5adca9c2b2bbcea37548c67c26f1fb140cee0e",
+      "base_ref": "feature/retry-finalized-integrity-sidecar",
+      "base": "8291ee361c54eafc8130c5a4c6f36c7f4df0a4d1",
+      "merge_base": "8291ee361c54eafc8130c5a4c6f36c7f4df0a4d1",
+      "base_is_ancestor": true,
+      "head_is_in_preview": true,
+      "changed_files": [
+        "Forms/CanListenerForm.cs",
+        "Services/PendingIntegritySidecar.cs",
+        "Tests/PendingIntegritySidecarTests.cs",
+        "docs/PR17_RELEASE_READINESS_VERIFICATION_2026-10-21.md"
+      ],
+      "categories": {
+        "runtime-config-assets": 2,
+        "test": 1,
+        "documentation": 1
+      },
+      "commits_absent_preview": []
+    },
+    {
+      "number": 18,
+      "title": "Include source-pinned SHA-256 manifest in Windows engineering preview",
+      "head_ref": "feature/windows-preview-manifest",
+      "head": "f14a046d66306b65869214c15ed3f3f9298ef524",
+      "base_ref": "feature/release-readiness-retry-sha256",
+      "base": "fb5adca9c2b2bbcea37548c67c26f1fb140cee0e",
+      "merge_base": "fb5adca9c2b2bbcea37548c67c26f1fb140cee0e",
+      "base_is_ancestor": true,
+      "head_is_in_preview": false,
+      "changed_files": [
+        ".github/workflows/windows-baseline.yml",
+        "AGENTS.md",
+        "docs/OPERATOR_OFFLINE_IMPORT_2026-10-22.md",
+        "docs/OPERATOR_USB_LIFECYCLE_CONFIRMED_2026-10-22.md",
+        "docs/OPERATOR_WINDOWS_LAUNCH_2026-10-21.md",
+        "docs/WINDOWS_ENGINEERING_PREVIEW_2026-10-21.md"
+      ],
+      "categories": {
+        "automation": 1,
+        "documentation": 5
+      },
+      "commits_absent_preview": [
+        {
+          "sha": "f14a046d66306b65869214c15ed3f3f9298ef524",
+          "subject": "Add active SRX cross-chat pull/push registry gate [skip ci]",
+          "paths": [
+            "AGENTS.md"
+          ]
+        }
+      ],
+      "functional_parent_in_preview": true
+    },
+    {
+      "number": 19,
+      "title": "Reproduce partial J2534 TIMEOUT read followed by overflow offline",
+      "head_ref": "feature/overflow-after-partial-timeout-regression",
+      "head": "e5ebd8902e9a3e80b5130beb86836e8bddf3e8d6",
+      "base_ref": "feature/windows-preview-manifest",
+      "base": "f14a046d66306b65869214c15ed3f3f9298ef524",
+      "merge_base": "1fbb9adc9bdc95faa2c8181be349f8fb7f30b41d",
+      "base_is_ancestor": false,
+      "head_is_in_preview": true,
+      "changed_files": [
+        "Tests/CanCapturePumpTests.cs",
+        "docs/LIVE_CAPTURE_TIMEOUT_THEN_OVERFLOW_2026-10-23.md",
+        "docs/PINNED_J2534SHARP_RECEIVE_SOURCE_AUDIT_2026-10-23.md"
+      ],
+      "categories": {
+        "test": 1,
+        "documentation": 2
+      },
+      "commits_absent_preview": []
+    },
+    {
+      "number": 20,
+      "title": "Record J2534 host read-vs-processing durations in integrity sidecars",
+      "head_ref": "feature/can-read-processing-timing",
+      "head": "f1bee67962394f33a688d319d1142524793565d3",
+      "base_ref": "feature/overflow-after-partial-timeout-regression",
+      "base": "e5ebd8902e9a3e80b5130beb86836e8bddf3e8d6",
+      "merge_base": "e5ebd8902e9a3e80b5130beb86836e8bddf3e8d6",
+      "base_is_ancestor": true,
+      "head_is_in_preview": true,
+      "changed_files": [
+        "Services/CanCaptureIntegrityReport.cs",
+        "Services/CanCapturePump.cs",
+        "Tests/CanCapturePumpTests.cs",
+        "docs/HOST_READ_PROCESS_TIMING_2026-10-23.md"
+      ],
+      "categories": {
+        "runtime-config-assets": 2,
+        "test": 1,
+        "documentation": 1
+      },
+      "commits_absent_preview": []
+    },
+    {
+      "number": 21,
+      "title": "Package verified read/processing telemetry as traceable Windows preview",
+      "head_ref": "feature/receive-timing-windows-preview",
+      "head": "e736f936cc7316f42934bf12c6f5ff1e2d3d1fcd",
+      "base_ref": "feature/can-read-processing-timing",
+      "base": "f1bee67962394f33a688d319d1142524793565d3",
+      "merge_base": "f1bee67962394f33a688d319d1142524793565d3",
+      "base_is_ancestor": true,
+      "head_is_in_preview": true,
+      "changed_files": [
+        ".github/workflows/windows-baseline.yml",
+        "docs/RECEIVE_TIMING_PREVIEW_VERIFIED_2026-10-24.md"
+      ],
+      "categories": {
+        "automation": 1,
+        "documentation": 1
+      },
+      "commits_absent_preview": []
+    },
+    {
+      "number": 22,
+      "title": "Measure CAN channel-to-filter and filter-to-first-read startup latency",
+      "head_ref": "feature/channel-start-first-read-timing",
+      "head": "bd0a310f981936cde505055b35c77f3ea2fb33f7",
+      "base_ref": "feature/receive-timing-windows-preview",
+      "base": "e736f936cc7316f42934bf12c6f5ff1e2d3d1fcd",
+      "merge_base": "e736f936cc7316f42934bf12c6f5ff1e2d3d1fcd",
+      "base_is_ancestor": true,
+      "head_is_in_preview": true,
+      "changed_files": [
+        "Forms/CanListenerForm.cs",
+        "Services/CanCaptureIntegrityReport.cs",
+        "Services/CanCapturePump.cs",
+        "Services/J2534Manager.cs",
+        "Tests/CanCaptureIntegrityReportTests.cs",
+        "docs/STARTUP_LATENCY_HYPOTHESIS_2026-10-24.md"
+      ],
+      "categories": {
+        "runtime-config-assets": 4,
+        "test": 1,
+        "documentation": 1
+      },
+      "commits_absent_preview": []
+    },
+    {
+      "number": 23,
+      "title": "Audit memory/disk first-read parity and returned frames on native overflow",
+      "head_ref": "feature/offline-mode-parity-and-overflow-loss-audit",
+      "head": "2fd05c0dc713225141c8e6ba57d9b62ec227384c",
+      "base_ref": "feature/channel-start-first-read-timing",
+      "base": "bd0a310f981936cde505055b35c77f3ea2fb33f7",
+      "merge_base": "bd0a310f981936cde505055b35c77f3ea2fb33f7",
+      "base_is_ancestor": true,
+      "head_is_in_preview": true,
+      "changed_files": [
+        "Tests/CanDiskCaptureLoggerTests.cs",
+        "docs/CAPTURE_MODE_PARITY_AND_NATIVE_OVERFLOW_AUDIT_2026-10-24.md"
+      ],
+      "categories": {
+        "test": 1,
+        "documentation": 1
+      },
+      "commits_absent_preview": []
+    },
+    {
+      "number": 24,
+      "title": "Preserve validated partial frames on reported J2534 overflow without hiding loss",
+      "head_ref": "feature/preserve-overflow-partial-records",
+      "head": "fe863fdbf0a1fe36ca3142447932a7ca93ed539a",
+      "base_ref": "feature/offline-mode-parity-and-overflow-loss-audit",
+      "base": "2fd05c0dc713225141c8e6ba57d9b62ec227384c",
+      "merge_base": "2fd05c0dc713225141c8e6ba57d9b62ec227384c",
+      "base_is_ancestor": true,
+      "head_is_in_preview": true,
+      "changed_files": [
+        "Services/CanCaptureIntegrityReport.cs",
+        "Services/CanCapturePump.cs",
+        "Services/J2534CanFrameSource.cs",
+        "Tests/CanCaptureIntegrityReportTests.cs",
+        "Tests/CanCapturePumpTests.cs",
+        "Tests/J2534CanFrameSourceTests.cs",
+        "docs/PARTIAL_OVERFLOW_PRESERVATION_GATE_2026-10-24.md"
+      ],
+      "categories": {
+        "runtime-config-assets": 3,
+        "test": 3,
+        "documentation": 1
+      },
+      "commits_absent_preview": []
+    },
+    {
+      "number": 25,
+      "title": "Validate native J2534 pNumMsgs and partial overflow payloads offline",
+      "head_ref": "feature/native-read-count-verified-boundary",
+      "head": "2dc93ed96fdd4999f9aa1788dbe8a538f0fc1713",
+      "base_ref": "feature/preserve-overflow-partial-records",
+      "base": "fe863fdbf0a1fe36ca3142447932a7ca93ed539a",
+      "merge_base": "fe863fdbf0a1fe36ca3142447932a7ca93ed539a",
+      "base_is_ancestor": true,
+      "head_is_in_preview": true,
+      "changed_files": [
+        "J2534Diag.csproj",
+        "Services/NativeCanReadBoundary.cs",
+        "Tests/CanCaptureCsvTests.cs",
+        "Tests/CanCaptureCsvTests.csproj",
+        "Tests/NativeCanReadBoundaryTests.cs",
+        "docs/NATIVE_READ_RETURN_COUNT_BOUNDARY_2026-10-25.md"
+      ],
+      "categories": {
+        "runtime-config-assets": 2,
+        "test": 3,
+        "documentation": 1
+      },
+      "commits_absent_preview": []
+    },
+    {
+      "number": 26,
+      "title": "Guard native J2534 single-owner CAN lifecycle with offline API and ABI tests",
+      "head_ref": "feature/native-single-owner-receive-lifecycle",
+      "head": "0151fd0c24d5b514f125a6e33e72a64324e4979e",
+      "base_ref": "feature/native-read-count-verified-boundary",
+      "base": "2dc93ed96fdd4999f9aa1788dbe8a538f0fc1713",
+      "merge_base": "2dc93ed96fdd4999f9aa1788dbe8a538f0fc1713",
+      "base_is_ancestor": true,
+      "head_is_in_preview": false,
+      "changed_files": [
+        "AGENTS.md",
+        "J2534Diag.csproj",
+        "Services/NativeJ2534StdCallApi.cs",
+        "Services/NativeOwnedCanSession.cs",
+        "Tests/CanCaptureCsvTests.cs",
+        "Tests/CanCaptureCsvTests.csproj",
+        "Tests/NativeJ2534AbiTests.cs",
+        "Tests/NativeOwnedCanSessionTests.cs",
+        "docs/NATIVE_SOLE_OWNER_LIFECYCLE_2026-10-26.md"
+      ],
+      "categories": {
+        "documentation": 2,
+        "runtime-config-assets": 3,
+        "test": 4
+      },
+      "commits_absent_preview": [
+        {
+          "sha": "0151fd0c24d5b514f125a6e33e72a64324e4979e",
+          "subject": "Add active SRX cross-chat pull/push registry gate [skip ci]",
+          "paths": [
+            "AGENTS.md"
+          ]
+        }
+      ],
+      "functional_parent_in_preview": true
+    },
+    {
+      "number": 27,
+      "title": "Verify actual Windows J2534 StdCall marshaling with synthetic native DLL",
+      "head_ref": "feature/native-stdcall-simulator-gate",
+      "head": "cb5bc5cfa26aa7918c59c9cb97da01b876e6fb85",
+      "base_ref": "feature/native-single-owner-receive-lifecycle",
+      "base": "0151fd0c24d5b514f125a6e33e72a64324e4979e",
+      "merge_base": "b12202a046e0a3db4f586f54e74bf62c52adf5c0",
+      "base_is_ancestor": false,
+      "head_is_in_preview": false,
+      "changed_files": [
+        ".github/workflows/windows-baseline.yml",
+        "AGENTS.md",
+        "Tests/CanCaptureCsvTests.cs",
+        "Tests/CanCaptureCsvTests.csproj",
+        "Tests/NativeJ2534InteropSmoke.cs",
+        "Tests/native-j2534-mock/mock.cpp",
+        "docs/J2534DIAG_CURRENT_HANDOFF_2026-10-26.md",
+        "docs/NATIVE_STDCALL_SIMULATOR_GATE_2026-10-26.md",
+        "docs/PART2_ANALYZE_J2534DIAG_HANDOFF_2026-10-16.md"
+      ],
+      "categories": {
+        "automation": 1,
+        "documentation": 4,
+        "test": 4
+      },
+      "commits_absent_preview": [
+        {
+          "sha": "cb5bc5cfa26aa7918c59c9cb97da01b876e6fb85",
+          "subject": "docs: handoff unimplemented shared J2534 ownership gate and remaining tests [skip ci]",
+          "paths": [
+            "docs/J2534DIAG_CURRENT_HANDOFF_2026-10-26.md"
+          ]
+        }
+      ],
+      "functional_parent_in_preview": true
+    },
+    {
+      "number": 28,
+      "title": "Prevent managed J2534-Sharp and direct-native connections from overlapping",
+      "head_ref": "feature/shared-managed-native-ownership",
+      "head": "e7632aad55b48d1038ff9fb9cf28c2d22109ce82",
+      "base_ref": "feature/native-stdcall-simulator-gate",
+      "base": "cb5bc5cfa26aa7918c59c9cb97da01b876e6fb85",
+      "merge_base": "622ddfa7d6070336c1193aaa4347be4fcb24991c",
+      "base_is_ancestor": false,
+      "head_is_in_preview": true,
+      "changed_files": [
+        "J2534Diag.csproj",
+        "Services/J2534ConnectionOwnership.cs",
+        "Services/J2534Manager.cs",
+        "Services/NativeOwnedCanSession.cs",
+        "Tests/CanCaptureCsvTests.cs",
+        "Tests/CanCaptureCsvTests.csproj",
+        "Tests/J2534ConnectionOwnershipTests.cs",
+        "docs/J2534DIAG_CURRENT_HANDOFF_2026-10-26.md",
+        "docs/SHARED_CONNECTION_OWNERSHIP_DESIGN_2026-10-26.md"
+      ],
+      "categories": {
+        "runtime-config-assets": 4,
+        "test": 3,
+        "documentation": 2
+      },
+      "commits_absent_preview": []
+    },
+    {
+      "number": 29,
+      "title": "Experimental direct-native CAN Listener GUI mode, DLL preflight, and unified disk integrity",
+      "head_ref": "feature/native-gui-capture-preview",
+      "head": "9b9ca636fa7b0f9793f83831d94610641517320e",
+      "base_ref": "feature/shared-managed-native-ownership",
+      "base": "e7632aad55b48d1038ff9fb9cf28c2d22109ce82",
+      "merge_base": "e7632aad55b48d1038ff9fb9cf28c2d22109ce82",
+      "base_is_ancestor": true,
+      "head_is_in_preview": true,
+      "changed_files": [
+        ".github/workflows/mode6-discovery.yml",
+        ".github/workflows/mode6-report.yml",
+        ".github/workflows/mode6-review.yml",
+        ".github/workflows/saved-session-review.yml",
+        ".github/workflows/scalar-sustained.yml",
+        ".github/workflows/windows-baseline.yml",
+        "AGENTS.md",
+        "Controls/PidDisplayControl.cs",
+        "Forms/CanListenerForm.cs",
+        "Forms/FuelTrimForm.Designer.cs",
+        "Forms/FuelTrimForm.cs",
+        "Forms/MainForm.cs",
+        "Forms/MisfireForm.cs",
+        "Forms/Mode6ReportReviewForm.cs",
+        "Forms/SavedSessionReviewForm.cs",
+        "Forms/VehicleTabForm.cs",
+        "J2534Diag.csproj",
+        "Maps/Mode6TidMap.cs",
+        "Models/Mode6Test.cs",
+        "README.md",
+        "Services/BuildIdentity.cs",
+        "Services/CanCaptureIntegrityReport.cs",
+        "Services/CanCapturePump.cs",
+        "Services/CaptureEvidencePackage.cs",
+        "Services/ChannelLifecyclePolicy.cs",
+        "Services/FuelTrimSampleState.cs",
+        "Services/FuelTrimSessionReport.cs",
+        "Services/IsoTpParser.cs",
+        "Services/J2534Manager.cs",
+        "Services/Mode6DiscoverySession.cs",
+        "Services/Mode6Report.cs",
+        "Services/Mode6Response.cs",
+        "Services/NativeCanReadBoundary.cs",
+        "Services/NativeJ2534DriverCheck.cs",
+        "Services/NativeJ2534StdCallApi.cs",
+        "Services/PendingIntegritySidecar.cs",
+        "Services/SavedSessionReport.cs",
+        "Tests/CanCaptureCsvTests.cs",
+        "Tests/CanCaptureCsvTests.csproj",
+        "Tests/CanCaptureIntegrityReportTests.cs",
+        "Tests/CanCapturePumpTests.cs",
+        "Tests/CanFrameClassifierTests.cs",
+        "Tests/CaptureEvidencePackageTests.cs",
+        "Tests/ChannelLifecyclePolicyTests.cs",
+        "Tests/FuelTrimFormIntegrationTests.cs",
+        "Tests/FuelTrimSampleStateTests.cs",
+        "Tests/FuelTrimSessionReportTests.cs",
+        "Tests/NativeCanReadBoundaryTests.cs",
+        "Tests/NativeGuiPreviewTests.cs",
+        "Tests/PendingIntegritySidecarTests.cs",
+        "Tests/VinStartupTests.cs",
+        "Tests/baseline/LegacyIsoTpParser.cs",
+        "Tests/discovery/DiscoveryUiTests.cs",
+        "Tests/discovery/DiscoveryUiTests.csproj",
+        "Tests/discovery/Mode6DiscoveryTests.cs",
+        "Tests/discovery/ModelMain.cs",
+        "Tests/managed-sim/Host.csproj",
+        "Tests/managed-sim/Program.cs",
+        "Tests/mode6-report/DetailSelectionWitness.cs",
+        "Tests/mode6-report/Example-Synthetic-Session.csv",
+        "Tests/mode6-report/Mode6ReportTests.cs",
+        "Tests/mode6-report/ModelMain.cs",
+        "Tests/mode6-report/ReportUiRecovery.cs",
+        "Tests/mode6-report/ReportUiTests.cs",
+        "Tests/mode6-report/ReportUiTests.csproj",
+        "Tests/mode6/LegacyWitness.cs",
+        "Tests/mode6/Mode6PolicyTests.cs",
+        "Tests/mode6/Mode6UiTests.cs",
+        "Tests/mode6/Mode6UiTests.csproj",
+        "Tests/mode6/ModelMain.cs",
+        "Tests/review/SavedSessionReviewTests.cs",
+        "Tests/review/SavedSessionReviewTests.csproj",
+        "Tests/scalar-sustained/DisabledWitness.cs",
+        "Tests/scalar-sustained/ModelMain.cs",
+        "Tests/scalar-sustained/ScalarModels.cs",
+        "Tests/scalar-sustained/SustainedUi.cs",
+        "Tests/scalar-sustained/SustainedUi.csproj",
+        "docs/BUILD_PRESERVATION.md",
+        "docs/J2534DIAG_CURRENT_HANDOFF_2026-10-26.md",
+        "docs/J2534DIAG_R33_RELEASE_READINESS_2026-11-29.md",
+        "docs/NATIVE_GUI_PREVIEW_HANDOFF_2026-10-26.md",
+        "docs/R21_RLINK_READINESS_2026-11-23.md",
+        "docs/R22_OWNER_APPROVED_VALIDATION.md",
+        "docs/R22_RELEASE_VALIDATION_2026-11-24.md",
+        "docs/R22_TWELVE_STEP_CHECKPOINT_2026-11-24.md",
+        "docs/R22_USAGE.md",
+        "docs/R23_RELEASE_VALIDATION_2026-11-24.md",
+        "docs/R23_TWELVE_STEP_VALIDATION.md",
+        "docs/R23_USAGE.md",
+        "docs/R24_AUDIT_2026-11-25.md",
+        "docs/R24_RELEASE_VALIDATION_2026-11-25.md",
+        "docs/R24_TWENTY_STEP_CLOSEOUT_2026-11-25.md",
+        "docs/R25_AUDIT_2026-11-25.md",
+        "docs/R25_RELEASE_VALIDATION_2026-11-25.md",
+        "docs/R25_TWENTY_STEP_CLOSEOUT_2026-11-25.md",
+        "docs/R26_ACTUAL_DIALOG_COMPLETION_2026-11-25.md",
+        "docs/R26_AUDIT_2026-11-25.md",
+        "docs/R26_DIALOG_THIRTY_STEP_CHECKPOINT_2026-11-25.md",
+        "docs/R26_OWNER_APPROVED_DIALOG_ATTEMPT_2026-11-25.md",
+        "docs/R26_RELEASE_VALIDATION_2026-11-25.md",
+        "docs/R26_THIRTY_STEP_CLOSEOUT_2026-11-25.md",
+        "docs/R26_USAGE.md",
+        "docs/R27_RELEASE_VALIDATION_2026-11-25.md",
+        "docs/R27_REPORT_CHANGE_PRESERVATION.md",
+        "docs/R27_TWENTY_STEP_REVIEW_2026-11-26.md",
+        "docs/R28_FAILURE_DIALOG_COMPLETION_2026-11-27.md",
+        "docs/R28_FINAL_DISCONNECT_CLOSE.md",
+        "docs/R28_NATIVE_DIALOG_COMPLETION_2026-11-26.md",
+        "docs/R29_RLINK_READINESS_RECONCILIATION_2026-11-27.md",
+        "docs/R29_SAVED_SESSION_REVIEW.md",
+        "docs/R30_MODE06_CORRECTNESS_REVIEW_2026-11-27.md",
+        "docs/R31_MODE06_DISCOVERY_2026-11-28.md",
+        "docs/R32_MODE06_REPORT_2026-11-29.md",
+        "docs/R33_SUSTAINED_SCALAR_REVIEW_2026-11-29.md",
+        "docs/REJECTED_RECORD_RETENTION_AUDIT_2026-11-02.md",
+        "docs/evidence/R19-managed-client.log",
+        "docs/evidence/R19-managed-host.log",
+        "docs/evidence/R20-client.log",
+        "docs/evidence/R20-failed-client.log",
+        "docs/evidence/R20-failed-host.log",
+        "docs/evidence/R20-host.log",
+        "docs/evidence/R21-legacy-client.log",
+        "docs/evidence/R21-legacy-host.log",
+        "docs/evidence/R21-missing-client.log",
+        "docs/evidence/R21-missing-host.log",
+        "docs/evidence/R21-normal-client.log",
+        "docs/evidence/R21-normal-host.log",
+        "docs/evidence/R21-partial-client.log",
+        "docs/evidence/R21-partial-host.log",
+        "docs/evidence/R22-managed-broken-pipe-session.csv",
+        "docs/evidence/R22-managed-brokenpipe-client.log",
+        "docs/evidence/R22-managed-normal-client.log",
+        "docs/evidence/R22-managed-normal-session.csv",
+        "docs/evidence/R29-first-validation.log",
+        "docs/evidence/R29-package-recovery.log",
+        "docs/evidence/R29-saved-report-complete.png",
+        "docs/evidence/R29-saved-report-failure-filter.png",
+        "tools/preserve_build.py"
+      ],
+      "categories": {
+        "automation": 7,
+        "documentation": 62,
+        "runtime-config-assets": 29,
+        "test": 40
+      },
+      "commits_absent_preview": []
+    }
+  ],
+  "overlap": {
+    ".github/workflows/windows-baseline.yml": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      18,
+      21,
+      27,
+      29
+    ],
+    "AGENTS.md": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      18,
+      26,
+      27,
+      29
+    ],
+    "Forms/CanListenerForm.cs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      9,
+      10,
+      11,
+      12,
+      15,
+      16,
+      17,
+      22,
+      29
+    ],
+    "J2534Diag.csproj": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      16,
+      25,
+      26,
+      28,
+      29
+    ],
+    "Services/CanCaptureCsv.cs": [
+      1,
+      4,
+      5
+    ],
+    "Tests/CanCaptureCsvTests.cs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      16,
+      25,
+      26,
+      27,
+      28,
+      29
+    ],
+    "Tests/CanCaptureCsvTests.csproj": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      16,
+      25,
+      26,
+      27,
+      28,
+      29
+    ],
+    "Forms/FuelTrimForm.cs": [
+      2,
+      7,
+      29
+    ],
+    "Forms/MainForm.cs": [
+      2,
+      7,
+      8,
+      14,
+      29
+    ],
+    "Forms/MisfireForm.cs": [
+      2,
+      7,
+      29
+    ],
+    "Services/J2534Manager.cs": [
+      2,
+      7,
+      8,
+      22,
+      28,
+      29
+    ],
+    "Services/CanCapturePump.cs": [
+      3,
+      4,
+      5,
+      6,
+      9,
+      20,
+      22,
+      24,
+      29
+    ],
+    "Tests/CanCapturePumpTests.cs": [
+      3,
+      4,
+      5,
+      6,
+      9,
+      19,
+      20,
+      24,
+      29
+    ],
+    "Services/J2534CanFrameSource.cs": [
+      4,
+      6,
+      24
+    ],
+    "Tests/J2534CanFrameSourceTests.cs": [
+      4,
+      6,
+      9,
+      24
+    ],
+    "Services/CanCaptureIntegrityReport.cs": [
+      5,
+      6,
+      9,
+      20,
+      22,
+      24,
+      29
+    ],
+    "Tests/CanCaptureIntegrityReportTests.cs": [
+      5,
+      6,
+      9,
+      22,
+      24,
+      29
+    ],
+    "Tests/CanDiskCaptureLoggerTests.cs": [
+      5,
+      23
+    ],
+    "Forms/VehicleTabForm.cs": [
+      7,
+      8,
+      29
+    ],
+    "Services/ChannelLifecyclePolicy.cs": [
+      8,
+      29
+    ],
+    "Tests/ChannelLifecyclePolicyTests.cs": [
+      8,
+      14,
+      29
+    ],
+    "Tests/CanFrameClassifierTests.cs": [
+      9,
+      29
+    ],
+    "docs/PART2_ANALYZE_J2534DIAG_HANDOFF_2026-10-16.md": [
+      10,
+      27
+    ],
+    "Services/OfflineCaptureProvenance.cs": [
+      11,
+      12,
+      13
+    ],
+    "Tests/OfflineCaptureProvenanceTests.cs": [
+      11,
+      12,
+      13
+    ],
+    "Services/PendingIntegritySidecar.cs": [
+      16,
+      17,
+      29
+    ],
+    "Tests/PendingIntegritySidecarTests.cs": [
+      16,
+      17,
+      29
+    ],
+    "Services/NativeCanReadBoundary.cs": [
+      25,
+      29
+    ],
+    "Tests/NativeCanReadBoundaryTests.cs": [
+      25,
+      29
+    ],
+    "Services/NativeJ2534StdCallApi.cs": [
+      26,
+      29
+    ],
+    "Services/NativeOwnedCanSession.cs": [
+      26,
+      28
+    ],
+    "docs/J2534DIAG_CURRENT_HANDOFF_2026-10-26.md": [
+      27,
+      28,
+      29
+    ]
+  },
+  "resolved_tree": "8d6c4b86c4d97c879fe18da7bc725b4839513710",
+  "resolution_blob": "3617a7e458365f1cba600fabbfa3684d56d475ba",
+  "resolved_vs_preview": [
+    "M\tdocs/BUILD_PRESERVATION.md",
+    "A\tpreserved-builds/j2534diag/vR30/J2534Diag-R30-Windows.zip",
+    "A\tpreserved-builds/j2534diag/vR30/SHA256SUMS.txt",
+    "A\tpreserved-builds/j2534diag/vR31/J2534Diag-R31-Windows.zip",
+    "A\tpreserved-builds/j2534diag/vR31/SHA256SUMS.txt",
+    "A\tpreserved-builds/j2534diag/vR32/J2534Diag-R32-Windows.zip",
+    "A\tpreserved-builds/j2534diag/vR32/SHA256SUMS.txt",
+    "A\tpreserved-builds/j2534diag/vR33/J2534Diag-R33-Windows.zip",
+    "A\tpreserved-builds/j2534diag/vR33/SHA256SUMS.txt"
+  ],
+  "resolved_vs_master": [
+    "A\t.github/workflows/mode6-discovery.yml",
+    "A\t.github/workflows/mode6-report.yml",
+    "A\t.github/workflows/mode6-review.yml",
+    "A\t.github/workflows/saved-session-review.yml",
+    "A\t.github/workflows/scalar-sustained.yml",
+    "A\t.github/workflows/windows-baseline.yml",
+    "M\tControls/PidDisplayControl.cs",
+    "M\tForms/CanListenerForm.cs",
+    "M\tForms/FuelTrimForm.Designer.cs",
+    "M\tForms/FuelTrimForm.cs",
+    "M\tForms/MainForm.cs",
+    "M\tForms/MisfireForm.cs",
+    "A\tForms/Mode6ReportReviewForm.cs",
+    "A\tForms/SavedSessionReviewForm.cs",
+    "M\tForms/VehicleTabForm.cs",
+    "M\tJ2534Diag.csproj",
+    "M\tMaps/Mode6TidMap.cs",
+    "M\tModels/Mode6Test.cs",
+    "M\tREADME.md",
+    "A\tServices/AtomicIntegritySidecar.cs",
+    "A\tServices/BuildIdentity.cs",
+    "A\tServices/CanCaptureCsv.cs",
+    "A\tServices/CanCaptureIntegrityReport.cs",
+    "A\tServices/CanCapturePump.cs",
+    "A\tServices/CanDiskCaptureLogger.cs",
+    "A\tServices/CanFrameClassifier.cs",
+    "A\tServices/CaptureEvidencePackage.cs",
+    "A\tServices/ChannelLifecyclePolicy.cs",
+    "A\tServices/DiagnosticTransmitPolicy.cs",
+    "A\tServices/FuelTrimSampleState.cs",
+    "A\tServices/FuelTrimSessionReport.cs",
+    "M\tServices/IsoTpParser.cs",
+    "A\tServices/J2534CanFrameSource.cs",
+    "A\tServices/J2534ConnectionOwnership.cs",
+    "M\tServices/J2534Manager.cs",
+    "A\tServices/Mode6DiscoverySession.cs",
+    "A\tServices/Mode6Report.cs",
+    "A\tServices/Mode6Response.cs",
+    "A\tServices/NativeCanReadBoundary.cs",
+    "A\tServices/NativeJ2534DriverCheck.cs",
+    "A\tServices/NativeJ2534StdCallApi.cs",
+    "A\tServices/NativeOwnedCanSession.cs",
+    "A\tServices/NativeSixColumnCanImport.cs",
+    "A\tServices/OfflineCaptureProvenance.cs",
+    "A\tServices/PendingIntegritySidecar.cs",
+    "A\tServices/ReceiveChannelGate.cs",
+    "A\tServices/SavedSessionReport.cs",
+    "A\tTests/AtomicIntegritySidecarTests.cs",
+    "A\tTests/CanCaptureCsvTests.cs",
+    "A\tTests/CanCaptureCsvTests.csproj",
+    "A\tTests/CanCaptureIntegrityReportTests.cs",
+    "A\tTests/CanCapturePumpTests.cs",
+    "A\tTests/CanDiskCaptureLoggerTests.cs",
+    "A\tTests/CanFrameClassifierTests.cs",
+    "A\tTests/CaptureEvidencePackageTests.cs",
+    "A\tTests/CaptureOnlySafetyTests.cs",
+    "A\tTests/ChannelLifecyclePolicyTests.cs",
+    "A\tTests/FuelTrimFormIntegrationTests.cs",
+    "A\tTests/FuelTrimSampleStateTests.cs",
+    "A\tTests/FuelTrimSessionReportTests.cs",
+    "A\tTests/J2534CanFrameSourceTests.cs",
+    "A\tTests/J2534ConnectionOwnershipTests.cs",
+    "A\tTests/NativeCanReadBoundaryTests.cs",
+    "A\tTests/NativeGuiPreviewTests.cs",
+    "A\tTests/NativeJ2534AbiTests.cs",
+    "A\tTests/NativeJ2534InteropSmoke.cs",
+    "A\tTests/NativeOwnedCanSessionTests.cs",
+    "A\tTests/NativeSixColumnCanImportTests.cs",
+    "A\tTests/OfflineCaptureProvenanceTests.cs",
+    "A\tTests/PendingIntegritySidecarTests.cs",
+    "A\tTests/VinStartupTests.cs",
+    "A\tTests/baseline/LegacyIsoTpParser.cs",
+    "A\tTests/discovery/DiscoveryUiTests.cs",
+    "A\tTests/discovery/DiscoveryUiTests.csproj",
+    "A\tTests/discovery/Mode6DiscoveryTests.cs",
+    "A\tTests/discovery/ModelMain.cs",
+    "A\tTests/managed-sim/Host.csproj",
+    "A\tTests/managed-sim/Program.cs",
+    "A\tTests/mode6-report/DetailSelectionWitness.cs",
+    "A\tTests/mode6-report/Example-Synthetic-Session.csv",
+    "A\tTests/mode6-report/Mode6ReportTests.cs",
+    "A\tTests/mode6-report/ModelMain.cs",
+    "A\tTests/mode6-report/ReportUiRecovery.cs",
+    "A\tTests/mode6-report/ReportUiTests.cs",
+    "A\tTests/mode6-report/ReportUiTests.csproj",
+    "A\tTests/mode6/LegacyWitness.cs",
+    "A\tTests/mode6/Mode6PolicyTests.cs",
+    "A\tTests/mode6/Mode6UiTests.cs",
+    "A\tTests/mode6/Mode6UiTests.csproj",
+    "A\tTests/mode6/ModelMain.cs",
+    "A\tTests/native-j2534-mock/mock.cpp",
+    "A\tTests/review/SavedSessionReviewTests.cs",
+    "A\tTests/review/SavedSessionReviewTests.csproj",
+    "A\tTests/scalar-sustained/DisabledWitness.cs",
+    "A\tTests/scalar-sustained/ModelMain.cs",
+    "A\tTests/scalar-sustained/ScalarModels.cs",
+    "A\tTests/scalar-sustained/SustainedUi.cs",
+    "A\tTests/scalar-sustained/SustainedUi.csproj",
+    "A\tdocs/ATOMIC_INTEGRITY_SIDECAR_2026-10-21.md",
+    "A\tdocs/BASELINE_AND_GATES.md",
+    "A\tdocs/CAN_CAPTURE_FAKE_SOURCE_TESTS.md",
+    "A\tdocs/CAN_CAPTURE_RELIABILITY.md",
+    "A\tdocs/CAN_CAPTURE_V2.md",
+    "A\tdocs/CAN_TAB_SHUTDOWN_GUARD_2026-10-20.md",
+    "A\tdocs/CAPTURE_MODE_PARITY_AND_NATIVE_OVERFLOW_AUDIT_2026-10-24.md",
+    "A\tdocs/CONNECTION_LIFECYCLE_VALIDATION.md",
+    "A\tdocs/CROSS_PROJECT_REUSE_CHECKPOINT_2026-10-15.md",
+    "A\tdocs/DISK_BACKED_CAN_CAPTURE.md",
+    "A\tdocs/HOST_READ_PROCESS_TIMING_2026-10-23.md",
+    "A\tdocs/INTEGRATION_RELEASE_AUDIT_2026-10-21.md",
+    "A\tdocs/INTEGRITY_REPORT_RETRY_2026-10-21.md",
+    "A\tdocs/J2534DIAG_CURRENT_HANDOFF_2026-10-26.md",
+    "A\tdocs/J2534DIAG_R33_RELEASE_READINESS_2026-11-29.md",
+    "A\tdocs/J2534_NATIVE_RX_METADATA.md",
+    "A\tdocs/LIVE_CAPTURE_TIMEOUT_THEN_OVERFLOW_2026-10-23.md",
+    "A\tdocs/NATIVE_CAN_REJECTION_ACCOUNTING.md",
+    "A\tdocs/NATIVE_GUI_PREVIEW_HANDOFF_2026-10-26.md",
+    "A\tdocs/NATIVE_READ_RETURN_COUNT_BOUNDARY_2026-10-25.md",
+    "A\tdocs/NATIVE_SIX_COLUMN_OFFLINE_IMPORT.md",
+    "A\tdocs/NATIVE_SOLE_OWNER_LIFECYCLE_2026-10-26.md",
+    "A\tdocs/NATIVE_STDCALL_SIMULATOR_GATE_2026-10-26.md",
+    "A\tdocs/NEXT_INTEGRITY_RECOVERY_GAP_2026-10-21.md",
+    "A\tdocs/OFFLINE_CAPTURE_SOURCE_PROVENANCE_2026-10-16.md",
+    "A\tdocs/OFFLINE_IMPORT_CONSISTENT_SOURCE_2026-10-16.md",
+    "A\tdocs/OFFLINE_SOURCE_MUTATION_GUARD_2026-10-19.md",
+    "A\tdocs/OPERATOR_OFFLINE_IMPORT_2026-10-22.md",
+    "A\tdocs/OPERATOR_USB_LIFECYCLE_CONFIRMED_2026-10-22.md",
+    "A\tdocs/OPERATOR_WINDOWS_LAUNCH_2026-10-21.md",
+    "A\tdocs/PART2_ANALYZE_J2534DIAG_HANDOFF_2026-10-16.md",
+    "A\tdocs/PARTIAL_OVERFLOW_PRESERVATION_GATE_2026-10-24.md",
+    "A\tdocs/PINNED_J2534SHARP_RECEIVE_SOURCE_AUDIT_2026-10-23.md",
+    "A\tdocs/PR17_RELEASE_READINESS_VERIFICATION_2026-10-21.md",
+    "A\tdocs/R21_RLINK_READINESS_2026-11-23.md",
+    "A\tdocs/R22_OWNER_APPROVED_VALIDATION.md",
+    "A\tdocs/R22_RELEASE_VALIDATION_2026-11-24.md",
+    "A\tdocs/R22_TWELVE_STEP_CHECKPOINT_2026-11-24.md",
+    "A\tdocs/R22_USAGE.md",
+    "A\tdocs/R23_RELEASE_VALIDATION_2026-11-24.md",
+    "A\tdocs/R23_TWELVE_STEP_VALIDATION.md",
+    "A\tdocs/R23_USAGE.md",
+    "A\tdocs/R24_AUDIT_2026-11-25.md",
+    "A\tdocs/R24_RELEASE_VALIDATION_2026-11-25.md",
+    "A\tdocs/R24_TWENTY_STEP_CLOSEOUT_2026-11-25.md",
+    "A\tdocs/R25_AUDIT_2026-11-25.md",
+    "A\tdocs/R25_RELEASE_VALIDATION_2026-11-25.md",
+    "A\tdocs/R25_TWENTY_STEP_CLOSEOUT_2026-11-25.md",
+    "A\tdocs/R26_ACTUAL_DIALOG_COMPLETION_2026-11-25.md",
+    "A\tdocs/R26_AUDIT_2026-11-25.md",
+    "A\tdocs/R26_DIALOG_THIRTY_STEP_CHECKPOINT_2026-11-25.md",
+    "A\tdocs/R26_OWNER_APPROVED_DIALOG_ATTEMPT_2026-11-25.md",
+    "A\tdocs/R26_RELEASE_VALIDATION_2026-11-25.md",
+    "A\tdocs/R26_THIRTY_STEP_CLOSEOUT_2026-11-25.md",
+    "A\tdocs/R26_USAGE.md",
+    "A\tdocs/R27_RELEASE_VALIDATION_2026-11-25.md",
+    "A\tdocs/R27_REPORT_CHANGE_PRESERVATION.md",
+    "A\tdocs/R27_TWENTY_STEP_REVIEW_2026-11-26.md",
+    "A\tdocs/R28_FAILURE_DIALOG_COMPLETION_2026-11-27.md",
+    "A\tdocs/R28_FINAL_DISCONNECT_CLOSE.md",
+    "A\tdocs/R28_NATIVE_DIALOG_COMPLETION_2026-11-26.md",
+    "A\tdocs/R29_RLINK_READINESS_RECONCILIATION_2026-11-27.md",
+    "A\tdocs/R29_SAVED_SESSION_REVIEW.md",
+    "A\tdocs/R30_MODE06_CORRECTNESS_REVIEW_2026-11-27.md",
+    "A\tdocs/R31_MODE06_DISCOVERY_2026-11-28.md",
+    "A\tdocs/R32_MODE06_REPORT_2026-11-29.md",
+    "A\tdocs/R33_SUSTAINED_SCALAR_REVIEW_2026-11-29.md",
+    "A\tdocs/RECEIVE_TIMING_PREVIEW_VERIFIED_2026-10-24.md",
+    "A\tdocs/REJECTED_RECORD_RETENTION_AUDIT_2026-11-02.md",
+    "A\tdocs/RLINK_X3_CAPTURE_ONLY_VALIDATION.md",
+    "A\tdocs/RLINK_X3_USB_IDLE_SMOKE_TEST_2026-10-14.md",
+    "A\tdocs/SHARED_CONNECTION_OWNERSHIP_DESIGN_2026-10-26.md",
+    "A\tdocs/STARTUP_LATENCY_HYPOTHESIS_2026-10-24.md",
+    "A\tdocs/WINDOWS_ENGINEERING_PREVIEW_2026-10-21.md",
+    "A\tdocs/evidence/R19-managed-client.log",
+    "A\tdocs/evidence/R19-managed-host.log",
+    "A\tdocs/evidence/R20-client.log",
+    "A\tdocs/evidence/R20-failed-client.log",
+    "A\tdocs/evidence/R20-failed-host.log",
+    "A\tdocs/evidence/R20-host.log",
+    "A\tdocs/evidence/R21-legacy-client.log",
+    "A\tdocs/evidence/R21-legacy-host.log",
+    "A\tdocs/evidence/R21-missing-client.log",
+    "A\tdocs/evidence/R21-missing-host.log",
+    "A\tdocs/evidence/R21-normal-client.log",
+    "A\tdocs/evidence/R21-normal-host.log",
+    "A\tdocs/evidence/R21-partial-client.log",
+    "A\tdocs/evidence/R21-partial-host.log",
+    "A\tdocs/evidence/R22-managed-broken-pipe-session.csv",
+    "A\tdocs/evidence/R22-managed-brokenpipe-client.log",
+    "A\tdocs/evidence/R22-managed-normal-client.log",
+    "A\tdocs/evidence/R22-managed-normal-session.csv",
+    "A\tdocs/evidence/R29-first-validation.log",
+    "A\tdocs/evidence/R29-package-recovery.log",
+    "A\tdocs/evidence/R29-saved-report-complete.png",
+    "A\tdocs/evidence/R29-saved-report-failure-filter.png"
+  ],
+  "feature_preservation_document_contained_in_master": true,
+  "all_missing_commits_metadata_only": true,
+  "resolved_change_categories": {
+    "documentation": 1,
+    "preserved-build": 8
+  },
+  "compiled_resource_asset_config_inputs_checked": 73,
+  "compiled_inputs_differ_from_accepted": [],
+  "all_test_csproj_compile_paths_present": true,
+  "runtime_ancestor_heads": 15,
+  "nonancestor_policy_heads": 14,
+  "prospective_only_conflict": "docs/BUILD_PRESERVATION.md",
+  "candidate_vs_master_categories": {
+    "automation": 6,
+    "runtime-config-assets": 40,
+    "documentation": 97,
+    "test": 51
+  }
+}

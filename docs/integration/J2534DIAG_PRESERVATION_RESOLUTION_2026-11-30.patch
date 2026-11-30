@@ -1,0 +1,26 @@
+diff --git a/docs/BUILD_PRESERVATION.md b/docs/BUILD_PRESERVATION.md
+index 3fdd1d2..3617a7e 100644
+--- a/docs/BUILD_PRESERVATION.md
++++ b/docs/BUILD_PRESERVATION.md
+@@ -106,0 +107,21 @@ No rebuild, vehicle/provider operation, acceptance rerun or PR29 merge. This com
++
++
++## November 28, 2026 — R31 scoped offline acceptance preserved
++
++Exact tested R31 package (1912701bytes, SHA256 `3331300ff707b3c64e27f5edc662486c15c5f92827d94693f4b59a8f2ebfb267`; EXE `1e88570626de244c7ae1154c4f8c591c4497b35b4807e4a20ffe1bb41c7b5841`) is now on master at `acc2413b9191753e37fa92d831433d3ab9d3eb16`. One focused Windows run46170048742 passed102 checks with zero handles; actual UI and package inspected. This is offline software acceptance; R30 remains owner-PC fallback, physical installed-SRX qualification remains separate.
++
++Unmodified preserve_build.py with --push passed hash/copy/checksum/rotation/local commit18d000f; CLI push failed absent credentials. Authenticated Git Data API published identical ZIP blob2725f41bf450b3867f6157c23e60ba1697d79a62 and whole script-generated treedcd8196339dc9bb7297057aba484d612aec1eab1, preserve message and guarded non-force master update. No substitute build/hash bypass. Remote Git ZIP/EXE hash and CRC readback pass. The tree now holds exactly vR30/vR31 ZIPs/checksums; R29 rotated only from the tree, retained in history at af83c0188d097885fa2501b3e54023a5c8f240e5 and independently rehashed. Runtime feature PR29 remains Draft/unmerged; no mirror refresh claimed. Full owner acceptance/receipt is on feature/native-gui-capture-preview; use the explicit [owning-branch link](https://github.com/bmcleid/J2534Diag-Independent/blob/feature/native-gui-capture-preview/docs/R31_MODE06_DISCOVERY_2026-11-28.md).
++
++
++## November29,2026 — R32 report acceptance preserved
++
++Exact corrected R32 delivery ZIP1937172bytes SHA256 `1315afd6a9535c1d8c5a183ad71ce65b2eb0f91f400e31e039fb14b230323672`, EXE `c2d4f7568dc1a34eef03700b90d696fb0be87d38345bc1c11ed88895c058e860`, is on master at `5114717e0b92f602ce81aaf677e6b971cb09f4ae`. First hosted gate46325604216 failed selection-detail update after43model+16UI passes; exact first-EXE defect reproduced; corrected46325890261 passed11 scoped remaining UI checks, reusing43+16. Source663290dd2ce0e282e93c594081500e726bce6ab4. Actual screenshot/package/9payloadhash/source/run/CRC and remote ZIP/EXE readback verified. Software offline acceptance only; [full owner record](https://github.com/bmcleid/J2534Diag-Independent/blob/feature/native-gui-capture-preview/docs/R32_MODE06_REPORT_2026-11-29.md).
++
++Unmodified preserve_build.py --push --keep3 passed identity/copy/checksum/local commit4b4c4a6; CLI push failed absent credentials. Authenticated guarded non-force API published identical blob1c54821b563f7476c49e22f7c469ac2dfbb9d017/whole script tree9d87d6eca0edfaf14c35a3d144147671fac5dd0b and preserve message; remote commit metadata differs. No hash mismatch or substitute rebuild. Current tree intentionally holds vR30/vR31/vR32 ZIP/checksum folders so owner-PC R30 fallback remains directly available alongside the two newest offline builds. R29 remains recoverable in history. No mirror refresh/runtime PR merge or provider/vehicle operation claimed.
++
++
++## November29,2026 — R33 sustained scalar correction preserved
++
++Exact tested R33 ZIP1937840bytes SHA256 `bf35c8db12c83252ef8d584df1950e47595c2fab5cf7da6a7f64c15b35a1363a`, EXE `3ddf628cd141b5a9dc08e014a791ca29cb3b73b56fcd38b4d2eeec2e68481dbb`, is on master `0c445ed3cb8ed2909fb316277ac39adf7427a2aa`. Source666e60440f4b5e7954ff7f15d0dcb421f0485d5e, one focused Windows46336497073/job141577932574 SUCCESS,66checks and exact accepted R32 defect witness. Disabled cached prerequisites no longer create new history points. Package9payloadhashes/source/run/CRC and remote ZIP/EXE readback pass. Offline software acceptance only, no owner/vehicle repeat. [Owner acceptance](https://github.com/bmcleid/J2534Diag-Independent/blob/feature/native-gui-capture-preview/docs/R33_SUSTAINED_SCALAR_REVIEW_2026-11-29.md).
++
++Unmodified preserve_build.py --push --keep4 passed hash/copy/checksum/local commit6280c04; CLI push lacked credentials. Authenticated guarded non-force API published identical blob0a94c91486ff58c45cb861bfd51d206b6ead8fc0 and whole script tree60646949e9ae7024faf048b28c3467446124b71c with preserve message. Remote metadata differs; no hash bypass/substitute rebuild. Current tree retains R30/R31/R32/R33 so R30 owner-PC fallback and all newer accepted offline stages remain directly available. No runtime PR29 merge or mirror refresh claimed.

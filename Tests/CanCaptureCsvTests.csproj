@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Release</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <OutputType>Exe</OutputType>
+    <Prefer32Bit>false</Prefer32Bit>
+    <RootNamespace>J2534Diag.Tests</RootNamespace>
+    <AssemblyName>CanCaptureCsvTests</AssemblyName>
+    <TargetFrameworkVersion>v4.8.1</TargetFrameworkVersion>
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="Microsoft.VisualBasic" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="J2534-Sharp, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\J2534-Sharp.1.0.0-CI00036\lib\net48\J2534-Sharp.dll</HintPath>
+    </Reference>
+    <Compile Include="CanCaptureCsvTests.cs" />
+    <Compile Include="FuelTrimSessionReportTests.cs" />
+    <Compile Include="..\Services\FuelTrimSessionReport.cs"><Link>FuelTrimSessionReport.cs</Link></Compile>
+    <Compile Include="VinStartupTests.cs" />
+    <Compile Include="baseline\LegacyIsoTpParser.cs" />
+    <Compile Include="..\Services\IsoTpParser.cs"><Link>IsoTpParser.cs</Link></Compile>
+    <Compile Include="..\Models\IsoTpFrameEventArgs.cs"><Link>IsoTpFrameEventArgs.cs</Link></Compile>
+    <Compile Include="..\Models\IseTpFrameType.cs"><Link>IseTpFrameType.cs</Link></Compile>
+    <Compile Include="FuelTrimSampleStateTests.cs" />
+    <Compile Include="FuelTrimFormIntegrationTests.cs" />
+    <Compile Include="..\Services\FuelTrimSampleState.cs"><Link>FuelTrimSampleState.cs</Link></Compile>
+    <Compile Include="CaptureEvidencePackageTests.cs" />
+    <Compile Include="..\Services\CaptureEvidencePackage.cs"><Link>CaptureEvidencePackage.cs</Link></Compile>
+    <Compile Include="CaptureOnlySafetyTests.cs" />
+    <Compile Include="ChannelLifecyclePolicyTests.cs" />
+    <Compile Include="..\Services\ChannelLifecyclePolicy.cs"><Link>ChannelLifecyclePolicy.cs</Link></Compile>
+    <Compile Include="..\Services\DiagnosticTransmitPolicy.cs"><Link>DiagnosticTransmitPolicy.cs</Link></Compile>
+    <Compile Include="CanDiskCaptureLoggerTests.cs" />
+    <Compile Include="CanCaptureIntegrityReportTests.cs" />
+    <Compile Include="AtomicIntegritySidecarTests.cs" />
+    <Compile Include="PendingIntegritySidecarTests.cs" />
+    <Compile Include="..\Services\PendingIntegritySidecar.cs"><Link>PendingIntegritySidecar.cs</Link></Compile>
+    <Compile Include="..\Services\AtomicIntegritySidecar.cs"><Link>AtomicIntegritySidecar.cs</Link></Compile>
+    <Compile Include="..\Services\CanCaptureIntegrityReport.cs"><Link>CanCaptureIntegrityReport.cs</Link></Compile>
+    <Compile Include="..\Services\CanDiskCaptureLogger.cs"><Link>CanDiskCaptureLogger.cs</Link></Compile>
+    <Compile Include="CanCapturePumpTests.cs" />
+    <Compile Include="CanFrameClassifierTests.cs" />
+    <Compile Include="NativeSixColumnCanImportTests.cs" />
+    <Compile Include="OfflineCaptureProvenanceTests.cs" />
+    <Compile Include="..\Services\OfflineCaptureProvenance.cs"><Link>OfflineCaptureProvenance.cs</Link></Compile>
+    <Compile Include="..\Services\NativeSixColumnCanImport.cs"><Link>NativeSixColumnCanImport.cs</Link></Compile>
+    <Compile Include="..\Services\CanFrameClassifier.cs"><Link>CanFrameClassifier.cs</Link></Compile>
+    <Compile Include="J2534CanFrameSourceTests.cs" />
+    <Compile Include="NativeCanReadBoundaryTests.cs" />
+    <Compile Include="NativeOwnedCanSessionTests.cs" />
+    <Compile Include="J2534ConnectionOwnershipTests.cs" />
+    <Compile Include="..\Services\J2534ConnectionOwnership.cs"><Link>J2534ConnectionOwnership.cs</Link></Compile>
+    <Compile Include="NativeJ2534AbiTests.cs" />
+    <Compile Include="NativeJ2534InteropSmoke.cs" />
+    <Compile Include="NativeGuiPreviewTests.cs" />
+    <Compile Include="..\Services\NativeJ2534DriverCheck.cs"><Link>NativeJ2534DriverCheck.cs</Link></Compile>
+    <Compile Include="..\Services\NativeOwnedCanSession.cs"><Link>NativeOwnedCanSession.cs</Link></Compile>
+    <Compile Include="..\Services\NativeJ2534StdCallApi.cs"><Link>NativeJ2534StdCallApi.cs</Link></Compile>
+    <Compile Include="..\Services\NativeCanReadBoundary.cs"><Link>NativeCanReadBoundary.cs</Link></Compile>
+    <Compile Include="..\Services\J2534CanFrameSource.cs"><Link>J2534CanFrameSource.cs</Link></Compile>
+    <Compile Include="..\Services\CanCapturePump.cs"><Link>CanCapturePump.cs</Link></Compile>
+    <Compile Include="..\Services\ReceiveChannelGate.cs"><Link>ReceiveChannelGate.cs</Link></Compile>
+    <Compile Include="..\Services\CanCaptureCsv.cs">
+      <Link>CanCaptureCsv.cs</Link>
+    </Compile>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
+
+

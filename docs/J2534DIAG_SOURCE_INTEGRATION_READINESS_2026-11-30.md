@@ -1,5 +1,7 @@
 # J2534Diag source integration readiness — November 30, 2026 Eastern
 
+**Current checkpoint — November 30, 2026:** Source integration is complete through PR31/master merge3173542719954b687401c95cb79a7a7c6c2cfda1. [Completion record](J2534DIAG_SOURCE_INTEGRATION_COMPLETED_2026-11-30.md). Older preparation-only/no-merge/mainline-pending statements below describe their original dated checkpoint and are superseded for this authorized integration. R33 accepted executable and physical-qualification limits are unchanged.
+
 Owner: Part 4 - Analyze J2534Diag. All twenty authorized preparation steps are complete. This is a concrete integration proposal and source audit; no runtime branch was merged, rebased, retargeted, deleted or promoted from Draft. Accepted R33 and the R30 owner-PC fallback remain unchanged. No new ZIP, provider connection, diagnostic transmission or vehicle test.
 
 ## Outcome

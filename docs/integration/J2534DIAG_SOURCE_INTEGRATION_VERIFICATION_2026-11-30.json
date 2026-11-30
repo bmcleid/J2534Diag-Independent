@@ -1,0 +1,102 @@
+{
+  "master": "db741f8ab03d6a1057f33e3f770dde3fd29c9574",
+  "preview": "d0dc4baa3b2e4cee41913f4c0e2630e0cb7f48bf",
+  "accepted_runtime": "666e60440f4b5e7954ff7f15d0dcb421f0485d5e",
+  "resolved_tree": "eca54540e3582c3d68c086e351beeee99fa154f2",
+  "changed_from_preview": [
+    "docs/BUILD_PRESERVATION.md",
+    "preserved-builds/j2534diag/vR30/J2534Diag-R30-Windows.zip",
+    "preserved-builds/j2534diag/vR30/SHA256SUMS.txt",
+    "preserved-builds/j2534diag/vR31/J2534Diag-R31-Windows.zip",
+    "preserved-builds/j2534diag/vR31/SHA256SUMS.txt",
+    "preserved-builds/j2534diag/vR32/J2534Diag-R32-Windows.zip",
+    "preserved-builds/j2534diag/vR32/SHA256SUMS.txt",
+    "preserved-builds/j2534diag/vR33/J2534Diag-R33-Windows.zip",
+    "preserved-builds/j2534diag/vR33/SHA256SUMS.txt"
+  ],
+  "product_inputs_unchanged": true,
+  "project_items": 73,
+  "test_and_workflow_inputs_unchanged": true,
+  "preserved_packages": [
+    {
+      "version": "R30",
+      "bytes": 1901701,
+      "sha256": "fb0f81ff5549ddab9796643e5e45fabb53f02de17af3ff1c72d3fca64a6ec015",
+      "blob": "961c03ee4342e5a96af93dec87df4c00891bb685"
+    },
+    {
+      "version": "R31",
+      "bytes": 1912701,
+      "sha256": "3331300ff707b3c64e27f5edc662486c15c5f92827d94693f4b59a8f2ebfb267",
+      "blob": "2725f41bf450b3867f6157c23e60ba1697d79a62"
+    },
+    {
+      "version": "R32",
+      "bytes": 1937172,
+      "sha256": "1315afd6a9535c1d8c5a183ad71ce65b2eb0f91f400e31e039fb14b230323672",
+      "blob": "1c54821b563f7476c49e22f7c469ac2dfbb9d017"
+    },
+    {
+      "version": "R33",
+      "bytes": 1937840,
+      "sha256": "bf35c8db12c83252ef8d584df1950e47595c2fab5cf7da6a7f64c15b35a1363a",
+      "blob": "0a94c91486ff58c45cb861bfd51d206b6ead8fc0"
+    }
+  ],
+  "tree_elements": [
+    {
+      "path": "docs/BUILD_PRESERVATION.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3617a7e458365f1cba600fabbfa3684d56d475ba"
+    },
+    {
+      "path": "preserved-builds/j2534diag/vR30/J2534Diag-R30-Windows.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "961c03ee4342e5a96af93dec87df4c00891bb685"
+    },
+    {
+      "path": "preserved-builds/j2534diag/vR30/SHA256SUMS.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3aca535f8161010c97547cfb6cda2dccfa36709b"
+    },
+    {
+      "path": "preserved-builds/j2534diag/vR31/J2534Diag-R31-Windows.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2725f41bf450b3867f6157c23e60ba1697d79a62"
+    },
+    {
+      "path": "preserved-builds/j2534diag/vR31/SHA256SUMS.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b7c7f5f4ae60177fcf337c40ba22a1f87d94cf6b"
+    },
+    {
+      "path": "preserved-builds/j2534diag/vR32/J2534Diag-R32-Windows.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1c54821b563f7476c49e22f7c469ac2dfbb9d017"
+    },
+    {
+      "path": "preserved-builds/j2534diag/vR32/SHA256SUMS.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6fc132c3e015ec220d000f432ea4b24d97499f49"
+    },
+    {
+      "path": "preserved-builds/j2534diag/vR33/J2534Diag-R33-Windows.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a94c91486ff58c45cb861bfd51d206b6ead8fc0"
+    },
+    {
+      "path": "preserved-builds/j2534diag/vR33/SHA256SUMS.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "647325f6794d81f7be8b3a40dd57fa6c0b31a33d"
+    }
+  ]
+}

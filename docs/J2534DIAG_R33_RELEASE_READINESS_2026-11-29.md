@@ -1,5 +1,7 @@
 # J2534Diag R33 preview readiness and usage
 
+**Current checkpoint — November 30, 2026:** Source integration is complete through PR31/master merge3173542719954b687401c95cb79a7a7c6c2cfda1. [Completion record](J2534DIAG_SOURCE_INTEGRATION_COMPLETED_2026-11-30.md). Older preparation-only/no-merge/mainline-pending statements below describe their original dated checkpoint and are superseded for this authorized integration. R33 accepted executable and physical-qualification limits are unchanged.
+
 November 29, 2026 Eastern. Owner: Part 4 - Analyze J2534Diag, independent utility within the 2012 Cadillac SRX project. Scope: the authorized final twenty-step readiness review, not another feature release or a claim of complete vehicle qualification.
 
 ## Decision and frozen scope

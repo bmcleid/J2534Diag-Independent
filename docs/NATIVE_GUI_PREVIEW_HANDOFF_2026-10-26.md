@@ -1,5 +1,16 @@
 # J2534Diag native CAN Listener GUI preview — October 26, 2026
 
+## November29,2026 Eastern — R33 sustained scalar review complete
+
+Current scoped offline product **R33/666e60440f4b5e7954ff7f15d0dcb421f0485d5e**. [Twenty-step record, reused coverage, primary formulas and exact evidence](R33_SUSTAINED_SCALAR_REVIEW_2026-11-29.md). Exact R32 baseline reproduced8inappropriate new chart points using disabled cached prerequisites. R33 requires enabled RPM/throttle and both bank trim PIDs before recording a new point; existing history/report evidence retained. Default monotonic time remains unchanged; deterministic clock seam supports offline coverage.
+
+One focused Windows46336497073/job141577932574 SUCCESS first run/no retry:66checks (30model+36production UI/evidence),600half-second logical cycles,7200accepted/7230eligible/30coalesced, two responders, full CSV value/source/arrival/freshness comparison and six1200-count PID summaries. Delayed/partial stale, exact2s zero, disabled dependencies and retired backlog/new generation pass. Exact R32 witness ran BEFORE candidate build; no old regression/native/virtual/close/dialog/owner/vehicle suites repeated. Zero providers/handles; actual logs/UI/independent CSV inspected. Five logical minutes is not real-time throughput or vehicle qualification.
+
+ZIP1937840bytes SHA256bf35c8db12c83252ef8d584df1950e47595c2fab5cf7da6a7f64c15b35a1363a, EXE3ddf628cd141b5a9dc08e014a791ca29cb3b73b56fcd38b4d2eeec2e68481dbb; Librarylibfile_709d631b83748191a9cb35069bc57a14. Combined evidencelibfile_0b879ef168a48191b17c18743e26f7db. All9payloadhashes/CRC/source/run verified. **Exact accepted ZIP on master0c445ed3cb8ed2909fb316277ac39adf7427a2aa**, identical unmodified-script tree and remote bytes verified; --keep4 retains R30/R31/R32/R33.
+
+R30 remains owner-PC fallback; R32 owner-PC synthetic report opening remains confirmed without repeat. No new owner launch/scan required. Current source remains feature/native-gui-capture-preview, PR29 open/Draft/unmerged. No provider/vehicle connection, diagnostic transmission, clear/programming/actuation or sibling runtime work. Installed-SRX Mode06 interpretation and physical sustained accuracy remain unverified. All20 offline actions complete; no claim entire physical scanner objective is complete.
+
+
 ## November29,2026 Eastern — R32 Mode06 report milestone complete
 
 Current scoped offline product **R32/663290dd2ce0e282e93c594081500e726bce6ab4**. [Twenty-step record, failures, exact package and remaining limits](R32_MODE06_REPORT_2026-11-29.md). Separate schema1 .mode6.json exports raw support bitmaps, source-specific results/request outcomes and provenance from a consistent revision snapshot. New Export/Open Mode06 buttons; offline source/MID/search/raw-details viewer has no manager/transport. Save cancel/failure retains evidence; unsaved close/replacement prompts before disconnect. Existing scalar CSV format/viewer unchanged.

@@ -30,6 +30,8 @@ namespace J2534Diag
         private static readonly byte[] UdsVinResponseMask29Bit = { 0xFF, 0xFF, 0xFF, 0x00 };
         private static readonly byte[] UdsVinResponsePattern29Bit = { 0x18, 0xDA, 0xF1, 0x00 };
 
+        public ReceiveChannelGate ReceiveGate { get; } = new ReceiveChannelGate();
+
         public API Api { get; private set; }
         public Device Device { get; private set; }
         public Channel Channel { get; private set; }
@@ -38,6 +40,10 @@ namespace J2534Diag
         public string Vin { get; private set; }
         public BitType BitMode { get; set; } = BitType.BITS_11; // Default to 11-bit mode
         public VinRequestMode VinMode { get; set; } = VinRequestMode.ObdMode09;
+        // Application-level capture-only mode: no VIN, PID, routine, or
+        // ISO-TP flow-control transmissions from this application's code.
+        // A J2534 CAN channel may still electrically ACK frames.
+        public bool CaptureOnlyMode { get; private set; }
 
         private IsoTpParser _isoTpParser;
         private Thread _monitorThread;
@@ -54,8 +60,176 @@ namespace J2534Diag
             //Initialize(vciApi.Filename, Protocol.CAN, Baud.CAN_500000, ConnectFlag.NONE);
         }
 
+        // Distinct from ReceiveGate: this lease must cover the entire
+        // managed device lifecycle, including reconnect and VIN monitoring.
+        private bool _managedLeaseHeld;
+
+        private void RequireManagedConnectionLease()
+        {
+            if (_managedLeaseHeld) return;
+            if (!J2534ConnectionOwnership.TryAcquire(this, "J2534-Sharp managed connection"))
+                throw new InvalidOperationException(
+                    "J2534 connection already owned by " +
+                    J2534ConnectionOwnership.CurrentOwner + ".");
+            _managedLeaseHeld = true;
+        }
+
+        private void ReleaseManagedLeaseIfClosed()
+        {
+            if (!_managedLeaseHeld || Channel != null || Device != null ||
+                Api != null || _monitorThread != null ||
+                ReceiveGate.CurrentOwner != null)
+                return;
+            J2534ConnectionOwnership.Release(this);
+            _managedLeaseHeld = false;
+        }
+
+        private NativeJ2534StdCallApi _nativeApi;
+        private NativeDriverIdentity _nativeDriver;
+        public NativeOwnedCanSession NativeSession { get; private set; }
+        public bool NativeModeSelected => _nativeDriver != null;
+        public bool NativeCaptureActive => NativeSession != null && NativeSession.IsReceiving;
+        public bool HasConnectionOrSelection =>
+            NativeModeSelected || NativeSession != null ||
+            Channel != null || Device != null || Api != null || _managedLeaseHeld ||
+            _nativeApi != null || _monitorThread != null || _cts != null;
+        public NativeDriverIdentity SelectedNativeDriver => _nativeDriver;
+
+        // PREPARE ONLY. The actual native channel is opened immediately
+        // before CAN Listener starts reading, not minutes earlier on Connect.
+        // Prevents pre-capture driver receive-queue accumulation.
+        public NativeDriverIdentity PrepareNativeCaptureOnly(string registeredDriverPath)
+        {
+            if (HasConnectionOrSelection || ReceiveGate.CurrentOwner != null)
+                throw new InvalidOperationException(
+                    "Disconnect and fully stop the current J2534 connection before selecting a new receiver.");
+            var identity = NativeJ2534DriverCheck.Inspect(registeredDriverPath);
+            _nativeDriver = identity;
+            CaptureOnlyMode = true;
+            BitMode = BitType.BITS_11;
+            return identity;
+        }
+
+        public void StartNativeCapture()
+        {
+            if (_nativeDriver == null)
+                throw new InvalidOperationException("Choose native receiver and a verified DLL first.");
+            if (ReceiveGate.CurrentOwner != "CAN_CAPTURE")
+                throw new InvalidOperationException("Native start requires the CAN Listener receive lease.");
+            if (NativeSession != null || _nativeApi != null)
+                throw new InvalidOperationException("Prior native channel needs cleanup before restart.");
+            // Verify that same *bytes* selected earlier still exist immediately
+            // before opening a device. Not an OS/driver signature guarantee.
+            var identity = NativeJ2534DriverCheck.Inspect(_nativeDriver.FullPath);
+            if (!string.Equals(identity.Sha256, _nativeDriver.Sha256, StringComparison.Ordinal))
+                throw new InvalidOperationException(
+                    "J2534 driver file changed since selection. Disconnect and reselect.");
+            _nativeApi = new NativeJ2534StdCallApi(identity.FullPath);
+            NativeSession = new NativeOwnedCanSession(_nativeApi,
+                () => Channel == null && Device == null && Api == null && _monitorThread == null);
+            try
+            {
+                NativeSession.Start(true);
+            }
+            catch
+            {
+                // Start() handles partial channel cleanup; never hide a failed
+                // close by discarding a still-owned session.
+                StopNativeCapture();
+                throw;
+            }
+        }
+
+        public void StopNativeCapture()
+        {
+            if (NativeSession != null)
+            {
+                NativeSession.Stop();    // Throws and retains ownership on unsafe cleanup.
+                NativeSession.Dispose();
+                NativeSession = null;
+            }
+            if (_nativeApi != null)
+            {
+                _nativeApi.Dispose();   // Does not unload while handles may remain.
+                _nativeApi = null;
+            }
+        }
+
+        private void StopVinMonitorSafely()
+        {
+            ChannelLifecyclePolicy.RequireUnowned(ReceiveGate);
+            if (!ChannelLifecyclePolicy.RequestStopAndWait(_monitorThread, _cts, 5000))
+                throw new InvalidOperationException(
+                    "VIN receive monitor has not stopped. J2534 connection is retained; retry after the monitor exits.");
+            _monitorThread = null;
+            _cts?.Dispose();
+            _cts = null;
+            _isoTpParser?.Reset();
+        }
+
+        /// <summary>
+        /// Close an idle J2534 connection. Refuses if any application capture
+        /// or diagnostic reader still holds its receive lease.
+        /// </summary>
+        public string LastDisconnectOutcome { get; private set; } = "Not attempted";
+        public event Action<string> DisconnectOutcomeChanged;
+        private void ReportDisconnect(string outcome)
+        {
+            LastDisconnectOutcome = outcome;
+            // An evidence/UI subscriber must never change driver cleanup behavior.
+            var handlers = DisconnectOutcomeChanged;
+            if (handlers != null) foreach (Action<string> handler in handlers.GetInvocationList())
+                try { handler(outcome); } catch (Exception ex) { Debug.WriteLine(ex); }
+        }
+        public void Disconnect()
+        {
+            ReportDisconnect("Pending");
+            try
+            {
+            StopVinMonitorSafely();
+            if (NativeModeSelected || NativeSession != null || _nativeApi != null)
+            {
+                StopNativeCapture();    // Refuses to discard handles on failure.
+                _nativeDriver = null;
+                CaptureOnlyMode = false;
+            }
+            CloseChannelAndDevice();
+            ReleaseManagedLeaseIfClosed();
+            _mainForm?.UpdateSelectedVehicle(false, null);
+                ReportDisconnect("Succeeded");
+            }
+            catch (Exception ex)
+            {
+                ReportDisconnect("Failed: " + ex.GetType().Name + ": " + ex.Message);
+                throw;
+            }
+        }
+
+        private void CloseChannelAndDevice()
+        {
+            // Preserve the remaining handles if a driver rejects a close:
+            // never claim a successful disconnection prematurely.
+            Channel?.Dispose();
+            Channel = null;
+            Device?.Dispose();
+            Device = null;
+            Api?.Dispose();
+            Api = null;
+            Vin = null;
+            EcmRxId = null;
+            CaptureOnlyMode = false;
+        }
+
         public void Initialize(string dllFileName)
         {
+            RequireManagedConnectionLease();  // Acquire BEFORE touching the driver.
+            try
+            {
+            StopVinMonitorSafely();
+            CloseChannelAndDevice();
+            // A refused reconnect still belongs to the retained old connection.
+            LastDisconnectOutcome = "Not attempted for current connection";
+            CaptureOnlyMode = false;
             Vin = null;
 
             var attempts = new (BitType BitMode, VinRequestMode VinMode)[]
@@ -71,36 +245,91 @@ namespace J2534Diag
                 VinMode = attempt.VinMode;
                 InitializeChannel(dllFileName);
 
-                if (Vin == null)
+                if (Vin != null && Vin.Length == 17) return;
+            }
+            throw new InvalidOperationException("No complete VIN received. Active connection was closed; use capture-only explicitly if identification is unavailable.");
+            }
+            catch (Exception startup)
+            {
+                try
                 {
-                    Debug.WriteLine($"VIN not received for {VinMode} on {BitMode}.");
-                    continue;
+                    StopVinMonitorSafely();
+                    CloseChannelAndDevice();
                 }
-                else if (Vin.Length == 17)
+                catch (Exception cleanup)
                 {
-                    Debug.WriteLine($"VIN: {Vin} (Time: {DateTime.Now:HH:mm:ss.fff}) via {VinMode} on {BitMode}.");
-                    return;
+                    throw new AggregateException("VIN startup and cleanup failed; connection ownership retained.", startup, cleanup);
                 }
-                else
+                finally { ReleaseManagedLeaseIfClosed(); }
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// Open CAN only for the independent CAN capture listener. Unlike
+        /// Initialize(), this path does NOT send VIN requests, start a VIN
+        /// monitor, run ISO-TP, or create any diagnostic transmit messages.
+        /// Filters are installed later by CanListenerForm under its lease.
+        /// Not guaranteed physically silent: J2534 CAN may ACK frames.
+        /// </summary>
+        public long CaptureOnlyChannelOpenedHostTicks { get; private set; }
+
+        public void InitializeCaptureOnly(string dllFileName, BitType bitMode)
+        {
+            if (string.IsNullOrWhiteSpace(dllFileName))
+                throw new ArgumentException("Select an installed J2534 DLL.", nameof(dllFileName));
+            if (bitMode != BitType.BITS_11 && bitMode != BitType.BITS_29)
+                throw new ArgumentOutOfRangeException(nameof(bitMode));
+            RequireManagedConnectionLease();
+            try
+            {
+                // Keep the same owner across a managed reconnect.
+                StopVinMonitorSafely();
+                CloseChannelAndDevice();
+                LastDisconnectOutcome = "Not attempted for current connection";
+                // Register each acquired handle immediately so that any
+                // failed next step can be safely retried on cleanup.
+                Api = APIFactory.GetAPI(dllFileName);
+                Device = Api.GetDevice();
+                Channel = Device.GetChannel(
+                    Protocol.CAN, Baud.CAN_500000,
+                    bitMode == BitType.BITS_11 ? ConnectFlag.NONE : ConnectFlag.CAN_29BIT_ID);
+                Channel.DefaultTxFlag = bitMode == BitType.BITS_11
+                    ? TxFlag.NONE : TxFlag.CAN_29BIT_ID;
+                BitMode = bitMode;
+                CaptureOnlyMode = true;
+                CaptureOnlyChannelOpenedHostTicks = System.Diagnostics.Stopwatch.GetTimestamp();
+                // No diagnostic transmit, VIN monitor or background RX here.
+            }
+            catch (Exception startup)
+            {
+                // Never clear handle fields blindly if Dispose fails.
+                try
                 {
-                    Debug.WriteLine($"VIN Incomplete: {Vin} (Time: {DateTime.Now:HH:mm:ss.fff}) via {VinMode} on {BitMode}, trying again.");
-                    // Only allow 1 retry here
-                    InitializeChannel(dllFileName);
+                    if (_monitorThread == null && ReceiveGate.CurrentOwner == null)
+                        CloseChannelAndDevice();
                 }
-                if(!string.IsNullOrEmpty(Vin))
+                catch (Exception cleanup)
                 {
-                    return;
+                    throw new AggregateException(
+                        "Capture-only initialization and cleanup both failed; ownership retained.",
+                        startup, cleanup);
                 }
+                finally { ReleaseManagedLeaseIfClosed(); }
+                throw;
             }
         }
 
         private void InitializeChannel(string dllFileName)
         {
-            if (Channel != null) { try { Channel.Dispose(); } catch { } }
-            if (Device != null) { try { Device.Dispose(); } catch { } }
-            if (Api != null) { try { Api.Dispose(); } catch { } }
-            Api = APIFactory.GetAPI(dllFileName);
-            Device = Api.GetDevice();
+            StopVinMonitorSafely();
+            // One API/device lifetime covers the bounded VIN attempts. Only the
+            // channel changes between address modes; no driver unload/reopen race.
+            Channel?.Dispose();
+            Channel = null;
+            Vin = null;
+            if (Api == null) Api = APIFactory.GetAPI(dllFileName);
+            if (Device == null) Device = Api.GetDevice();
 
             EcmRxId = GetRequestCanId();
             Channel = Device.GetChannel(Protocol.CAN, Baud.CAN_500000, BitMode == BitType.BITS_11 ? ConnectFlag.NONE : ConnectFlag.CAN_29BIT_ID);
@@ -140,7 +369,7 @@ namespace J2534Diag
                         foreach (var msg in resp.Messages)
                         {
                             // Process immediately
-                            _isoTpParser.ProcessMessage(msg.Data);
+                            ProcessVinMessage(msg.Data);
                         }
                     }
                     catch (Exception ex)
@@ -184,16 +413,39 @@ namespace J2534Diag
                 vinRequest[6] = 0xF1;
                 vinRequest[7] = 0x90;
             }
-            Channel.SendMessage(vinRequest);
-            Thread.Sleep(2); // Give some time for the request to be sent
+            try
+            {
+                SendDiagnosticMessage(vinRequest);
+                Thread.Sleep(2); // Give some time for the request to be sent
 
-            _monitorThread.Join(3000); // Wait for thread to complete
-            Channel.StopMsgFilter(filterId);
-            Channel.ClearMsgFilters();
+                // Preserve the original VIN response window before shutdown.
+                // Joining for up to three seconds allows the monitor to collect
+                // a reply; a timed join alone does not prove thread exit.
+                _monitorThread.Join(3000);
+            }
+            finally
+            {
+                // Even a failed transmit must stop the reader BEFORE removing
+                // filters or attempting another J2534 channel connection.
+                StopVinMonitorSafely();
+                Channel.StopMsgFilter(filterId);
+                Channel.ClearMsgFilters();
+            }
+        }
+
+        // Central gate for all application-originated diagnostic frames.
+        // This is independent of CAN electrical acknowledgements by the VCI.
+        public void SendDiagnosticMessage(IEnumerable<byte> message)
+        {
+            DiagnosticTransmitPolicy.RequireActiveDiagnostics(CaptureOnlyMode);
+            if (Channel == null || Channel.IsDisposed)
+                throw new InvalidOperationException("A J2534 diagnostic channel must be connected before transmitting.");
+            Channel.SendMessage(message);
         }
 
         public void SendFlowControl(byte[] canId, int blockSize = 0, int separationTime = 0)
         {
+            DiagnosticTransmitPolicy.RequireActiveDiagnostics(CaptureOnlyMode);
             var fc = new byte[12];
             Array.Copy(canId, 0, fc, 0, 4);
             fc[4] = 0x30;
@@ -207,80 +459,59 @@ namespace J2534Diag
             //    fc[11] = 0x55;
             //}
 
-            Channel.SendMessage(fc);
+            SendDiagnosticMessage(fc);
 
             //Debug.WriteLine($"Flow Control sent: {BitConverter.ToString(fc)} (Time: {DateTime.Now:HH:mm:ss.fff})");
         }
 
-        private void IsoTpParser_FrameReceived(object sender, IsoTpFrameEventArgs e)
+        private bool IsVinResponseId(byte[] canId)
         {
-            switch (e.FrameType)
-            {
-                case IsoTpFrameType.SingleFrame:
-                    // Handle single frame (e.Payload)
-                    break;
-
-                case IsoTpFrameType.FirstFrame:
-                    // Insert a small delay to ensure timing is right for flow control
-                    Thread.Sleep(2);
-
-                    // Always send FC to the sender of the First Frame
-                    SendFlowControl(
-                        BitMode == BitType.BITS_11
-                            ? Build11BitFlowControlId(e.CanId)
-                            : BuildUdsFlowControlId(e.CanId),
-                        blockSize: 0,
-                        separationTime: 2
-                    );
-                    Thread.Sleep(2);
-
-                    // Print partial VIN for debugging
-                    Vin = ExtractPartialVin(e.Payload);
-                    Debug.WriteLine($"VIN (partial): {Vin} (Time: {DateTime.Now:HH:mm:ss.fff})");
-
-                    break;
-
-                case IsoTpFrameType.ConsecutiveFrame:
-                    string newPartialVin = ExtractPartialVin(e.Payload);
-                    if (!string.IsNullOrEmpty(newPartialVin) && newPartialVin.Length > 16)
-                    {
-                        Vin = newPartialVin;
-                        //mainForm.UpdateSelectedVehicle(newPartialVin, "", "");
-                    }
-                    break;
-
-            }
+            if (canId == null || canId.Length != 4) return false;
+            if (BitMode == BitType.BITS_29)
+                return canId[0] == 0x18 && canId[1] == 0xDA && canId[2] == 0xF1;
+            return canId[0] == 0 && canId[1] == 0 && canId[2] == 7 &&
+                (VinMode == VinRequestMode.ObdMode09 ? canId[3] == 0xE8 :
+                    canId[3] >= 0xE8 && canId[3] <= 0xEF);
         }
 
-        string ExtractPartialVin(byte[] payload)
+        private bool HasVinPrefix(byte[] payload)
         {
-            // Handle OBD2 VIN
-            if (payload.Length >= 2 && payload[0] == 0x49 && payload[1] == 0x02)
+            return payload != null && payload.Length >= 3 &&
+                (VinMode == VinRequestMode.ObdMode09 ?
+                    payload[0] == 0x49 && payload[1] == 0x02 && payload[2] == 0x01 :
+                    payload[0] == 0x62 && payload[1] == 0xF1 && payload[2] == 0x90);
+        }
+
+        private void ProcessVinMessage(byte[] data)
+        {
+            if (data == null || data.Length < 5 || data.Length > 12 ||
+                !IsVinResponseId(data.Take(4).ToArray())) return;
+            if ((data[4] >> 4) == 1)
             {
-                int vinStart = 3;
-                if (payload.Length > vinStart)
+                // VIN prefix plus seventeen characters: unrelated FFs never trigger FC.
+                if (data.Length != 12 || (((data[4] & 15) << 8) | data[5]) != 20 ||
+                    !HasVinPrefix(data.Skip(6).ToArray()))
                 {
-                    int vinLen = Math.Min(17, payload.Length - vinStart);
-                    if (vinLen > 0)
-                    {
-                        return System.Text.Encoding.ASCII.GetString(payload, vinStart, vinLen);
-                    }
+                    _isoTpParser.Reset();
+                    return;
                 }
             }
-            // Handle UDS VIN
-            else if (payload.Length >= 3 && payload[0] == 0x62 && payload[1] == 0xF1 && payload[2] == 0x90)
+            _isoTpParser.ProcessMessage(data);
+        }
+
+        private void IsoTpParser_FrameReceived(object sender, IsoTpFrameEventArgs e)
+        {
+            if (!IsVinResponseId(e.CanId) || !HasVinPrefix(e.Payload)) return;
+            if (e.FrameType == IsoTpFrameType.FirstFrame)
             {
-                int vinStart = 3;
-                if (payload.Length > vinStart)
-                {
-                    int vinLen = Math.Min(17, payload.Length - vinStart);
-                    if (vinLen > 0)
-                    {
-                        return System.Text.Encoding.ASCII.GetString(payload, vinStart, vinLen);
-                    }
-                }
+                SendFlowControl(BitMode == BitType.BITS_11 ? Build11BitFlowControlId(e.CanId) :
+                    BuildUdsFlowControlId(e.CanId), blockSize: 0, separationTime: 2);
+                return;
             }
-            return string.Empty;
+            if (!e.IsComplete || e.Payload.Length != 20 || Vin != null) return;
+            byte[] characters = e.Payload.Skip(3).ToArray();
+            if (characters.Any(c => !((c >= '0' && c <= '9') || (c >= 'A' && c <= 'Z')))) return;
+            Vin = System.Text.Encoding.ASCII.GetString(characters);
         }
 
         private byte[] GetRequestCanId()
@@ -330,22 +561,6 @@ namespace J2534Diag
         public void Dispose()
         {
             Disconnect();
-        }
-
-        internal void Disconnect()
-        {
-            Channel?.Dispose();
-            Device?.Dispose();
-            Api?.Dispose();
-
-            Channel = null;
-            Device = null;
-            Api = null;
-            Vin = null;
-
-            _mainForm.UpdateSelectedVehicle(false, null);
-
-
         }
     }
 }

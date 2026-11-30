@@ -1,0 +1,133 @@
+name: Focused Mode06 report
+on:
+  push:
+    paths:
+      - 'Forms/MisfireForm.cs'
+      - 'Services/Mode6DiscoverySession.cs'
+      - 'Services/Mode6Report.cs'
+      - 'Forms/Mode6ReportReviewForm.cs'
+      - 'Forms/MainForm.cs'
+      - 'Tests/mode6-report/**'
+      - '.github/workflows/mode6-report.yml'
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  focused:
+    if: "contains(github.event.head_commit.message, '[mode6-report]')"
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: microsoft/setup-msbuild@v2
+      - uses: NuGet/setup-nuget@v2
+      - name: Offline provider preflight
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force diagnostics | Out-Null
+          foreach ($view in @([Microsoft.Win32.RegistryView]::Registry64,[Microsoft.Win32.RegistryView]::Registry32)) {
+            foreach ($hive in @([Microsoft.Win32.RegistryHive]::LocalMachine,[Microsoft.Win32.RegistryHive]::CurrentUser)) {
+              $root = [Microsoft.Win32.RegistryKey]::OpenBaseKey($hive,$view)
+              try {
+                foreach ($name in @('SOFTWARE\PassThruSupport.04.04','SOFTWARE\PassThruSupport.05.00')) {
+                  $key = $root.OpenSubKey($name)
+                  if ($key) { try { if ($key.GetSubKeyNames().Count -ne 0) { throw 'Registered provider found' } } finally { $key.Dispose() } }
+                }
+              } finally { $root.Dispose() }
+            }
+          }
+          'RegisteredProviders=0;Physical=False' | Set-Content diagnostics/preflight.txt
+      - uses: actions/download-artifact@v4
+        if: "contains(github.event.head_commit.message, '[report-detail-fix]')"
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46325604216
+          name: J2534Diag-R32-failed-gate-runtime
+          path: baseline
+      - uses: actions/download-artifact@v4
+        if: "contains(github.event.head_commit.message, '[report-detail-fix]')"
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46325604216
+          name: J2534Diag-R32-report-evidence
+          path: baseline-evidence
+      - name: Reproduce exact first-R32 selection defect without rebuilding baseline
+        if: "contains(github.event.head_commit.message, '[report-detail-fix]')"
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ((Get-FileHash baseline/J2534Diag.exe -Algorithm SHA256).Hash -ne '354792512ef88a1f03e559c36cefba6dd262145e99139cc6b816da7dd2c94e3b') { throw 'Wrong baseline' }
+          $csc = Join-Path (Split-Path (Get-Command msbuild.exe).Source) 'Roslyn/csc.exe'
+          & $csc /nologo /out:diagnostics/DetailSelectionWitness.exe /r:System.Windows.Forms.dll /r:System.Core.dll Tests/mode6-report/DetailSelectionWitness.cs
+          if ($LASTEXITCODE -ne 0) { throw 'Witness compile failed' }
+          & diagnostics/DetailSelectionWitness.exe (Resolve-Path baseline/J2534Diag.exe).Path (Resolve-Path baseline-evidence/Example-Synthetic-Mode06.mode6.json).Path 2>&1 | Tee-Object diagnostics/detail-witness.log
+          if ($LASTEXITCODE -ne 0) { throw 'Defect witness did not reproduce' }
+      - name: Build R32 and focused report harness
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          nuget restore J2534Diag.sln -NonInteractive
+          if ($LASTEXITCODE -ne 0) { throw 'Restore failed' }
+          $identity = Get-Content Services/BuildIdentity.cs -Raw
+          $identity.Replace('SourceCommit = "workspace"',('SourceCommit = "'+$env:GITHUB_SHA+'"')) | Set-Content Services/BuildIdentity.cs -Encoding UTF8
+          & msbuild.exe J2534Diag.sln /p:Configuration=Release '/p:Platform=Any CPU' /verbosity:minimal 2>&1 | Tee-Object diagnostics/build.log
+          if ($LASTEXITCODE -ne 0) { throw 'Product build failed' }
+          & msbuild.exe Tests/mode6-report/ReportUiTests.csproj /p:Configuration=Release /verbosity:minimal 2>&1 | Tee-Object diagnostics/harness-build.log
+          if ($LASTEXITCODE -ne 0) { throw 'Harness build failed' }
+      - name: Focused model and report export/import UI with zero handles
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $hash = (Get-FileHash bin/Release/J2534Diag.exe -Algorithm SHA256).Hash
+          $arguments = @((Join-Path $pwd diagnostics))
+          if ('${{ contains(github.event.head_commit.message, '[report-detail-fix]') }}' -eq 'true') { $arguments += '--resume-detail' }
+          $p = Start-Process Tests/mode6-report/bin/Release/ReportUiTests.exe -ArgumentList $arguments -PassThru -RedirectStandardOutput diagnostics/focused.log -RedirectStandardError diagnostics/focused-error.log
+          if (-not $p.WaitForExit(120000)) { Stop-Process -Id $p.Id -Force; throw 'Focused gate exceeded two minutes' }
+          Get-Content diagnostics/focused.log
+          Get-Content diagnostics/focused-error.log
+          if ($p.ExitCode -ne 0) { throw "Focused acceptance failed $($p.ExitCode)" }
+          if ((Get-FileHash bin/Release/J2534Diag.exe -Algorithm SHA256).Hash -ne $hash) { throw 'Tested executable mutated' }
+      - name: Package exact tested R32 executable
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          @('J2534Diag R32 - Mode06 evidence export and offline review',
+            'Export Mode06 report creates a separate versioned .mode6.json evidence file.',
+            'Open Mode06 report opens historical evidence without ECU requests.',
+            'The original scalar CSV viewer remains separate and unchanged.',
+            'Example-Synthetic-Mode06.mode6.json is entirely synthetic test evidence.',
+            'Missing/unverified/advertised/no-result are distinct from observed zero.',
+            'Exporter identity in reports is a claim; file SHA-256 identifies the opened bytes.',
+            'No physical SRX validation. Keep R30 owner-PC fallback and R31 unchanged.',
+            "SourceCommit=$env:GITHUB_SHA") | Set-Content bin/Release/R32_README.txt
+          Copy-Item diagnostics/Example-Synthetic-Mode06.mode6.json bin/Release/Example-Synthetic-Mode06.mode6.json
+          $out = (Resolve-Path bin/Release).Path
+          $hashes = Get-ChildItem $out -File | Sort-Object Name | ForEach-Object { (Get-FileHash $_.FullName -Algorithm SHA256).Hash+'  '+$_.Name }
+          @('Release=R32',"SourceCommit=$env:GITHUB_SHA","WorkflowRun=$env:GITHUB_RUN_ID",'FocusedMode06Report=PASS','Physical=False','ProviderHandles=0','Vehicle=UNVERIFIED','PayloadSHA256:') + $hashes | Set-Content bin/Release/ENGINEERING_PREVIEW_MANIFEST.txt
+          New-Item -ItemType Directory -Force deliverables | Out-Null
+          Compress-Archive bin/Release/* deliverables/J2534Diag-R32-Windows.zip
+          "ExecutableSHA256=$((Get-FileHash bin/Release/J2534Diag.exe -Algorithm SHA256).Hash)" | Set-Content diagnostics/package.txt
+          "PackageSHA256=$((Get-FileHash deliverables/J2534Diag-R32-Windows.zip -Algorithm SHA256).Hash)" | Add-Content diagnostics/package.txt
+          Copy-Item bin/Release/ENGINEERING_PREVIEW_MANIFEST.txt diagnostics/runtime-manifest.txt
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: J2534Diag-R32-Windows
+          path: deliverables/J2534Diag-R32-Windows.zip
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: J2534Diag-R32-failed-gate-runtime
+          path: bin/Release/**
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: J2534Diag-R32-report-evidence
+          path: diagnostics/**
+          retention-days: 30

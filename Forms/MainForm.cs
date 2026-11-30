@@ -16,10 +16,32 @@ namespace J2534Diag
         private FuelTrimForm fuelTrimForm;
         private CanListenerForm canListenerForm;
         private MisfireForm misfireForm;
+        private SavedSessionReviewForm _savedSessionReview;
+        private Action _disconnectForClose;
+        private Action<Exception> _reportCloseFailure;
 
         public MainForm()
         {
             InitializeComponent();
+            _disconnectForClose = () =>
+            {
+                try
+                {
+                    if (j2534Manager?.HasConnectionOrSelection == true) j2534Manager.Disconnect();
+                }
+                finally { vehicleTabForm?.RefreshConnectionControls(); }
+            };
+            _reportCloseFailure = ex => MessageBox.Show(
+                "The connection could not close safely. The application and report remain open.\n" + ex.Message,
+                "Close incomplete", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            Text = "J2534Diag " + BuildIdentity.Description;
+            MinimumSize = new System.Drawing.Size(680, 500);
+            var savedTab = new TabPage("Saved session") { Name = "tabSavedSession" };
+            tabControl1.TabPages.Add(savedTab);
+            _savedSessionReview = new SavedSessionReviewForm { TopLevel = false, Dock = DockStyle.Fill,
+                FormBorderStyle = FormBorderStyle.None };
+            savedTab.Controls.Add(_savedSessionReview);
+            _savedSessionReview.Show();
         }
 
         public void UpdateSelectedVehicle(bool connected, string vin)
@@ -32,15 +54,16 @@ namespace J2534Diag
 
             if (!connected)
             {
-                //TODO CLEANUP ALERT
-                //MessageBox.Show("Vehicle not connected.");
+                selectedVehicleControl.SetVehicle(false, "", "");
                 return;
             }
 
-            if(vin == null)
+            if (string.IsNullOrEmpty(vin))
             {
-                //TODO CLEANUP ALERT
-                //MessageBox.Show("VIN Not detected via OBDII.");
+                selectedVehicleControl.SetVehicle(true, "",
+                    j2534Manager?.CaptureOnlyMode == true
+                        ? "Capture-only: VIN intentionally not requested"
+                        : "VIN unavailable");
                 return;
             }
 
@@ -123,6 +146,9 @@ namespace J2534Diag
                 fuelTrimForm.Show();
                 canListenerForm.Show();
                 misfireForm.Show();
+                // Intercept navigation BEFORE the selected page changes.
+                // A blocked CAN receive/write shutdown must retain its visible tab.
+                tabControl1.Selecting += TabControl_SelectingWithCaptureGuard;
             }
             catch (Exception ex)
             {
@@ -134,8 +160,62 @@ namespace J2534Diag
 
         protected override void OnFormClosing(FormClosingEventArgs e)
         {
+            // Stop in-process readers before disposing the shared J2534 channel.
+            // A blocked driver read retains ownership; keep the application open
+            // rather than unloading the driver beneath an active worker.
+            if (canListenerForm != null && !canListenerForm.PrepareToClose())
+            {
+                e.Cancel = true;
+                return;
+            }
+            fuelTrimForm?.StopListening();
+            misfireForm?.StopListening();
+            if (j2534Manager?.ReceiveGate.CurrentOwner != null)
+            {
+                e.Cancel = true;
+                _reportCloseFailure(new InvalidOperationException(
+                    "The J2534 channel is still owned by " + j2534Manager.ReceiveGate.CurrentOwner +
+                    ". Close the active diagnostic session before exiting."));
+                return;
+            }
+            // Mode06 cancellation/save failure must keep the app and connection alive.
+            if (misfireForm != null && !misfireForm.ConfirmMode6ReportBeforeClose())
+            { e.Cancel = true; return; }
+            try
+            {
+                if (fuelTrimForm != null)
+                {
+                    if (!fuelTrimForm.ConfirmReportForApplicationClose(_disconnectForClose,
+                        j2534Manager?.HasConnectionOrSelection == true))
+                    {
+                        e.Cancel = true;
+                        return;
+                    }
+                }
+                else _disconnectForClose();
+            }
+            catch (Exception ex)
+            {
+                e.Cancel = true;
+                _reportCloseFailure(ex);
+                return;
+            }
+            // Cleanup has already completed before any close-time snapshot.
+            // A second Dispose/Disconnect here would create events after saving.
             base.OnFormClosing(e);
-            j2534Manager?.Dispose();
+        }
+
+        private void TabControl_SelectingWithCaptureGuard(object sender, TabControlCancelEventArgs e)
+        {
+            if (canListenerForm == null || e.TabPage == null) return;
+            if (tabControl1.SelectedTab == tabControl1.TabPages["tabCanListener"] &&
+                e.TabPage != tabControl1.TabPages["tabCanListener"] &&
+                !canListenerForm.StopListening())
+            {
+                // StopListening retains the receive lease on worker/writer/filter
+                // cleanup failure. Do not leave the capture tab until retry succeeds.
+                e.Cancel = true;
+            }
         }
 
         private void tabControl1_SelectedIndexChanged(object sender, EventArgs e)
@@ -144,6 +224,20 @@ namespace J2534Diag
             fuelTrimForm?.StopListening();
             canListenerForm?.StopListening();
             misfireForm?.StopListening();
+
+            // Capture-only is a distinct connection state. The fuel trim and
+            // misfire tabs issue outbound diagnostic requests, so neither may
+            // automatically start after selecting those tabs.
+            if (j2534Manager?.CaptureOnlyMode == true)
+            {
+                if (tabControl1.SelectedTab == tabControl1.TabPages["tabFuelTrim"] ||
+                    tabControl1.SelectedTab == tabControl1.TabPages["tabMisfireMonitor"])
+                    MessageBox.Show(
+                        "Capture-only connection is active. This tab requires diagnostic requests and will not poll the vehicle.\n" +
+                        "Use CAN Listener for capture, or explicitly reconnect in active diagnostics mode.",
+                        "Capture-only mode", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
 
             if (tabControl1.SelectedTab == tabControl1.TabPages["tabFuelTrim"])
             {

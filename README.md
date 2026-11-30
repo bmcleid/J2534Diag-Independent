@@ -1,72 +1,40 @@
-﻿# J2534Diag Drivability Scanner
+# J2534Diag independent Windows preview
 
-**J2534Diag** is an open source drivability scanner for Windows, designed to interface with a J2534 pass-thru device ("J2534 Box") and communicate with OBDII vehicles using Mode 1 and Mode 6. The application provides advanced diagnostics, including fuel trim mapping, misfire monitoring, and CAN network message analysis.
+J2534Diag provides CAN capture, six standard Mode01 scalar displays and observed-history charts, bounded experimental Mode06 discovery, and offline review of saved evidence. This workstream is separate from OneApp, Vgate, GenericDiagnosticTool and GM ECU Simulator.
 
----
+## Current accepted scope
 
-## Features
+R33 is the latest **offline software-accepted** preview: runtime source `666e60440f4b5e7954ff7f15d0dcb421f0485d5e`. R30 remains the owner-PC fallback. Exact accepted R30/R31/R32/R33 ZIPs and checksums are preserved on `master`; runtime development remains on `feature/native-gui-capture-preview`, PR #29, Draft and unmerged. A checkout of master is not the latest preview source.
 
-- **J2534 Pass-Thru Support:** Communicates with most SAE J2534-compliant devices.
-- **OBDII Mode 1 & Mode 6:** Reads standard and manufacturer-specific PIDs, including live data and on-board monitoring results.
-- **Fuel Trim Mapping:** Visualizes short- and long-term fuel trims across RPM and throttle bins.
-- **Misfire Analysis:** Displays misfire counts and related Mode 6 data.
-- **CAN Network Listener:** Captures and displays raw CAN messages for advanced diagnostics and reverse engineering.
-- **VIN Decoding:** Integrates with the NHTSA API to decode VINs and display vehicle information.
-- **Multi-Manufacturer Support:** Primarily tested on GM vehicles (2008–2023, including Global A and Vehicle Intelligence Platform), with limited testing on Audi and Toyota.
+- CAN recording/import retains raw provenance and explicit integrity limits. Historical native capture evidence does not prove lossless bus capture or current installed-driver compatibility.
+- Fuel Trims distinguishes source, freshness, unknown and genuine zero. R33 excludes disabled prerequisites from new chart points; its sustained synthetic checks cover 7,200 observations, not actual Cadillac accuracy or real-time throughput.
+- Experimental Mode06 discovery requests only advertised implemented monitors within its bounds. Saved results preserve raw values, unknown scaling and outcomes. GM reference labels do not establish this SRX's installed support or live cylinder activity.
+- Scalar Schema2 CSV review and separate `.mode6.json` review operate offline. R29 scalar sample opening and R32 Mode06 sample opening were observed on the owner PC at their recorded scopes.
+- Close/export failure recovery preserves in-memory evidence. Reports are bounded; autosave, crash recovery and recovery of evicted detail are not established capabilities.
 
----
+See the [release readiness and usage record](docs/J2534DIAG_R33_RELEASE_READINESS_2026-11-29.md), [R33 evidence](docs/R33_SUSTAINED_SCALAR_REVIEW_2026-11-29.md), and [current owner handoff](docs/NATIVE_GUI_PREVIEW_HANDOFF_2026-10-26.md). Broader compatibility, proprietary TCM/TFP decoding, exact installed Mode06 support/scaling and sustained vehicle accuracy remain UNVERIFIED.
 
-## Getting Started
+## Offline use
 
-### Prerequisites
+No adapter or vehicle connection is needed to review saved reports. Windows and .NET Framework 4.8.1 are required to run the accepted Windows application; Visual Studio is needed only to build source.
 
-- Windows 10 or later
-- .NET Framework 4.8.1
-- Visual Studio 2022 (recommended)
-- A compatible J2534 pass-thru device with drivers installed
+1. Use an already extracted accepted package and launch `J2534Diag.exe` while disconnected. Keep its supporting files together.
+2. For this application's scalar Schema2 CSV, select **Saved session → Open saved session…**.
+3. For a `.mode6.json` report, select **Misfire Monitor → Open Mode06 report…** while disconnected. This opens a separate offline viewer; it does not require Connect.
+4. Use the viewer's filters, search and selected-record details. Synthetic examples are demonstrations, not vehicle evidence. Recorded exporter/hash/VIN fields are claims; the file hash identifies the opened bytes.
 
-### Installation
+No new installation, scan or screenshot is requested. A new ZIP is delivered only when there is a specific owner-use purpose; intermediate work stays in the project record.
 
-1. **Clone the repository:**
-2. **Open the solution in Visual Studio 2022.**
-3. **Restore NuGet packages** (e.g., Newtonsoft.Json).
-4. **Build the solution.**
-5. **Connect your J2534 device and run the application.**
+## Connection modes — reference only
 
----
+Connect is a separate operation. The managed capture-only choice opens a receive channel without application VIN/PID requests. Native capture preparation checks the selected DLL; its provider opens later at CAN Listener Start. Capture-only does not disable electrical CAN acknowledgements by the adapter.
 
-## Usage
+Explicit active diagnostics can send VIN requests (Mode09/02 and UDS22/F190 fallbacks). Selecting Fuel Trims or Misfire Monitor on an active connection can start Mode01 polling or bounded Mode06 discovery, including applicable ISO-TP flow control. Automatic VIN identification applies to active mode only. None of these vehicle operations is requested by the offline instructions above.
 
-- Select your J2534 device from the dropdown and click **Connect**.
-- Navigate between tabs to view fuel trims, misfire data, and CAN messages.
-- VIN decoding is automatic upon connection.
-- For best results, use with GM vehicles from 2008–2023.
+**Clear Charts** clears chart history in the application; it is not a vehicle DTC or adaptation reset. This preview makes no verified SRX programming, actuation or proprietary transmission-decoding claim.
 
----
+## Source development
 
-## Contributing
+Use the owning feature branch and follow `AGENTS.md`, the shared coordination gate and the linked evidence records. Building requires Visual Studio 2022, the .NET Framework 4.8.1 targeting pack and restored NuGet dependencies. A fresh rebuild is not an accepted historical package; do not relabel it as one. Do not merge the stacked draft PRs without owner authorization.
 
-This project is a work in progress and **pull requests are welcome**!  
-The codebase needs improvement, refactoring, and broader testing.  
-If you encounter issues or have suggestions, please open an issue or submit a PR.
-
----
-
-## Legal & Disclaimer
-
-- **License:** MIT. Use for anything you want. No credit required.
-- **Warranty:** None. No warranty express or implied.  
-- **Liability:** Use at your own risk. The authors and contributors are **not liable** for any damages or consequences resulting from the use of this software.
-- **Intended Use:** Designed for educational and ethical purposes only.  
-  Please use any information contained herein responsibly and lawfully.
-
-> **Note:**  
-> All code for v1.0 was generated by GitHub Copilot utilizing the GPT-4.1 Model.
-
----
-
-## Acknowledgments
-
-- SAE J2534 API and community (Especially J2534-Sharp)
-- NHTSA VIN Decoder API
-- Open source contributors
+See the repository license for terms.

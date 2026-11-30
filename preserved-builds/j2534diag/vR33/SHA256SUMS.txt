@@ -1,0 +1,1 @@
+bf35c8db12c83252ef8d584df1950e47595c2fab5cf7da6a7f64c15b35a1363a  J2534Diag-R33-Windows.zip

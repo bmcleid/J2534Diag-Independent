@@ -2,10 +2,7 @@ diff --git a/docs/BUILD_PRESERVATION.md b/docs/BUILD_PRESERVATION.md
 index 3fdd1d2..3617a7e 100644
 --- a/docs/BUILD_PRESERVATION.md
 +++ b/docs/BUILD_PRESERVATION.md
-@@ -104,3 +104,24 @@ Exact accepted packages recovered from Librarylibfile_4f18c58c0de88191a8770ff153
- Remote Git fetch/readback independently verified exact ZIP bytes/SHA256, checksum-file text, ZIP CRC and embedded EXE SHA256: R30c3a9fe6c3f58e1b35b636538d58e5fa2e55170d16cc5240283cc75932877d30b; R29c4a9b9cf8602d9d3dfcda0cadb29792302e21ea4b62c9f2a7362fff3f126ad0f. R29 commit's parent is the R30 preserve commit. Final preserved-builds/j2534diag tree contains exactly vR29 andvR30, each with its ZIP andSHA256SUMS.txt. Mirrors can recover these blobs through Git; no mirror refresh on another machine is claimed.
- 
- No rebuild, vehicle/provider operation, acceptance rerun or PR29 merge. This completes binary-preservation backfill, not the remaining scanner functional qualification.
+@@ -106,0 +107,21 @@ No rebuild, vehicle/provider operation, acceptance rerun or PR29 merge. This com
 +
 +
 +## November 28, 2026 — R31 scoped offline acceptance preserved

@@ -19,11 +19,11 @@ Original ISO15031-5:2006 AnnexB Tables B.7–B.10, B.13 and B.18 reviewed: PID06
 
 Primary source: https://share.qclt.com/%E6%B1%BD%E8%BD%A6%E8%AF%8A%E6%96%AD%E5%8D%8F%E8%AE%AE2/ISO-15031-5%5B1%5D.pdf (Tables B.7–10 pp120–121, B.13 p123, B.18 p124, printed pagination). The redirected Autonerdz1979v3 PDF was inaccessible; it is not treated as verified evidence.
 
-## Candidate defect and correction
+## Confirmed defect and correction
 
-Source inspection: FuelTrimForm.RefreshFuelDisplay(recordHistory:true) hides a disabled gauge, but its old TryBank call has no enabled prerequisite check. A fresh cached disabled trim/RPM/throttle can therefore contribute a NEW chart point when another scalar update arrives. Proposed scoped correction uses an enabled-PID-aware TryBank overload, requiring both trim PIDs, RPM and throttle for the selected bank. Existing historical cells and saved observations are retained. Unaffected enabled bank continues; no disabled value becomes a fabricated zero.
+Source inspection: FuelTrimForm.RefreshFuelDisplay(recordHistory:true) hides a disabled gauge, but its old TryBank call has no enabled prerequisite check. A fresh cached disabled trim/RPM/throttle can therefore contribute a NEW chart point when another scalar update arrives. The verified scoped correction uses an enabled-PID-aware TryBank overload, requiring both trim PIDs, RPM and throttle for the selected bank. Existing historical cells and saved observations are retained. Unaffected enabled bank continues; no disabled value becomes a fabricated zero.
 
-A Windows witness must reproduce eight inappropriate points across six disabled-prerequisite cases on the unchanged exact R32 executable, with zero providers/handles, BEFORE candidate compilation proceeds. Candidate has a private monotonic timestamp delegate defaulting to Stopwatch.GetTimestamp, used consistently at receive/accept/display/export/stop, allowing deterministic logical-time testing without waiting five actual minutes. Production clock/freshness policy remains the same two seconds. No support discovery or physical diagnostic request is added.
+The Windows witness reproduced eight inappropriate points across six disabled-prerequisite cases on the unchanged exact R32 executable, with zero providers/handles, BEFORE candidate compilation proceeded. Candidate has a private monotonic timestamp delegate defaulting to Stopwatch.GetTimestamp, used consistently at receive/accept/display/export/stop, allowing deterministic logical-time testing without waiting five actual minutes. Production clock/freshness policy remains the same two seconds. No support discovery or physical diagnostic request is added.
 
 ## New focused gate design
 
@@ -77,3 +77,7 @@ The runtime correction is warranted by the exact baseline witness. New package d
 | 20 | Owner/current handoff/shared registry/coordination/index updated and read back; final receipt below. |
 
 All20 authorized offline review/fix/verification actions are complete at this scope. Physical installed-SRX compatibility/accuracy remains a separate UNVERIFIED boundary, not a failed offline gate or a request to repeat accepted tests. No additional owner action is required.
+
+## Final synchronization receipts
+
+Owner record/current handoff closure2675fab4f100375d3b80ad17e70eed5682b95d96 read back. Canonical registry4a95c810331b748b4b71fdd100b0fd8a71765964 and cross-track2f557a70e6142dce90f332665c684f344610abff read back with the exact R33 entry. Shared Index same identitylibfile_e6eb5452640c8191baf62dbcbb1cc5ed guarded294→295 update succeeded, local identity applied, new acceptance/master-preservation entry read back; current unrelated track entries retained. PR29 rechecked open/Draft/unmerged. No automatic transcript synchronization/mirror refresh claimed.

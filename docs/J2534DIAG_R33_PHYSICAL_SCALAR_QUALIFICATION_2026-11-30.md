@@ -25,3 +25,16 @@ Bullet3 requires actual response attribution, displayed/exported value agreement
 The scalar CSV does not include raw CAN payload bytes. It can prove application-observation consistency, not a fresh raw-byte-to-sensor accuracy measurement by itself. If actual raw responses or suitable same-condition independent reference are absent, retain raw/vehicle-accuracy qualification as pending; do not invent proof or introduce a second scanner concurrently. Determine the smallest additional discriminator only from actual results. Mode06 interpretation is separate remaining-objective bullet4 and is not requested here.
 
 No actual provider handle, connection, VIN or live scalar report has been obtained in this turn yet. Both requested bullets remain OPEN until evidence arrives. This record is preparation and coordination, not completed physical acceptance.
+
+
+## Owner-PC identity evidence — November 30, 2026 Eastern
+
+CONFIRMED from owner-supplied Windows PowerShell output (file/registration metadata only; no physical connection result yet):
+
+- Running J2534Diag process image path: C:\Users\bmcle\OneDrive\Desktop\SRX RLink Project\J2534Diag-R33-Windows\J2534Diag.exe. On-disk EXE SHA256 `3ddf628cd141b5a9dc08e014a791ca29cb3b73b56fcd38b4d2eeec2e68481dbb` matches exact accepted R33.
+- Registry entries `AA-RLink` / Name `Artidiag RLink` and `TOPDON - RLink` / Name `RLink` both report FunctionLibrary `C:\Program Files (x86)\TOPDON\ArtiDiagVci\PassThru464.dll`.
+- DLL file metadata: CompanyName `TOPDON TECHNOLOGY Co.,Ltd`; ProductName `VCI J2534 Driver`; FileVersion `V1.17`.
+- DLL SHA256 `0f72cc582305d358aa935ff5fca7264bfebbae7636891f24755bc0fcbdf12b95`.
+- Owner read the PE-offset machine field: `0x8664` (AMD64). The Program Files (x86) directory name does not make this a 32-bit DLL.
+
+These checks read file/registry/process-image metadata. They do not prove publisher signature, loaded-module identity, successful driver open/connect, actual VIN, scalar reception or disconnect behavior. No provider load occurred in the supplied commands. Both overall-objective bullets2/3 remain open at their physical/accuracy gates. Next authorized step: exact R33 original managed receiver, selected registered provider, active VIN connection while staying on Vehicle tab; other scanner applications closed. No Mode06/clear/programming/actuation or parking-brake action requested.

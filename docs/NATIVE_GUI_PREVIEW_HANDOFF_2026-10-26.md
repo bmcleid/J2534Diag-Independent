@@ -1,3 +1,7 @@
+## Current Part4 checkpoint — December 1, 2026 Eastern
+
+R34 raw scalar evidence correction is FIXED and offline Windows-verified on feature/scalar-raw-evidence, runtime f87952d2eb1ee1564e266e86d0ad8dcb7c1662ff. [Authoritative acceptance/attempt history/package/preservation](R34_SCALAR_RAW_EVIDENCE_2026-12-01.md). Successful scoped run46697871588/job142822844162 reuses passed273model/13verifier evidence from first run46697446855 (FAILURE—HARNESS expected-exit propagation), validates the rebuilt exact executable through14queue/export checks and eight independent recalculations. ZIP SHA2566c88b776c46c04f943186f075b5a5437c8284f4fa750dca3fcc940a487cfb0f1; preserve4ea009be0e242af371a8a40739f957a38737ef49 on feature branch, must reach master before branch deletion. DraftPR32 unmerged. No new polling/diagnostic requests or physical test. The exact actual R33 compatibility/six-channel/stop/disconnect report remains accepted and unchanged; old CSV's missing raw bytes cannot be retroactively verified. No owner command/scan/download needed.
+
 # J2534Diag native CAN Listener GUI preview — October 26, 2026
 
 ## November29,2026 Eastern — R33 sustained scalar review complete

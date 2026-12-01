@@ -1,3 +1,7 @@
+## December 1 follow-up: missing raw evidence corrected for future reports
+
+[R34 evidence-retention correction and scoped Windows acceptance](R34_SCALAR_RAW_EVIDENCE_2026-12-01.md) now preserves original received frames/RxStatus beside decoded observations and supplies an independent offline verifier. This fixes future report capability; it does not fabricate missing bytes in the accepted R33 physical CSV. R33 physical acceptance/limits below remain unchanged. No repeat scan requested.
+
 # R33 installed-driver and scalar qualification — November 30, 2026
 
 Status: actual owner-PC/vehicle evidence and full CSV review confirmed December1,2026 at the bounded scope below. Independent raw-response/physical sensor accuracy remains unverified; earlier pending statements are historical. Owner explicitly authorized remaining-objective bullets2and3 and confirmed at the Windows laptop with RLink/SRX available. This is a new exact-build qualification, not a repeat required for prior offline acceptance. No physical result is claimed from this executor.

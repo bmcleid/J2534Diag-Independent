@@ -129,10 +129,13 @@ namespace J2534Diag
                 foreach (byte pid in Pids) Add(utc, "State", pid: pid, state: "Unknown");
             }
         }
-        public bool Observe(string source, byte pid, double value, long ticks, DateTime acceptedUtc, long acceptedTicks)
+        public bool Observe(string source, byte pid, double value, long ticks, DateTime acceptedUtc, long acceptedTicks,
+            FuelTrimInput evidence = null)
         {
             lock (_sync)
             {
+                if (evidence != null && (evidence.SourceKey != source || evidence.Pid != pid ||
+                    string.IsNullOrEmpty(evidence.RawFrameHex))) return false;
                 if (!_active || string.IsNullOrEmpty(source) || !Pids.Contains(pid) || ticks < 0 || acceptedTicks < ticks ||
                     double.IsNaN(value) || double.IsInfinity(value)) return false;
                 Dictionary<byte, Reading> values;
@@ -149,7 +152,11 @@ namespace J2534Diag
                 values[pid] = new Reading { Value = value, Ticks = ticks, State = freshness };
                 Add(acceptedUtc, "Observation", source, pid, value, freshness,
                     age: (acceptedTicks - ticks) * 1000.0 / _frequency, ticks: ticks,
-                    details: "UTC is UI acceptance time; ReceivedHostTicks is monotonic arrival time.");
+                    details: "UTC is UI acceptance time; ReceivedHostTicks is monotonic arrival time.;" +
+                        (evidence == null ? "RawEvidence=Unavailable" :
+                        "RawEvidence=ReceivedFrame;RawFrameHex=" + evidence.RawFrameHex +
+                        ";RxStatus=0x" + evidence.RxStatus.ToString("X8", CultureInfo.InvariantCulture) +
+                        ";RawFormat=CAN-ID-BE32+ISO-TP-single-frame;Protocol=" + evidence.Protocol));
                 return true;
             }
         }

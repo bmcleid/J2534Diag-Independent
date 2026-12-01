@@ -1,0 +1,425 @@
+{
+  "file": {
+    "name": "R33-SRX-Live-20261201.csv",
+    "library_file_id": "libfile_2cad67a53d5c81918d1fc96fefc14c2c",
+    "file_id": "file_0000000072f481f5b9ecf29595d7e622",
+    "reported_original_bytes": 1599389,
+    "physical_lines_read": 3568,
+    "read_windows": [
+      [
+        1,
+        600
+      ],
+      [
+        601,
+        1200
+      ],
+      [
+        1201,
+        1800
+      ],
+      [
+        1801,
+        2400
+      ],
+      [
+        2401,
+        3000
+      ],
+      [
+        3001,
+        3568
+      ]
+    ],
+    "byte_hash_status": "Original byte-stream SHA256 not independently computed. Full backing-file text was read in bounded line windows; original Windows UTF8 BOM/CRLF reconstruction reproduces reported size."
+  },
+  "headerColumns": 16,
+  "dataRows": 3567,
+  "eventCounts": {
+    "ExportMetadata": 1,
+    "SessionStart": 1,
+    "State": 26,
+    "Observation": 3527,
+    "SourceSelected": 1,
+    "SessionState": 1,
+    "SessionStop": 1,
+    "StopCompleted": 1,
+    "Disconnect": 2,
+    "PidSummary": 6
+  },
+  "observations": 3527,
+  "uniqueKeys": 3527,
+  "sourceCounts": {
+    "0x7E8 / Mode01": 3527
+  },
+  "buildCounts": {
+    "R33 / 666e60440f4b / 666e60440f4b5e7954ff7f15d0dcb421f0485d5e": 3567
+  },
+  "exeCounts": {
+    "3ddf628cd141b5a9dc08e014a791ca29cb3b73b56fcd38b4d2eeec2e68481dbb": 3567
+  },
+  "vins": {
+    "3GYFNEE31CS519173": 3560
+  },
+  "metadata": {
+    "Schema": "2",
+    "FreshnessSeconds": "2",
+    "HostTickFrequency": "10000000",
+    "RetainedRows": "3560",
+    "DiscardedOldestRows": "0",
+    "DisconnectOutcome": "Succeeded",
+    "SessionState": "Stopped",
+    "EligibleScalarFrames": "3528",
+    "NonScalarOrInvalidIgnored": "3208",
+    "CoalescedBeforeAcceptance": "0",
+    "QueueCapacityDiscarded": "0",
+    "InactiveOrGenerationDiscarded": "1",
+    "UnavailableUiDiscarded": "0",
+    "DecodeOrStateRejected": "0",
+    "ReportObservationRejected": "0"
+  },
+  "byPid": [
+    {
+      "pid": "0C",
+      "name": "Engine RPM",
+      "count": 588,
+      "min": 626.75,
+      "max": 1338.25,
+      "first": "1289.25",
+      "last": "636.25",
+      "freshness": {
+        "Fresh": 588
+      },
+      "ageMin": 0.115,
+      "ageMax": 157.761,
+      "receiptGapSec": {
+        "median": 0.4780696,
+        "p95": 0.5192432,
+        "max": 2.6150333
+      },
+      "summary": "AcceptedObservations=588;StaleTransitions=1;Scope=All report sessions and sources; counts survive row eviction"
+    },
+    {
+      "pid": "06",
+      "name": "STFT Bank 1",
+      "count": 588,
+      "min": -25,
+      "max": 3.125,
+      "first": "0",
+      "last": "-2.34375",
+      "freshness": {
+        "Fresh": 588
+      },
+      "ageMin": 0.145,
+      "ageMax": 82.481,
+      "receiptGapSec": {
+        "median": 0.4779516,
+        "p95": 0.5251496,
+        "max": 3.1318753
+      },
+      "summary": "AcceptedObservations=588;StaleTransitions=1;Scope=All report sessions and sources; counts survive row eviction"
+    },
+    {
+      "pid": "07",
+      "name": "LTFT Bank 1",
+      "count": 588,
+      "min": 1.5625,
+      "max": 2.34375,
+      "first": "1.5625",
+      "last": "2.34375",
+      "freshness": {
+        "Fresh": 588
+      },
+      "ageMin": 0.134,
+      "ageMax": 232.963,
+      "receiptGapSec": {
+        "median": 0.477746,
+        "p95": 0.53638,
+        "max": 3.8293246
+      },
+      "summary": "AcceptedObservations=588;StaleTransitions=2;Scope=All report sessions and sources; counts survive row eviction"
+    },
+    {
+      "pid": "08",
+      "name": "STFT Bank 2",
+      "count": 588,
+      "min": -25,
+      "max": 0.78125,
+      "first": "0",
+      "last": "0.78125",
+      "freshness": {
+        "Fresh": 588
+      },
+      "ageMin": 0.12,
+      "ageMax": 154.757,
+      "receiptGapSec": {
+        "median": 0.477811,
+        "p95": 0.5257887,
+        "max": 3.5067158
+      },
+      "summary": "AcceptedObservations=588;StaleTransitions=1;Scope=All report sessions and sources; counts survive row eviction"
+    },
+    {
+      "pid": "09",
+      "name": "LTFT Bank 2",
+      "count": 588,
+      "min": 5.46875,
+      "max": 7.03125,
+      "first": "5.46875",
+      "last": "7.03125",
+      "freshness": {
+        "Fresh": 588
+      },
+      "ageMin": 0.129,
+      "ageMax": 75.712,
+      "receiptGapSec": {
+        "median": 0.4771961,
+        "p95": 0.5123278,
+        "max": 2.9698062
+      },
+      "summary": "AcceptedObservations=588;StaleTransitions=1;Scope=All report sessions and sources; counts survive row eviction"
+    },
+    {
+      "pid": "11",
+      "name": "Throttle Position",
+      "count": 587,
+      "min": 20,
+      "max": 34.11764705882353,
+      "first": "34.117647058823529",
+      "last": "20",
+      "freshness": {
+        "Fresh": 587
+      },
+      "ageMin": 0.113,
+      "ageMax": 36.008,
+      "receiptGapSec": {
+        "median": 0.4773726,
+        "p95": 0.5231678,
+        "max": 2.3209463
+      },
+      "summary": "AcceptedObservations=587;StaleTransitions=2;Scope=All report sessions and sources; counts survive row eviction"
+    }
+  ],
+  "checks": {
+    "widthAll16": true,
+    "expected3567rows": true,
+    "retainedReconcile": true,
+    "observationSummaryReconcile": true,
+    "eligibleReconcile": true,
+    "allRowsIdentity": true,
+    "allSessionRowsVIN": true,
+    "noErrors": true,
+    "finalDisconnectPair": true,
+    "stopBeforeDisconnect": true,
+    "allStateValuesBlank": true,
+    "staleAgesOver2sec": true,
+    "staleSummariesReconcile": true,
+    "observationChecks": true
+  },
+  "durationSeconds": 291.504,
+  "staleCount": 8,
+  "staleByPid": {
+    "11": 2,
+    "0C": 1,
+    "06": 1,
+    "07": 2,
+    "08": 1,
+    "09": 1
+  },
+  "genuineZeroObservations": 38,
+  "screenshotMatches": [
+    {
+      "pid": "11",
+      "nearestMatchObservation": 1746,
+      "utc": "2026-12-01T15:28:49.7458040Z",
+      "value": "21.176470588235293"
+    },
+    {
+      "pid": "0C",
+      "nearestMatchObservation": 1747,
+      "utc": "2026-12-01T15:28:49.8245000Z",
+      "value": "711.5"
+    },
+    {
+      "pid": "06",
+      "nearestMatchObservation": 1748,
+      "utc": "2026-12-01T15:28:49.8916379Z",
+      "value": "-13.28125"
+    },
+    {
+      "pid": "07",
+      "nearestMatchObservation": 1749,
+      "utc": "2026-12-01T15:28:49.9688410Z",
+      "value": "2.34375"
+    },
+    {
+      "pid": "08",
+      "nearestMatchObservation": 1750,
+      "utc": "2026-12-01T15:28:50.0360564Z",
+      "value": "-19.53125"
+    },
+    {
+      "pid": "09",
+      "nearestMatchObservation": 1751,
+      "utc": "2026-12-01T15:28:50.1245647Z",
+      "value": "7.03125"
+    }
+  ],
+  "stopAndDisconnect": [
+    {
+      "Utc": "2026-12-01T15:31:21.3242700Z",
+      "SessionId": "a30562a32e924dbe955c8bcad5b0c3fa",
+      "Event": "SessionState",
+      "Build": "R33 / 666e60440f4b / 666e60440f4b5e7954ff7f15d0dcb421f0485d5e",
+      "ExecutableSHA256": "3ddf628cd141b5a9dc08e014a791ca29cb3b73b56fcd38b4d2eeec2e68481dbb",
+      "ConnectionMode": "Managed active diagnostics / BITS_11 / FuelTrims Mode01",
+      "VIN": "3GYFNEE31CS519173",
+      "ResponseSource": "",
+      "PID": "",
+      "Name": "",
+      "Unit": "",
+      "Value": "",
+      "Freshness": "",
+      "AgeMs": "",
+      "ReceivedHostTicks": "",
+      "Details": "State=Stopped;Reason=StopListening requested"
+    },
+    {
+      "Utc": "2026-12-01T15:31:21.3242700Z",
+      "SessionId": "a30562a32e924dbe955c8bcad5b0c3fa",
+      "Event": "SessionStop",
+      "Build": "R33 / 666e60440f4b / 666e60440f4b5e7954ff7f15d0dcb421f0485d5e",
+      "ExecutableSHA256": "3ddf628cd141b5a9dc08e014a791ca29cb3b73b56fcd38b4d2eeec2e68481dbb",
+      "ConnectionMode": "Managed active diagnostics / BITS_11 / FuelTrims Mode01",
+      "VIN": "3GYFNEE31CS519173",
+      "ResponseSource": "",
+      "PID": "",
+      "Name": "",
+      "Unit": "",
+      "Value": "",
+      "Freshness": "",
+      "AgeMs": "",
+      "ReceivedHostTicks": "",
+      "Details": "StopListening requested"
+    },
+    {
+      "Utc": "2026-12-01T15:31:21.4800492Z",
+      "SessionId": "a30562a32e924dbe955c8bcad5b0c3fa",
+      "Event": "StopCompleted",
+      "Build": "R33 / 666e60440f4b / 666e60440f4b5e7954ff7f15d0dcb421f0485d5e",
+      "ExecutableSHA256": "3ddf628cd141b5a9dc08e014a791ca29cb3b73b56fcd38b4d2eeec2e68481dbb",
+      "ConnectionMode": "Managed active diagnostics / BITS_11 / FuelTrims Mode01",
+      "VIN": "3GYFNEE31CS519173",
+      "ResponseSource": "",
+      "PID": "",
+      "Name": "",
+      "Unit": "",
+      "Value": "",
+      "Freshness": "",
+      "AgeMs": "",
+      "ReceivedHostTicks": "",
+      "Details": "Workers joined; filters cleared; receive ownership released"
+    },
+    {
+      "Utc": "2026-12-01T15:31:30.2326669Z",
+      "SessionId": "a30562a32e924dbe955c8bcad5b0c3fa",
+      "Event": "Disconnect",
+      "Build": "R33 / 666e60440f4b / 666e60440f4b5e7954ff7f15d0dcb421f0485d5e",
+      "ExecutableSHA256": "3ddf628cd141b5a9dc08e014a791ca29cb3b73b56fcd38b4d2eeec2e68481dbb",
+      "ConnectionMode": "Managed active diagnostics / BITS_11 / FuelTrims Mode01",
+      "VIN": "3GYFNEE31CS519173",
+      "ResponseSource": "",
+      "PID": "",
+      "Name": "",
+      "Unit": "",
+      "Value": "",
+      "Freshness": "",
+      "AgeMs": "",
+      "ReceivedHostTicks": "",
+      "Details": "Pending"
+    },
+    {
+      "Utc": "2026-12-01T15:31:30.6050512Z",
+      "SessionId": "a30562a32e924dbe955c8bcad5b0c3fa",
+      "Event": "Disconnect",
+      "Build": "R33 / 666e60440f4b / 666e60440f4b5e7954ff7f15d0dcb421f0485d5e",
+      "ExecutableSHA256": "3ddf628cd141b5a9dc08e014a791ca29cb3b73b56fcd38b4d2eeec2e68481dbb",
+      "ConnectionMode": "Managed active diagnostics / BITS_11 / FuelTrims Mode01",
+      "VIN": "3GYFNEE31CS519173",
+      "ResponseSource": "",
+      "PID": "",
+      "Name": "",
+      "Unit": "",
+      "Value": "",
+      "Freshness": "",
+      "AgeMs": "",
+      "ReceivedHostTicks": "",
+      "Details": "Succeeded"
+    }
+  ],
+  "staleTransitions": [
+    {
+      "Utc": "2026-12-01T15:26:42.2360225Z",
+      "PID": "07",
+      "Freshness": "Stale",
+      "AgeMs": "2079.492",
+      "Value": ""
+    },
+    {
+      "Utc": "2026-12-01T15:29:06.6860544Z",
+      "PID": "11",
+      "Freshness": "Stale",
+      "AgeMs": "2107.402",
+      "Value": ""
+    },
+    {
+      "Utc": "2026-12-01T15:29:07.2869763Z",
+      "PID": "0C",
+      "Freshness": "Stale",
+      "AgeMs": "2556.408",
+      "Value": ""
+    },
+    {
+      "Utc": "2026-12-01T15:29:07.2869763Z",
+      "PID": "06",
+      "Freshness": "Stale",
+      "AgeMs": "2460.398",
+      "Value": ""
+    },
+    {
+      "Utc": "2026-12-01T15:29:07.2869763Z",
+      "PID": "07",
+      "Freshness": "Stale",
+      "AgeMs": "2317.432",
+      "Value": ""
+    },
+    {
+      "Utc": "2026-12-01T15:29:07.5971120Z",
+      "PID": "08",
+      "Freshness": "Stale",
+      "AgeMs": "2209.466",
+      "Value": ""
+    },
+    {
+      "Utc": "2026-12-01T15:29:08.3906796Z",
+      "PID": "09",
+      "Freshness": "Stale",
+      "AgeMs": "2353.381",
+      "Value": ""
+    },
+    {
+      "Utc": "2026-12-01T15:29:09.1461965Z",
+      "PID": "11",
+      "Freshness": "Stale",
+      "AgeMs": "2245.799",
+      "Value": ""
+    }
+  ],
+  "limitations": [
+    "UI accepted application observations, not raw CAN",
+    "Inter-receipt gaps up to3.8293246seconds; causes not established",
+    "No independent current raw-payload or physical sensor/calibration accuracy comparison",
+    "No diagnosis from fuel trim values/colors alone",
+    "Loaded DLL module path not separately inspected; static registration/file identities and functional connection corroborate tested managed route"
+  ]
+}

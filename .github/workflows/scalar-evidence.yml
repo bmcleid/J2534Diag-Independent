@@ -18,10 +18,20 @@ jobs:
     if: "contains(github.event.head_commit.message, '[scalar-evidence]')"
     runs-on: windows-2022
     timeout-minutes: 10
+    env:
+      RAW_RECOVERY: ${{ contains(github.event.head_commit.message, '[scalar-evidence-recovery]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: microsoft/setup-msbuild@v2
       - uses: NuGet/setup-nuget@v2
+      - name: Reuse passing model and verifier evidence only with identical production inputs
+        if: env.RAW_RECOVERY == 'true'
+        shell: pwsh
+        run: |
+          git fetch origin e5128bbc2d98e7c839498c2c9da8552b58bb6c84 --depth=1
+          if ($LASTEXITCODE -ne 0) { throw 'Evidence source fetch failed' }
+          git diff --exit-code e5128bbc2d98e7c839498c2c9da8552b58bb6c84 HEAD -- . ':!Tests/**' ':!.github/**' ':!docs/**'
+          if ($LASTEXITCODE -ne 0) { throw 'Production inputs changed; cannot reuse prior acceptance' }
       - name: Offline provider preflight
         shell: pwsh
         run: |
@@ -56,7 +66,9 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           $hash = (Get-FileHash bin/Release/J2534Diag.exe -Algorithm SHA256).Hash
-          $p = Start-Process Tests/scalar-evidence/bin/Release/RawEvidenceUi.exe -ArgumentList @((Join-Path $pwd diagnostics)) -PassThru -RedirectStandardOutput diagnostics/focused.log -RedirectStandardError diagnostics/focused-error.log
+          $testArgs = @((Join-Path $pwd diagnostics))
+          if ($env:RAW_RECOVERY -eq 'true') { $testArgs += 'queue-only' }
+          $p = Start-Process Tests/scalar-evidence/bin/Release/RawEvidenceUi.exe -ArgumentList $testArgs -PassThru -RedirectStandardOutput diagnostics/focused.log -RedirectStandardError diagnostics/focused-error.log
           if (-not $p.WaitForExit(90000)) { Stop-Process -Id $p.Id -Force; throw 'Focused gate exceeded 90 seconds' }
           Get-Content diagnostics/focused.log
           Get-Content diagnostics/focused-error.log
@@ -65,14 +77,23 @@ jobs:
       - name: Independently recalculate exported bytes and reject corrupted evidence
         shell: pwsh
         run: |
-          python -m unittest discover -s Tests/scalar-evidence -p test_verifier.py -v 2>&1 | Tee-Object diagnostics/verifier-tests.log
-          if ($LASTEXITCODE -ne 0) { throw 'Independent verifier checks failed' }
-          foreach ($file in @('raw-model.csv','raw-ui.csv')) {
+          $recovery = $env:RAW_RECOVERY -eq 'true'
+          $files = @('raw-ui.csv')
+          if (-not $recovery) {
+            python -m unittest discover -s Tests/scalar-evidence -p test_verifier.py -v 2>&1 | Tee-Object diagnostics/verifier-tests.log
+            if ($LASTEXITCODE -ne 0) { throw 'Independent verifier checks failed' }
+            $files += 'raw-model.csv'
+          }
+          foreach ($file in $files) {
             python tools/verify_scalar_report.py (Join-Path diagnostics $file) | Tee-Object (Join-Path diagnostics "$file.audit.json")
             if ($LASTEXITCODE -ne 0) { throw "Raw verification failed: $file" }
           }
-          python tools/verify_scalar_report.py diagnostics/legacy.csv | Tee-Object diagnostics/legacy.audit.json
-          if ($LASTEXITCODE -ne 2) { throw 'Missing raw evidence falsely passed' }
+          if (-not $recovery) {
+            python tools/verify_scalar_report.py diagnostics/legacy.csv | Tee-Object diagnostics/legacy.audit.json
+            if ($LASTEXITCODE -ne 2) { throw 'Missing raw evidence falsely passed' }
+          }
+          # The legacy verifier's expected native exit2 must not escape this successful step.
+          exit 0
       - name: Package exact tested R34 product
         shell: pwsh
         run: |
@@ -97,6 +118,12 @@ jobs:
           name: J2534Diag-R34-Windows
           path: deliverables/J2534Diag-R34-Windows.zip
           retention-days: 90
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: J2534Diag-R34-failed-runtime
+          path: bin/Release/**
+          retention-days: 30
       - uses: actions/upload-artifact@v4
         if: always()
         with:

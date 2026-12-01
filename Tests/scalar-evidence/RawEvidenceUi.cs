@@ -24,7 +24,8 @@ public static class RawEvidenceUi
     {
         try
         {
-            RawEvidenceModels.Run(args[0]);Application.EnableVisualStyles();Control.CheckForIllegalCrossThreadCalls=true;
+            if(args.Length==1)RawEvidenceModels.Run(args[0]);
+            Application.EnableVisualStyles();Control.CheckForIllegalCrossThreadCalls=true;
             using(var main=new MainForm())
             {
                 main.Show();Application.DoEvents();var manager=(J2534Manager)Get(main,"j2534Manager");

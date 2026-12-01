@@ -31,7 +31,15 @@
         3568
       ]
     ],
-    "byte_hash_status": "Original byte-stream SHA256 not independently computed. Full backing-file text was read in bounded line windows; original Windows UTF8 BOM/CRLF reconstruction reproduces reported size."
+    "byte_hash_status": "CONFIRMED: owner Windows Get-FileHash and independent Python raw uploaded-file SHA256 match;1599389bytes.",
+    "sha256": "4435b44b51618099768cf4eaba736980e360359e85a612f30029237bd770798c",
+    "owner_path": "C:\\Users\\bmcle\\OneDrive\\Desktop\\SRX RLink Project\\J2534Diag-R33-Windows\\R33-SRX-Live-20261201.csv",
+    "raw_byte_verification": {
+      "owner_windows_sha256": "4435b44b51618099768cf4eaba736980e360359e85a612f30029237bd770798c",
+      "independent_uploaded_bytes_sha256": "4435b44b51618099768cf4eaba736980e360359e85a612f30029237bd770798c",
+      "match": true,
+      "bytes": 1599389
+    }
   },
   "headerColumns": 16,
   "dataRows": 3567,
@@ -214,7 +222,8 @@
     "allStateValuesBlank": true,
     "staleAgesOver2sec": true,
     "staleSummariesReconcile": true,
-    "observationChecks": true
+    "observationChecks": true,
+    "ownerHashMatchesUploadedBytes": true
   },
   "durationSeconds": 291.504,
   "staleCount": 8,

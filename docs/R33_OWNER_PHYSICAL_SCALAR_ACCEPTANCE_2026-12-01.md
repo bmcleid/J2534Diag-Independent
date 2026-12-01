@@ -4,7 +4,7 @@
 
 ## Evidence and method
 
-Original owner upload: R33-SRX-Live-20261201.csv, Librarylibfile_2cad67a53d5c81918d1fc96fefc14c2c, backingfile_0000000072f481f5b9ecf29595d7e622,1,599,389bytes. Full backing-file text was read in six non-overlapping line windows covering1–3568 and parsed as quoted CSV in JavaScript; all3567data rows have exactly16columns. Original header, quoted values, escaped quotes and source lines were retained. The normalized text plus expected Windows UTF8 BOM/CRLF/final newline reproduces the original reported byte count; an original byte-stream SHA256 was not independently obtained on this route.
+Original owner upload: R33-SRX-Live-20261201.csv, Librarylibfile_2cad67a53d5c81918d1fc96fefc14c2c, backingfile_0000000072f481f5b9ecf29595d7e622,1,599,389bytes. Full backing-file text was read in six non-overlapping line windows covering1–3568 and parsed as quoted CSV in JavaScript; all3567data rows have exactly16columns. Original header, quoted values, escaped quotes and source lines were retained. The normalized text plus expected Windows UTF8 BOM/CRLF/final newline reproduces the original reported byte count; the subsequent direct raw-byte check below independently verifies the original byte-stream SHA256.
 
 Earlier reader failures were a route/access problem, not evidence of a corrupt or unreadable CSV. The direct backing-file reader succeeded. No owner PowerShell summary, re-upload or repeat scan was required. The earlier pending-file-read statements are superseded by this full read and audit.
 
@@ -81,3 +81,10 @@ Owner can keep the vehicle off and application disconnected. No further command,
 Owner acceptance/audit/current qualification/handoff committed16273ac30c373bf81f7821574c2489128ca1abd9 and all four files read back. Canonical registry674ea9da4193ec7a63c204b4b643f90943ea10c3 and cross-track4fa121b089b7f525dab01cedb3137e43d4504b28 contain the exact actual-session closure entry and were read back. All six file-read windows reference identical backingfile_0000000072f481f5b9ecf29595d7e622/3568lines. Current Library SharedIndexlibfile_e6eb5452640c8191baf62dbcbb1cc5ed was read atversion321; its replacement is deferred because the file-writing executor is unavailable, so no Index write is claimed. The canonical records and this owner acceptance supersede any older Index statement that the CSV remains unread. Future synchronization should append this verified closure to the same Index identity without asking the owner for new data or repeating the session.
 
 The immediate file-analysis request is complete; no more PowerShell output, re-upload or vehicle scan needed. Independent raw-payload/sensor/calibration accuracy remains a separate unverified boundary, not an unread-file failure.
+
+
+## Exact original CSV byte identity — December 1, 2026
+
+Owner Windows PowerShell independently reports CSV SHA256 `4435b44b51618099768cf4eaba736980e360359e85a612f30029237bd770798c` at `C:\Users\bmcle\OneDrive\Desktop\SRX RLink Project\J2534Diag-R33-Windows\R33-SRX-Live-20261201.csv`. Its3567row/event totals,3527observations, all six PID summaries, finalPending/Succeeded pair, export metadata and first observation exactly match the full-file analysis above. Direct Python read of the original uploaded attachment now independently computes the SAME SHA256 and1599389bytes, parses16columns/3567rows/3527observations and reproduces every event count. Thus the uploaded bytes match the owner's saved file; the earlier missing raw-byte hash limitation is closed. No new scanner/vehicle operation or repeated software test was needed.
+
+Deferred Shared Index synchronization is being completed at its existing identity/version guard with this closure; later publication receipt below is authoritative. No additional owner commands, uploads or scan required.

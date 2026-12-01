@@ -30,7 +30,7 @@ Every3567row carries R33 /666e60440f4b /666e60440f4b5e7954ff7f15d0dcb421f0485d5e
 | Reported session/worker/receive/cleanup errors | None in saved event/details rows |
 | Final outcome |Stopped; DisconnectOutcome=Succeeded |
 
-There are26State rows:12initial Unknown,8Stale and6Stopped. Other session events are one SessionStart, SourceSelected, SessionState, SessionStop and StopCompleted, plus exactly two Disconnect rows. Counts reconcile to the full file. No observations occur after the recorded stop. The1inactive/generation discard at shutdown is explicit, not an unaccounted observation or proof of vehicle-bus loss.
+There are26State rows:12initial Unknown,8Stale and6Stopped. Other session events are one SessionStart, SourceSelected, SessionState, SessionStop and StopCompleted, plus exactly two Disconnect rows. Counts reconcile to the full file. No observations occur after the recorded stop. The1inactive/generation discard is explicitly accounted for. The aggregate does not timestamp or identify that frame; it is not an unaccounted observation or proof of vehicle-bus loss.
 
 ## Actual scalar reception
 
@@ -74,3 +74,10 @@ Exactly one Pending/Succeeded pair is present. Both follow StopCompleted and pre
 - Mode06 interpretation, native receiver qualification, proprietary TCM/TFP decoding and vehicle mechanical diagnosis are outside this session. No clear/programming/actuation or other scanner/vehicle test is requested. No new build, ZIP, CI run or regression suite was needed.
 
 Owner can keep the vehicle off and application disconnected. No further command, re-upload or scan is needed for this report review. Earlier pending CSV-validation status is closed; remaining limits above are preserved.
+
+
+## Synchronization receipt and continuity
+
+Owner acceptance/audit/current qualification/handoff committed16273ac30c373bf81f7821574c2489128ca1abd9 and all four files read back. Canonical registry674ea9da4193ec7a63c204b4b643f90943ea10c3 and cross-track4fa121b089b7f525dab01cedb3137e43d4504b28 contain the exact actual-session closure entry and were read back. All six file-read windows reference identical backingfile_0000000072f481f5b9ecf29595d7e622/3568lines. Current Library SharedIndexlibfile_e6eb5452640c8191baf62dbcbb1cc5ed was read atversion321; its replacement is deferred because the file-writing executor is unavailable, so no Index write is claimed. The canonical records and this owner acceptance supersede any older Index statement that the CSV remains unread. Future synchronization should append this verified closure to the same Index identity without asking the owner for new data or repeating the session.
+
+The immediate file-analysis request is complete; no more PowerShell output, re-upload or vehicle scan needed. Independent raw-payload/sensor/calibration accuracy remains a separate unverified boundary, not an unread-file failure.

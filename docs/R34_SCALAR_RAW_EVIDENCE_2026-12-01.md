@@ -1,3 +1,5 @@
+**Physical follow-up accepted December1,2026:** [Original owner R34 report](R34_OWNER_PHYSICAL_RAW_ACCEPTANCE_2026-12-01.md) verifies681/681received-response/value comparisons across all six standard channels and final successful stop/disconnect/export. Bullets2/3complete at the defined scope; previous physical-pending statements below are historical. Same exact preserved build, no new package or repeat scan required.
+
 # R34 scalar response evidence correction
 
 **Current status: FIXED, offline Windows acceptance and git preservation complete on the feature branch; Draft PR32 unmerged.** Earlier pending paragraphs below retain the chronological record; final acceptance supersedes them. R33 remains the physically demonstrated fallback.

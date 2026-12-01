@@ -1,3 +1,5 @@
+**CLOSED — December1,2026:** actual owner R34 CSV verified,681/681original-byte/value comparisons PASS; all six channels and stop/disconnect/export reconcile. [Final acceptance](R34_OWNER_PHYSICAL_RAW_ACCEPTANCE_2026-12-01.md). Bullets2/3complete for the defined tested scope; prior pending text below is historical. No further owner action.
+
 # Remaining bullet3: original physical response/value consistency
 
 

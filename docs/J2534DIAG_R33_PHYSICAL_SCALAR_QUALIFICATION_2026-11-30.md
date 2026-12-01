@@ -1,3 +1,7 @@
+## December1 final disposition: bullets2/3 COMPLETE
+
+[Actual R34 original-byte/value acceptance](R34_OWNER_PHYSICAL_RAW_ACCEPTANCE_2026-12-01.md) now supplies the missing physical raw-response evidence:681/681original observations verify, all six channels and final lifecycle reconcile. R33 evidence/limitations below remain historical and valid at their scope. No further operator action or repeated test needed for bullets2/3.
+
 ## December 1 follow-up: missing raw evidence corrected for future reports
 
 [R34 evidence-retention correction and scoped Windows acceptance](R34_SCALAR_RAW_EVIDENCE_2026-12-01.md) now preserves original received frames/RxStatus beside decoded observations and supplies an independent offline verifier. This fixes future report capability; it does not fabricate missing bytes in the accepted R33 physical CSV. R33 physical acceptance/limits below remain unchanged. No repeat scan requested.

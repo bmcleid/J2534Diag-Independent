@@ -10,6 +10,10 @@ Use the exact accepted, git-preserved J2534Diag-R35-Windows.zip:1,936,966bytes, 
 
 Close other diagnostic applications, including OneApp, vendor scanners and any older J2534Diag. Preserve previous report evidence rather than killing a connected process. Extract into a separate R35 directory with its nine supporting/package files. Launch disconnected with SRX off; expected title R35/51099eedba85. Confirm one running J2534Diag process and exact EXE identity once; do not repeat registry/DLL discovery. Do not proceed on mismatch.
 
+## Owner running-image identity — December 2, 2026 Eastern
+
+**CONFIRMED:** owner PowerShell enumerated exactly one running J2534Diag process and hashed its actual executable path `C:\Users\bmcle\OneDrive\Desktop\SRX RLink Project\J2534Diag-R35-Windows\J2534Diag.exe`. SHA256 `0EB743FB209B56A022B5FDC2C470CC961D258C3204AE7C3964579000BE20F760` exactly matches accepted/preserved R35. Identity gate PASS; no repeat driver/DLL check required. This confirms the running image only; actual connection/Mode06/stop/disconnect/export results are still pending. Continue the already authorized single focused operation below.
+
 ## Single focused operation
 
 1. While disconnected, disable both reference gauges for cylinders7/8. Return to Vehicle. Keep cylinders1–6 enabled.

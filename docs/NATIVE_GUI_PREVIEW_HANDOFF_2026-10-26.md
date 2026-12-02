@@ -24,15 +24,23 @@ These outcomes do not declare every overall project objective complete. No physi
 - Permanent Windows evidence: `docs/evidence/R35_FOCUSED_WINDOWS_TIMING_EVIDENCE.zip`; SHA-256 `4cd2a8794717afee4558ed73a9d820b9302681b8df1711d4f4fbad8821ebdd00`. Acceptance/evidence documentation checkpoint: `cf5ee468e4e24d3983dc16a1e4d803918c92cf12`.
 - R34 is the known physical fallback. Its ZIP SHA-256 remains `6c88b776c46c04f943186f075b5a5437c8284f4fa750dca3fcc940a487cfb0f1`; R33/R30 are also retained.
 
-## Evidence boundaries and unresolved work
+## Evidence boundaries and integration status
 
 The original R34 Mode06 report remains unchanged: cylinder 6's complete reply was ignored about 9.768 ms after NoResponse. R35 changes the result wait to 500 ms while availability remains 300 ms, retaining source/MID/session/expiry/cancellation/generation checks. Replay preserves actual payloads but reconstructs timing from recorded UTC order; it is not a captured monotonic or bus trace. The underlying delay cause, universal latency behavior, OEM timing compliance and mechanical diagnosis remain unverified. Blocked native calls are not preempted.
 
-Owner repository: `bmcleid/J2534Diag-Independent`; active branch: `feature/scalar-raw-evidence`. PR #32 was read back as **open, Draft, unmerged** at the acceptance checkpoint. R34/R35 source and feature-branch preservation commits still need authorized integration into master before branch deletion. Do not merge or delete without authorization; no mirror refresh is claimed.
+Owner repository: `bmcleid/J2534Diag-Independent`; maintained branch: `master`. Owner-authorized PR #32 is **merged and closed** at `4ffb4d7813328959c081eac9af6a55c0b4592e35`. Fresh remote Git readback proves R34/R35 source and both original preservation commits are ancestors of master, the merge tree equals the reviewed feature head, and accepted ZIP/EXE hashes and ZIP CRC remain exact. The feature branch is retained; no mirror refresh is claimed.
 
 Resume from this checkpoint and the current shared registry/coordination before selecting further work. Do not reopen completed tests, driver checks, scalar acceptance or the agreed bullet 4 correction. No owner command, upload, screenshot, installation or additional vehicle scan is needed to close this correction. Keep OneApp, Vgate, GDT and GM ECU Simulator work separate.
 
 ---
+
+## December 1, 2026 Eastern — PR #32 merged into master
+
+The owner authorized integration. [PR #32](https://github.com/bmcleid/J2534Diag-Independent/pull/32) is **merged and closed**, merge commit `4ffb4d7813328959c081eac9af6a55c0b4592e35`, reviewed head `fd8ef840c68a5a2e703a782987e757474e36c4dd`. This supersedes earlier Draft/unmerged and pending-master statements; their historical acceptance evidence remains valid.
+
+Fresh remote Git verification confirms the merge tree exactly equals the reviewed feature-head tree. Runtime source `51099eedba853f7680d4e2274322347872fbe0d2` and original preservation commits R34 `4ea009be0e242af371a8a40739f957a38737ef49` and R35 `22f5ac771558e3d1cbd597507fbf4fa6ce647a96` are ancestors of master. Exact R34/R35 ZIP and EXE SHA-256 values and ZIP CRC pass from master; R30–R33 fallback trees remain unchanged. No production/test/workflow inputs changed after the passing R35 source; existing Windows acceptance is reused. The latest pre-merge head had no checks because its changes were documentation/evidence/preservation only; no new passing CI result is inferred. No rebuild, repeat test or vehicle operation occurred.
+
+R35 remains accepted at its recorded offline correction scope; R34 remains the known physical fallback. No new R35 physical session, universal timing guarantee, mechanical diagnosis or mirror refresh is claimed. The branch was retained; other archival PRs were not merged.
 
 ## Historical handoff entries
 

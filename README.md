@@ -1,12 +1,12 @@
 # J2534Diag independent Windows preview
 
-Current accepted correction: **R35 — bounded Mode06 result completion**. [Exact original-response replay, Windows gauge/export acceptance and git-preserved package](docs/R35_MODE06_RESULT_TIMING_CORRECTION_2026-12-01.md). Six original cylinder pairs including the retained A7reply are accepted in the corrected replay. Availability remains300ms; resultwait500ms; source/MID/session/expiry guards remain. Bullet4's agreed correction is complete; no new R35physical test claimed or requested. R34 remains the physical fallback; PR32Draft/unmerged.
+Current accepted correction: **R35 — bounded Mode06 result completion**. [Exact original-response replay, Windows gauge/export acceptance and git-preserved package](docs/R35_MODE06_RESULT_TIMING_CORRECTION_2026-12-01.md). Six original cylinder pairs including the retained A7reply are accepted in the corrected replay. Availability remains300ms; resultwait500ms; source/MID/session/expiry guards remain. Bullet4's agreed correction is complete; no new R35physical test claimed or requested. R34 remains the physical fallback. [PR #32](https://github.com/bmcleid/J2534Diag-Independent/pull/32) merged the R34/R35 source and exact preserved packages into master at `4ffb4d7813328959c081eac9af6a55c0b4592e35`.
 
-Current feature-branch correction: **R34 preserves original received scalar frames and RxStatus with saved observations**, plus independent offline byte-to-value verification. [Windows acceptance, exact package identity and preserved evidence](docs/R34_SCALAR_RAW_EVIDENCE_2026-12-01.md). Draft PR32 remains unmerged; accepted physical R33 session and fallback are retained. No repeat vehicle session or immediate download/install requested.
+Integrated scalar correction: **R34 preserves original received scalar frames and RxStatus with saved observations**, plus independent offline byte-to-value verification. [Windows acceptance, exact package identity and preserved evidence](docs/R34_SCALAR_RAW_EVIDENCE_2026-12-01.md). PR #32 is merged; actual R34 physical response/value and lifecycle acceptance is recorded, and earlier fallbacks remain retained. No repeat vehicle session or immediate download/install requested.
 
 J2534Diag provides CAN capture, six standard Mode01 scalar displays and observed-history charts, bounded experimental Mode06 discovery, and offline review of saved evidence. This workstream is separate from OneApp, Vgate, GenericDiagnosticTool and GM ECU Simulator.
 
-## Current accepted scope
+## Earlier R33 integration checkpoint (historical)
 
 R33 is the latest **offline software-accepted** preview: runtime source `666e60440f4b5e7954ff7f15d0dcb421f0485d5e`. R30 remains the owner-PC fallback. Exact accepted R30/R31/R32/R33 ZIPs and checksums are preserved on `master`. The complete reviewed R33 preview source/history was integrated into master through [PR #31](https://github.com/bmcleid/J2534Diag-Independent/pull/31), merge `3173542719954b687401c95cb79a7a7c6c2cfda1`. The historical stacked PRs remain archival Draft records, explicitly marked as incorporated; they are not pending implementation tasks.
 

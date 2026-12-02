@@ -1,3 +1,11 @@
+## December 1, 2026 Eastern — PR #32 merged into master
+
+The owner authorized integration. [PR #32](https://github.com/bmcleid/J2534Diag-Independent/pull/32) is **merged and closed**, merge commit `4ffb4d7813328959c081eac9af6a55c0b4592e35`, reviewed head `fd8ef840c68a5a2e703a782987e757474e36c4dd`. This supersedes earlier Draft/unmerged and pending-master statements; their historical acceptance evidence remains valid.
+
+Fresh remote Git verification confirms the merge tree exactly equals the reviewed feature-head tree. Runtime source `51099eedba853f7680d4e2274322347872fbe0d2` and original preservation commits R34 `4ea009be0e242af371a8a40739f957a38737ef49` and R35 `22f5ac771558e3d1cbd597507fbf4fa6ce647a96` are ancestors of master. Exact R34/R35 ZIP and EXE SHA-256 values and ZIP CRC pass from master; R30–R33 fallback trees remain unchanged. No production/test/workflow inputs changed after the passing R35 source; existing Windows acceptance is reused. The latest pre-merge head had no checks because its changes were documentation/evidence/preservation only; no new passing CI result is inferred. No rebuild, repeat test or vehicle operation occurred.
+
+R35 remains accepted at its recorded offline correction scope; R34 remains the known physical fallback. No new R35 physical session, universal timing guarantee, mechanical diagnosis or mirror refresh is claimed. The branch was retained; other archival PRs were not merged.
+
 **CURRENT STATUS: FIXED; scoped Windows acceptance and exact git preservation COMPLETE. Bullet4's retained-response software gate is CLOSED.** Earlier pending paragraphs below preserve preparation history and are superseded by final acceptance. Actual R34 support/payload evidence plus corrected R35 replay is the demonstrated scope; no new physical R35 session is claimed.
 
 # R35 Mode06 result-response timing correction — December1,2026 Eastern

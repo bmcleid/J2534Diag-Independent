@@ -1,3 +1,5 @@
+**Follow-up CLOSED the software gap:** [R35 accepted timing correction](R35_MODE06_RESULT_TIMING_CORRECTION_2026-12-01.md) reproduces exact R34 rejection and verifies all12original records through actual corrected gauges/export on Windows; exact passing package Git-preserved. Bullet4complete at the agreed original-data-plus-offline-correction scope; no new vehicle scan. R34's original late/ignored outcome below remains unchanged and historically valid.
+
 **Actual report received and reviewed:** [December1 actual Mode06 qualification](R34_ACTUAL_MODE06_QUALIFICATION_2026-12-01.md). Allsix monitors advertised and complete original payloads retained, but R34 accepts only cylinders1–5; cylinder6reply arrives after request retirement and remains ignored. Bullet4PARTIAL; not an unread-file problem. Offline boundary investigation is the next software gate; no repeat scan requested. Pending-upload text below is historical.
 
 # Bullet4 — installed SRX Mode06 qualification, December1,2026 Eastern

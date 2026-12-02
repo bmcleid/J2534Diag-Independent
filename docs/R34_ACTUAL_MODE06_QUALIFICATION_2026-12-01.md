@@ -1,3 +1,5 @@
+**Follow-up CLOSED the software gap:** [R35 accepted timing correction](R35_MODE06_RESULT_TIMING_CORRECTION_2026-12-01.md) reproduces exact R34 rejection and verifies all12original records through actual corrected gauges/export on Windows; exact passing package Git-preserved. Bullet4complete at the agreed original-data-plus-offline-correction scope; no new vehicle scan. R34's original late/ignored outcome below remains unchanged and historically valid.
+
 # Actual R34 SRX Mode06 qualification — December1,2026 Eastern
 
 **CONFIRMED:** installed-SRX source0x7E8 advertises all six reference misfire monitorsA2–A7; actual original payloads corroborate TIDs0B/0C/UASID24 for all six. R34 accepted ten result records for cylinders1–5. The complete cylinder6 payload arrived after its request window was retired and was preserved as IgnoredResponse. **Bullet4 is PARTIAL, not fully closed:** support/raw-definition evidence is now present; accepted all-six-cylinder display/timing qualification is not established. This is a response-window limitation, not a malformed file or proof of unsupported cylinder6.

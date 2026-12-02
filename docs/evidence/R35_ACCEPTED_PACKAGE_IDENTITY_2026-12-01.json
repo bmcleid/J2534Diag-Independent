@@ -1,0 +1,14 @@
+{
+  "package_bytes": 1936966,
+  "package_sha256": "1cc15d677bb6bb1226bb76fae256def6b63490f536ee5773cc4cb9798eecb38d",
+  "exe_bytes": 1636352,
+  "exe_sha256": "0eb743fb209b56a022b5fdc2c470cc961d258c3204ae7c3964579000be20f760",
+  "source_commit": "51099eedba853f7680d4e2274322347872fbe0d2",
+  "preserve_commit": "22f5ac771558e3d1cbd597507fbf4fa6ce647a96",
+  "preserve_tree": "c543533a5f4f2f3d1843c86de6daddb491b0f3b2",
+  "run_id": 46797585827,
+  "job_id": 143175397110,
+  "model_checks": 49,
+  "ui_export_checks": 34,
+  "verified_original_records": 12
+}

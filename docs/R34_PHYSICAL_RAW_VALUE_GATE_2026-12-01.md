@@ -1,0 +1,10 @@
+**CLOSED — December1,2026:** actual owner R34 CSV verified,681/681original-byte/value comparisons PASS; all six channels and stop/disconnect/export reconcile. [Final acceptance](R34_OWNER_PHYSICAL_RAW_ACCEPTANCE_2026-12-01.md). Bullets2/3complete for the defined tested scope; prior pending text below is historical. No further owner action.
+
+# Remaining bullet3: original physical response/value consistency
+
+
+## December 1, 2026 — J2534Diag remaining physical raw-value gate authorized
+
+Owner again requested COMPLETE BULLET POINT2AND3 after R34 correction. Bullet2 exact R33 managed compatibility remains confirmed; no repeat driver/registration/hash/session baseline. Part4 owns only the smallest missing bullet3 evidence: one30-second stationary idle session using exact preserved R34/f87952d, existing Original J2534-Sharp/Artidiag RLink11-bit500kbps active mode, six existing Mode01 PIDs, then Vehicle tab stop, Disconnect and disconnected CSV export. No concurrent scanner, sweep, Mode06, clear/programming/actuation or merge. Existing R33 physical/CSV acceptance and R34 offline checks are reused. R34 ZIP/executable rechecked locally, no rebuild. Physical execution/CSV pending operator action; not claimed complete. The prior no-immediate-owner-action wording closed the software correction only; this new explicit instruction requests the separate missing physical raw-response consistency proof. Sensor calibration remains a distinct limit, not a new metrology task.
+
+Exact delivered package SHA2566c88b776c46c04f943186f075b5a5437c8284f4fa750dca3fcc940a487cfb0f1,1939174bytes; EXEbd05d07bd7fa261e0808157ec8114504c4eb9c4a9a0bae01322a070388bb14d7. Return only the original newly exported CSV. No previous PowerShell/driver/registry checks or another screenshot required. Analyze original bytes/identity/raw source+PID+payload-to-value checks, six-channel counts, freshness and final stop/disconnect once it arrives. Do not invent original payloads from old R33 values or treat the new software test as physical completion.

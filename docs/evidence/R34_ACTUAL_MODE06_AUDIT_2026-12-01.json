@@ -1,0 +1,210 @@
+{
+  "file": "R34-SRX-Mode06.mode6.json",
+  "library_file_id": "libfile_9e5008e04b88819197210d41b1939a6d",
+  "bytes": 17637,
+  "sha256": "ca695ecd0d8c9488e1813b53d3d4d1fb80385543f3d669104d4475359b68ea7d",
+  "metadata": {
+    "Format": "J2534Diag.Mode06",
+    "SchemaVersion": 1,
+    "SessionId": "7ea0711e-43f2-4597-907f-99e0fa1094c5",
+    "StartedUtc": "2026-12-02T02:14:33.9751610Z",
+    "SnapshotUtc": "2026-12-02T02:15:54.6678558Z",
+    "ExporterBuild": "R34",
+    "ExporterCommit": "f87952d2eb1ee1564e266e86d0ad8dcb7c1662ff",
+    "ExporterExeSha256": "bd05d07bd7fa261e0808157ec8114504c4eb9c4a9a0bae01322a070388bb14d7",
+    "ConnectionContext": "J2534-Sharp managed CAN 11-bit; recorded application selection",
+    "Vin": "3GYFNEE31CS519173",
+    "ExtendedCan": false,
+    "SessionStatus": "Stopped \u2014 prior support/results retained",
+    "Revision": 34,
+    "DiscardedEvents": 0
+  },
+  "rows": 42,
+  "event_counts": {
+    "Status": 4,
+    "Request": 12,
+    "Availability": 6,
+    "Result": 10,
+    "NoResponse": 1,
+    "IgnoredResponse": 1,
+    "Support": 8
+  },
+  "availability": {
+    "00": "CC000001",
+    "20": "C0000C59",
+    "40": "CC000001",
+    "60": "00000001",
+    "80": "00000001",
+    "A0": "7E000000"
+  },
+  "requests": [
+    {
+      "sequence": 2,
+      "source": null,
+      "mid": 0,
+      "frame": "000007DF0206000000000000"
+    },
+    {
+      "sequence": 4,
+      "source": 2024,
+      "mid": 32,
+      "frame": "000007E00206200000000000"
+    },
+    {
+      "sequence": 6,
+      "source": 2024,
+      "mid": 64,
+      "frame": "000007E00206400000000000"
+    },
+    {
+      "sequence": 8,
+      "source": 2024,
+      "mid": 96,
+      "frame": "000007E00206600000000000"
+    },
+    {
+      "sequence": 10,
+      "source": 2024,
+      "mid": 128,
+      "frame": "000007E00206800000000000"
+    },
+    {
+      "sequence": 12,
+      "source": 2024,
+      "mid": 160,
+      "frame": "000007E00206A00000000000"
+    },
+    {
+      "sequence": 15,
+      "source": 2024,
+      "mid": 162,
+      "frame": "000007E00206A20000000000"
+    },
+    {
+      "sequence": 18,
+      "source": 2024,
+      "mid": 163,
+      "frame": "000007E00206A30000000000"
+    },
+    {
+      "sequence": 21,
+      "source": 2024,
+      "mid": 164,
+      "frame": "000007E00206A40000000000"
+    },
+    {
+      "sequence": 24,
+      "source": 2024,
+      "mid": 165,
+      "frame": "000007E00206A50000000000"
+    },
+    {
+      "sequence": 27,
+      "source": 2024,
+      "mid": 166,
+      "frame": "000007E00206A60000000000"
+    },
+    {
+      "sequence": 30,
+      "source": 2024,
+      "mid": 167,
+      "frame": "000007E00206A70000000000"
+    }
+  ],
+  "accepted_result_rows_verified": 10,
+  "retained_late_result_records_independently_decoded": [
+    {
+      "mid": 167,
+      "tid": 11,
+      "scaling": 36,
+      "value": 0,
+      "minimum": 0,
+      "maximum": 65535
+    },
+    {
+      "mid": 167,
+      "tid": 12,
+      "scaling": 36,
+      "value": 1,
+      "minimum": 0,
+      "maximum": 65535
+    }
+  ],
+  "monitors": [
+    {
+      "cylinder_reference": 1,
+      "mid_hex": "A2",
+      "advertised": true,
+      "ewma_raw": 3,
+      "last_current_raw": 0,
+      "application_disposition": "accepted",
+      "scaling_hex": "24",
+      "raw_minimum": 0,
+      "raw_maximum": 65535
+    },
+    {
+      "cylinder_reference": 2,
+      "mid_hex": "A3",
+      "advertised": true,
+      "ewma_raw": 0,
+      "last_current_raw": 0,
+      "application_disposition": "accepted",
+      "scaling_hex": "24",
+      "raw_minimum": 0,
+      "raw_maximum": 65535
+    },
+    {
+      "cylinder_reference": 3,
+      "mid_hex": "A4",
+      "advertised": true,
+      "ewma_raw": 7,
+      "last_current_raw": 0,
+      "application_disposition": "accepted",
+      "scaling_hex": "24",
+      "raw_minimum": 0,
+      "raw_maximum": 65535
+    },
+    {
+      "cylinder_reference": 4,
+      "mid_hex": "A5",
+      "advertised": true,
+      "ewma_raw": 0,
+      "last_current_raw": 0,
+      "application_disposition": "accepted",
+      "scaling_hex": "24",
+      "raw_minimum": 0,
+      "raw_maximum": 65535
+    },
+    {
+      "cylinder_reference": 5,
+      "mid_hex": "A6",
+      "advertised": true,
+      "ewma_raw": 4,
+      "last_current_raw": 0,
+      "application_disposition": "accepted",
+      "scaling_hex": "24",
+      "raw_minimum": 0,
+      "raw_maximum": 65535
+    },
+    {
+      "cylinder_reference": 6,
+      "mid_hex": "A7",
+      "advertised": true,
+      "ewma_raw": 0,
+      "last_current_raw": 1,
+      "application_disposition": "ignored after request window; retained raw evidence only",
+      "scaling_hex": "24",
+      "raw_minimum": 0,
+      "raw_maximum": 65535
+    }
+  ],
+  "timing_utc_ms": {
+    "A7_request_to_NoResponse": 406.302,
+    "NoResponse_to_ignored_A7": 9.768,
+    "A7_request_to_ignored_reply": 416.07
+  },
+  "status": "PARTIAL: installed support and raw definitions verified for six cylinders; only five accepted by R34 timing policy",
+  "source_finding": "Mode6DiscoverySession.Exchange records NoResponse then clears _pending in finally before 50ms gap. IgnoredResponse MonitorId=null matches this retired-request boundary; valid A7 payload preserved. Cause of underlying response delay unverified.",
+  "disconnect_outcome": "Not represented in Mode06 schema and not separately supplied; do not infer from Stopped",
+  "checks": "Exact metadata/source;42ordered unique sequence rows;12correct CAN requests;6raw bitmaps and continuation chain;6advertised/2notadvertised;10accepted rows and2retained late records independently decoded;no discarded evidence;stopped status PASS"
+}

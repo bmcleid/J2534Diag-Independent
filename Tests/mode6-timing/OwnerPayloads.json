@@ -1,0 +1,22 @@
+{
+  "OriginalSHA256": "ca695ecd0d8c9488e1813b53d3d4d1fb80385543f3d669104d4475359b68ea7d",
+  "TimingNote": "Original payloads; 106ms A7 send/host cost and 416ms completion are a synthetic reconstruction of recorded UTC ordering, not a captured monotonic/bus trace.",
+  "Availability": {
+    "0": "4600CC000001",
+    "32": "4620C0000C59",
+    "64": "4640CC000001",
+    "96": "466000000001",
+    "128": "468000000001",
+    "160": "46A07E000000"
+  },
+  "Results": {
+    "162": "46A20B2400030000FFFFA20C2400000000FFFF",
+    "163": "46A30B2400000000FFFFA30C2400000000FFFF",
+    "164": "46A40B2400070000FFFFA40C2400000000FFFF",
+    "165": "46A50B2400000000FFFFA50C2400000000FFFF",
+    "166": "46A60B2400040000FFFFA60C2400000000FFFF",
+    "167": "46A70B2400000000FFFFA70C2400010000FFFF"
+  },
+  "A7SendCostMs": 106,
+  "A7CompletionMs": 416
+}

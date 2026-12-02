@@ -1,0 +1,203 @@
+{
+  "file": "R34-SRX-Raw-Verification.csv",
+  "library_file_id": "libfile_f3d84f1ee54c8191bea508cf6afd3318",
+  "bytes": 413761,
+  "sha256": "2be76759f89ffa92761a890e3266c32030caace171b1ac79947b07e1e6d62f9c",
+  "data_rows": 713,
+  "columns": [
+    "Utc",
+    "SessionId",
+    "Event",
+    "Build",
+    "ExecutableSHA256",
+    "ConnectionMode",
+    "VIN",
+    "ResponseSource",
+    "PID",
+    "Name",
+    "Unit",
+    "Value",
+    "Freshness",
+    "AgeMs",
+    "ReceivedHostTicks",
+    "Details"
+  ],
+  "events": {
+    "ExportMetadata": 1,
+    "SessionStart": 1,
+    "State": 18,
+    "Observation": 681,
+    "SourceSelected": 1,
+    "SessionState": 1,
+    "SessionStop": 1,
+    "StopCompleted": 1,
+    "Disconnect": 2,
+    "PidSummary": 6
+  },
+  "build": "R34 / f87952d2eb1e / f87952d2eb1ee1564e266e86d0ad8dcb7c1662ff",
+  "exe_sha256": "bd05d07bd7fa261e0808157ec8114504c4eb9c4a9a0bae01322a070388bb14d7",
+  "vin": "3GYFNEE31CS519173",
+  "session_id": "e4b2203ed4514b62bc3a1f5c8c9e147e",
+  "independent_verifier": {
+    "sha256": "2be76759f89ffa92761a890e3266c32030caace171b1ac79947b07e1e6d62f9c",
+    "verified_mode01_observations": 681,
+    "unverified_observations": 0,
+    "errors": [],
+    "status": "PASS",
+    "scope": "received-byte/decoded-value consistency; not sensor calibration or losslessness"
+  },
+  "per_pid": {
+    "0C": {
+      "name": "Engine RPM",
+      "unit": "rpm",
+      "observations": 114,
+      "min": 618.75,
+      "max": 653.75,
+      "median_interval_seconds": 0.4704945,
+      "max_interval_seconds": 1.5424061,
+      "example": {
+        "Value": "632.5",
+        "ResponseSource": "0x7E8 / Mode01",
+        "Details": "UTC is UI acceptance time; ReceivedHostTicks is monotonic arrival time.;RawEvidence=ReceivedFrame;RawFrameHex=000007E804410C09E2AAAAAA;RxStatus=0x00000000;RawFormat=CAN-ID-BE32+ISO-TP-single-frame;Protocol=Mode01",
+        "ReceivedHostTicks": "12754030593088"
+      }
+    },
+    "06": {
+      "name": "STFT Bank 1",
+      "unit": "%",
+      "observations": 114,
+      "min": -2.34375,
+      "max": 3.90625,
+      "median_interval_seconds": 0.4698952,
+      "max_interval_seconds": 1.5865452,
+      "example": {
+        "Value": "-0.78125",
+        "ResponseSource": "0x7E8 / Mode01",
+        "Details": "UTC is UI acceptance time; ReceivedHostTicks is monotonic arrival time.;RawEvidence=ReceivedFrame;RawFrameHex=000007E80341067FAAAAAAAA;RxStatus=0x00000000;RawFormat=CAN-ID-BE32+ISO-TP-single-frame;Protocol=Mode01",
+        "ReceivedHostTicks": "12754031299286"
+      }
+    },
+    "07": {
+      "name": "LTFT Bank 1",
+      "unit": "%",
+      "observations": 114,
+      "min": 2.34375,
+      "max": 2.34375,
+      "median_interval_seconds": 0.4715624,
+      "max_interval_seconds": 1.8818807,
+      "example": {
+        "Value": "2.34375",
+        "ResponseSource": "0x7E8 / Mode01",
+        "Details": "UTC is UI acceptance time; ReceivedHostTicks is monotonic arrival time.;RawEvidence=ReceivedFrame;RawFrameHex=000007E803410783AAAAAAAA;RxStatus=0x00000000;RawFormat=CAN-ID-BE32+ISO-TP-single-frame;Protocol=Mode01",
+        "ReceivedHostTicks": "12754032080021"
+      }
+    },
+    "08": {
+      "name": "STFT Bank 2",
+      "unit": "%",
+      "observations": 113,
+      "min": -2.34375,
+      "max": 3.90625,
+      "median_interval_seconds": 0.4706246,
+      "max_interval_seconds": 1.9008935,
+      "example": {
+        "Value": "3.90625",
+        "ResponseSource": "0x7E8 / Mode01",
+        "Details": "UTC is UI acceptance time; ReceivedHostTicks is monotonic arrival time.;RawEvidence=ReceivedFrame;RawFrameHex=000007E803410885AAAAAAAA;RxStatus=0x00000000;RawFormat=CAN-ID-BE32+ISO-TP-single-frame;Protocol=Mode01",
+        "ReceivedHostTicks": "12754032882322"
+      }
+    },
+    "09": {
+      "name": "LTFT Bank 2",
+      "unit": "%",
+      "observations": 113,
+      "min": 7.8125,
+      "max": 7.8125,
+      "median_interval_seconds": 0.4689504,
+      "max_interval_seconds": 1.7880363,
+      "example": {
+        "Value": "7.8125",
+        "ResponseSource": "0x7E8 / Mode01",
+        "Details": "UTC is UI acceptance time; ReceivedHostTicks is monotonic arrival time.;RawEvidence=ReceivedFrame;RawFrameHex=000007E80341098AAAAAAAAA;RxStatus=0x00000000;RawFormat=CAN-ID-BE32+ISO-TP-single-frame;Protocol=Mode01",
+        "ReceivedHostTicks": "12754033542740"
+      }
+    },
+    "11": {
+      "name": "Throttle Position",
+      "unit": "%",
+      "observations": 113,
+      "min": 18.431372549019606,
+      "max": 18.431372549019606,
+      "median_interval_seconds": 0.46962955,
+      "max_interval_seconds": 1.5902634,
+      "example": {
+        "Value": "18.431372549019606",
+        "ResponseSource": "0x7E8 / Mode01",
+        "Details": "UTC is UI acceptance time; ReceivedHostTicks is monotonic arrival time.;RawEvidence=ReceivedFrame;RawFrameHex=000007E80341112FAAAAAAAA;RxStatus=0x00000000;RawFormat=CAN-ID-BE32+ISO-TP-single-frame;Protocol=Mode01",
+        "ReceivedHostTicks": "12754034298195"
+      }
+    }
+  },
+  "freshness": {
+    "Fresh": 681
+  },
+  "age_ms_min": 0.108,
+  "age_ms_max": 295.605,
+  "states": {
+    "Unknown": 12,
+    "Stopped": 6
+  },
+  "genuine_zero_observations": 4,
+  "duration_seconds": 57.178218,
+  "metadata": {
+    "Schema": "2",
+    "FreshnessSeconds": "2",
+    "HostTickFrequency": "10000000",
+    "RetainedRows": "706",
+    "DiscardedOldestRows": "0",
+    "DisconnectOutcome": "Succeeded",
+    "SessionState": "Stopped",
+    "EligibleScalarFrames": "683",
+    "NonScalarOrInvalidIgnored": "628",
+    "CoalescedBeforeAcceptance": "0",
+    "QueueCapacityDiscarded": "0",
+    "InactiveOrGenerationDiscarded": "2",
+    "UnavailableUiDiscarded": "0",
+    "DecodeOrStateRejected": "0",
+    "ReportObservationRejected": "0"
+  },
+  "chronology": [
+    {
+      "event": "SessionStart",
+      "utc": "2026-12-01T19:28:17.7738889Z",
+      "details": "UI-accepted scalar observations; coalesced before acceptance; not raw CAN."
+    },
+    {
+      "event": "SessionStop",
+      "utc": "2026-12-01T19:29:14.9521060Z",
+      "details": "StopListening requested"
+    },
+    {
+      "event": "StopCompleted",
+      "utc": "2026-12-01T19:29:15.0547739Z",
+      "details": "Workers joined; filters cleared; receive ownership released"
+    },
+    {
+      "event": "Disconnect",
+      "utc": "2026-12-01T19:29:16.9405006Z",
+      "details": "Pending"
+    },
+    {
+      "event": "Disconnect",
+      "utc": "2026-12-01T19:29:17.4624476Z",
+      "details": "Succeeded"
+    },
+    {
+      "event": "ExportMetadata",
+      "utc": "2026-12-01T19:30:25.8673678Z",
+      "details": "Schema=2;FreshnessSeconds=2;HostTickFrequency=10000000;RetainedRows=706;DiscardedOldestRows=0;DisconnectOutcome=Succeeded;SessionState=Stopped;EligibleScalarFrames=683;NonScalarOrInvalidIgnored=628;CoalescedBeforeAcceptance=0;QueueCapacityDiscarded=0;InactiveOrGenerationDiscarded=2;UnavailableUiDiscarded=0;DecodeOrStateRejected=0;ReportObservationRejected=0;Counters are report-lifetime boundary counts, not proof of bus losslessness;UTC may jump; rows retain event order; freshness uses monotonic ticks;Age is recorded at state transition, not inferred at export; address is not ECU identity."
+    }
+  ],
+  "checks": "All16column rows; exact embedded identity; single correct VIN/session;681unique ordered keys; all six summary totals;683=681+2; final stop/disconnect/export order; no observations after stop; blank state values; no reported error events PASS",
+  "limits": "Application-received-byte to value consistency, not independent sensor calibration or bus losslessness; selected registration/driver identity reused from R33; current actual loaded DLL module path not enumerated."
+}

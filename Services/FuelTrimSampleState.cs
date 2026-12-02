@@ -10,6 +10,14 @@ namespace J2534Diag
         public string Protocol { get; internal set; }
         public byte Pid { get; internal set; }
         public byte[] Data { get; internal set; }
+        // Immutable receipt evidence; never reconstruct from the decoded value.
+        public string RawFrameHex { get; private set; }
+        public uint RxStatus { get; private set; }
+        internal void CaptureEvidence(byte[] frame, uint rxStatus)
+        {
+            RawFrameHex = BitConverter.ToString(frame).Replace("-", "");
+            RxStatus = rxStatus;
+        }
     }
 
     // Narrow framing for the six existing scalar channels. None requires
@@ -55,6 +63,7 @@ namespace J2534Diag
                 SourceKey = "0x" + id.ToString(extended ? "X8" : "X3", CultureInfo.InvariantCulture) + " / " + protocol,
                 Protocol = protocol, Pid = pid, Data = data
             };
+            input.CaptureEvidence(frame, rxStatus);
             return true;
         }
     }

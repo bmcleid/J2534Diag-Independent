@@ -498,7 +498,7 @@ namespace J2534Diag
                 }
                 if (!_samples.Update(input.SourceKey, input.Pid, value, queued.Item2))
                 { _sessionReport.Account(FuelTrimEvidenceCounter.DecodeOrStateRejected); continue; }
-                if (!_sessionReport.Observe(input.SourceKey, input.Pid, value, queued.Item2, DateTime.UtcNow, _timestamp()))
+                if (!_sessionReport.Observe(input.SourceKey, input.Pid, value, queued.Item2, DateTime.UtcNow, _timestamp(), input))
                     _sessionReport.Account(FuelTrimEvidenceCounter.ReportObservationRejected);
                 if (!_responseSource.Items.Contains(input.SourceKey))
                 {

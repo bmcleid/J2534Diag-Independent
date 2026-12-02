@@ -1,3 +1,61 @@
+# Part 4 — Analyze J2534Diag: current continuation handoff
+
+Updated December 1, 2026 Eastern. This checkpoint governs continuation; older entries below are cumulative history, including superseded partial findings.
+
+## Confirmed completion
+
+| Remaining-objective item | Verified outcome |
+| --- | --- |
+| 1. R33 source integration | Complete through merged PR #31, commit `3173542719954b687401c95cb79a7a7c6c2cfda1`. |
+| 2. Installed driver, vehicle connection and lifecycle | Complete at the tested managed diagnostic scope. TOPDON V1.17 x64 driver and this SRX's VIN were recorded; actual stop/disconnect/export evidence was verified. |
+| 3. Six scalar channels and response-byte/value agreement | Complete using the actual R34 CSV: 681 observations, all 681 byte/value comparisons passed; final disconnect succeeded and was retained in export. |
+| 4. Installed Mode06 evidence and late cylinder 6 correction | Complete for the agreed physical-evidence plus offline-correction scope. Exact R34 reproduction passed 9 checks; R35 passed 49 new model and 34 production UI/export checks in Windows run `46797585827`, job `143175397110`. All 12 original result records were accepted, displayed and exported in replay, including cylinder 6 history 0/current 1. |
+
+These outcomes do not declare every overall project objective complete. No physical R35 vehicle session has occurred.
+
+## Accepted correction and recovery identities
+
+[Authoritative R35 acceptance and permanent evidence](R35_MODE06_RESULT_TIMING_CORRECTION_2026-12-01.md).
+
+- Runtime source: `51099eedba853f7680d4e2274322347872fbe0d2`.
+- Exact accepted ZIP: `J2534Diag-R35-Windows.zip`, 1,936,966 bytes; SHA-256 `1cc15d677bb6bb1226bb76fae256def6b63490f536ee5773cc4cb9798eecb38d`.
+- EXE: 1,636,352 bytes; SHA-256 `0eb743fb209b56a022b5fdc2c470cc961d258c3204ae7c3964579000be20f760`.
+- Successful literal `preserve_build.py --push` commit: `22f5ac771558e3d1cbd597507fbf4fa6ce647a96`. Package and checksum are in `preserved-builds/j2534diag/vR35/`; R30–R35 remain retained.
+- Permanent Windows evidence: `docs/evidence/R35_FOCUSED_WINDOWS_TIMING_EVIDENCE.zip`; SHA-256 `4cd2a8794717afee4558ed73a9d820b9302681b8df1711d4f4fbad8821ebdd00`. Acceptance/evidence documentation checkpoint: `cf5ee468e4e24d3983dc16a1e4d803918c92cf12`.
+- R34 is the known physical fallback. Its ZIP SHA-256 remains `6c88b776c46c04f943186f075b5a5437c8284f4fa750dca3fcc940a487cfb0f1`; R33/R30 are also retained.
+
+## Evidence boundaries and unresolved work
+
+The original R34 Mode06 report remains unchanged: cylinder 6's complete reply was ignored about 9.768 ms after NoResponse. R35 changes the result wait to 500 ms while availability remains 300 ms, retaining source/MID/session/expiry/cancellation/generation checks. Replay preserves actual payloads but reconstructs timing from recorded UTC order; it is not a captured monotonic or bus trace. The underlying delay cause, universal latency behavior, OEM timing compliance and mechanical diagnosis remain unverified. Blocked native calls are not preempted.
+
+Owner repository: `bmcleid/J2534Diag-Independent`; active branch: `feature/scalar-raw-evidence`. PR #32 was read back as **open, Draft, unmerged** at the acceptance checkpoint. R34/R35 source and feature-branch preservation commits still need authorized integration into master before branch deletion. Do not merge or delete without authorization; no mirror refresh is claimed.
+
+Resume from this checkpoint and the current shared registry/coordination before selecting further work. Do not reopen completed tests, driver checks, scalar acceptance or the agreed bullet 4 correction. No owner command, upload, screenshot, installation or additional vehicle scan is needed to close this correction. Keep OneApp, Vgate, GDT and GM ECU Simulator work separate.
+
+---
+
+## Historical handoff entries
+
+## Current Part4 — bullet4 COMPLETE, R35 correction accepted December1,2026 Eastern
+
+[Authoritative acceptance/source/package/evidence](R35_MODE06_RESULT_TIMING_CORRECTION_2026-12-01.md). Exact R34 baseline9checks reproduced retainedA7miss; corrected resultwait500ms (availability300ms unchanged) passed49newmodel+34actualUI/exportchecks onWindows46797585827/job143175397110SUCCESS/source51099eedba853f7680d4e2274322347872fbe0d2. All12original actualpayloadrecords now accepted/displayed/exported; cylinder6history0/current1; wrongsource/MID/expired/cancelled/oldgenerationguards retained. No repeatedold suites or newvehicle scan. OriginalR34file remains immutable/partial; actual6monitor support plus newofflinecorrection closesagreedbullet4scope, not anewR35physicalclaim. ZIP1936966bytes SHA2561cc15d677bb6bb1226bb76fae256def6b63490f536ee5773cc4cb9798eecb38d, EXE0eb743fb209b56a022b5fdc2c470cc961d258c3204ae7c3964579000be20f760. Literal preserve_build.py --push SUCCESS inCI, preserve22f5ac771558e3d1cbd597507fbf4fa6ce647a96 onfeature/scalar-raw-evidence, mustreachmasterbeforebranchdeletion; PR32Draft/unmerged. R34physicalfallback andR33/R30 retained. Allacceptedpayload/hash/logreadbacks verified. Bullets2/3remainCLOSED; no moreownercommand/upload/scan/screenshot needed forbullet4. No merge or sibling runtime work.
+
+## Current Part4 actual Mode06 finding — December1,2026 Eastern
+
+[Original R34 Mode06 qualification and derived audit](R34_ACTUAL_MODE06_QUALIFICATION_2026-12-01.md):17,637byte owner file libfile_9e5008e04b88819197210d41b1939a6d SHA256ca695ecd0d8c9488e1813b53d3d4d1fb80385543f3d669104d4475359b68ea7d, exactR34/VINcontext,42rows/34revision/0discard. Six support pages endA0=7E000000, advertisesA2–A7 notA8/A9;12justified requests. Tenaccepted result rows for cylinders1–5 independently match raw bytes; EWMA/current3/0,0/0,7/0,0/0,4/0. CompleteA7reply0/1is retained asIgnoredResponse about9.768ms afterNoResponse; _pendingnull after Exchange window/ before50ms gap confirms rejection boundary. Underlying ECU/driver/host delay cause unverified. Six-cylinder rawdefinition/support evidence now present; **bullet4PARTIAL because accepted cylinder6/full application qualification remains open**. Do not mark the rejected values accepted or zero. Next minimal software gate: offline replay of retained payload around request retirement, not another owner scan. No runtime correction/test/replay/build/merge claimed. Mode06Stopped recorded; disconnect outcome not inSchema1/not separately reported. Bullets2/3 remain CLOSED. ExistingR34package/preservation/PR32Draft retained.
+
+## Current requested action — bullet4 Mode06 qualification, December1,2026
+
+[Primary-reference/source review and minimum one-snapshot plan](BULLET4_SRX_MODE06_QUALIFICATION_2026-12-01.md). Owner requested completing bullet4. Existing acceptedR34 includes tested bounded support discovery/Schema1 raw Mode06 export; no new code/build/ZIP/CI is needed. Actual installed-SRX .mode6.json evidence is absent; prior example is synthetic. Exact plan: disconnected disable cylinder7/8reference entries, one original-managed active MisfireMonitor snapshot for enabledcyl1–6 only when advertised, stop/disconnect then disconnected Mode06JSON export. Owner actualreport/disconnectoutcome pending; bullet4NOTcomplete from this source/GM-reference audit. No FuelTrims/driver/identity regression repeat; bullets2/3 remain CLOSED below. No sweep/clear/programming/actuation or merge. Do not request parallel scanner sessions or invent supported/results/cylinderfault meanings.
+
+## Current Part4 acceptance — December1,2026 Eastern, actual R34 raw-value gate CLOSED
+
+**Remaining-objective bullets2and3 COMPLETE at the tested managed/six-Mode01-channel scope.** [Authoritative actual-session acceptance](R34_OWNER_PHYSICAL_RAW_ACCEPTANCE_2026-12-01.md) and structured audit: original R34-SRX-Raw-Verification.csv libfile_f3d84f1ee54c8191bea508cf6afd3318,413761bytes SHA2562be76759f89ffa92761a890e3266c32030caace171b1ac79947b07e1e6d62f9c.713data rows/681observations, all681original response-byte/value comparisons PASS, sixPID counts114/114/114/113/113/113; correctVIN/exactR34EXEidentity, Fresh681, no Stale, no reported error events.683eligible=681accepted+2inactive/generation discards; other reject/coalescing/eviction counters0. Actual57.178seconds, StopCompleted14:29:15.055Eastern then exactly one disconnectPending14:29:16.941/Succeeded14:29:17.462, export14:30:25.867retainsSucceeded/Stopped. Raw gate no longer pending. Independent sensor calibration/Mode06/universal/native compatibility remain unverified; no new owner scan/command/screenshot needed. R34 package already preserved4ea009b on feature/scalar-raw-evidence, DraftPR32unmerged; preserve must reachmasterbeforebranchdeletion. No runtime/build/test/CI/merge repeated. R33fallback retained.
+
+## Current Part4 checkpoint — December 1, 2026 Eastern
+
+R34 raw scalar evidence correction is FIXED and offline Windows-verified on feature/scalar-raw-evidence, runtime f87952d2eb1ee1564e266e86d0ad8dcb7c1662ff. [Authoritative acceptance/attempt history/package/preservation](R34_SCALAR_RAW_EVIDENCE_2026-12-01.md). Successful scoped run46697871588/job142822844162 reuses passed273model/13verifier evidence from first run46697446855 (FAILURE—HARNESS expected-exit propagation), validates the rebuilt exact executable through14queue/export checks and eight independent recalculations. ZIP SHA2566c88b776c46c04f943186f075b5a5437c8284f4fa750dca3fcc940a487cfb0f1; preserve4ea009be0e242af371a8a40739f957a38737ef49 on feature branch, must reach master before branch deletion. DraftPR32 unmerged. No new polling/diagnostic requests or physical test. The exact actual R33 compatibility/six-channel/stop/disconnect report remains accepted and unchanged; old CSV's missing raw bytes cannot be retroactively verified. No owner command/scan/download needed.
+
 # J2534Diag native CAN Listener GUI preview — October 26, 2026
 
 ## November29,2026 Eastern — R33 sustained scalar review complete

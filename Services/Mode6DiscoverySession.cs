@@ -103,6 +103,10 @@ namespace J2534Diag
         public const int MaximumRequests = 128;
         public const int MaximumMilliseconds = 30000;
         public const int ResponseWindowMilliseconds = 300;
+        // Segmented results need a separate bounded budget. The retained SRX A7
+        // reply completed after the old window; availability discovery is unchanged.
+        // Application policy, not an OEM timing specification; no retry/late bypass.
+        public const int ResultResponseWindowMilliseconds = 500;
         public const int RequestGapMilliseconds = 50;
         public event Action Changed;
         public event Action<uint, List<Mode6Result>> Results;
@@ -210,7 +214,8 @@ namespace J2534Diag
             {
                 try { send(request); }
                 catch(Exception error) { lock(_sync) Record("SendFailure",request.ResponseSource,request.MonitorId,detail:error.GetType().Name+": "+error.Message); throw; }
-                if (wait(ResponseWindowMilliseconds, cancellation)) cancellation.ThrowIfCancellationRequested();
+                if (wait(request.IsAvailability ? ResponseWindowMilliseconds : ResultResponseWindowMilliseconds,
+                    cancellation)) cancellation.ThrowIfCancellationRequested();
                 cancellation.ThrowIfCancellationRequested();
                 lock (_sync)
                 {

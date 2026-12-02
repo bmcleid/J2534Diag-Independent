@@ -1,3 +1,5 @@
+**Actual report received and reviewed:** [December1 actual Mode06 qualification](R34_ACTUAL_MODE06_QUALIFICATION_2026-12-01.md). Allsix monitors advertised and complete original payloads retained, but R34 accepts only cylinders1–5; cylinder6reply arrives after request retirement and remains ignored. Bullet4PARTIAL; not an unread-file problem. Offline boundary investigation is the next software gate; no repeat scan requested. Pending-upload text below is historical.
+
 # Bullet4 — installed SRX Mode06 qualification, December1,2026 Eastern
 
 **Status: source/primary-reference review complete; actual installed-SRX Mode06 report is still pending. Bullet4 is not yet complete.** Owner explicitly requested completing bullet4 after closing bullets2and3. This is Part4 Analyze J2534Diag only, using the already accepted/preserved R34; no new executable or repeated scalar test.

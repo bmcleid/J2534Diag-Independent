@@ -31,7 +31,7 @@ Previously completed reviews and targeted acceptance milestones remain valid at 
 
 **CONFIRMED COMPLETE for demonstrated qualification defects.** [Defect ledger and evidence reconciliation](BULLET5_DEMONSTRATED_DEFECT_CLOSEOUT_2026-12-02.md): B5-D1 missing original scalar response bytes is corrected in accepted R34; B5-D2 late cylinder 6 result retirement is corrected in accepted R35. Retained Windows/model/UI/export and original-owner CSV evidence were inspected and reused, not rerun. Fresh remote Git readback confirms accepted production inputs, exact R34/R35 package/EXE hashes, evidence archive CRC/hashes and original preservation commits on master. No additional demonstrated blocker or justified runtime change was found. No new build/ZIP/scan is needed.
 
-This closes original item 5, not repository cleanup. No physical R35 run or universal defect-free/timing claim is made. **Item 6 remains separate and pending:** practical final acceptance, supported functions, limits, usage and recovery. Original six-item numbering above remains authoritative.
+This closes original item 5, not repository cleanup. No physical R35 run or universal defect-free/timing claim is made. **Item 6 was pending at the bullet 5 checkpoint and is now completed separately in the final practical acceptance record linked above.** Original six-item numbering remains authoritative.
 
 ## Recorded completion milestones for items 1–4
 

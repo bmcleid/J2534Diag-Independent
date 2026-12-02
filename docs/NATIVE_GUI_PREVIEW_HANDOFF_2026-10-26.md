@@ -2,7 +2,26 @@
 
 Updated December 1, 2026 Eastern. This checkpoint governs continuation; older entries below are cumulative history, including superseded partial findings.
 
-## Confirmed completion
+## Authoritative six-item remaining-work checklist — owner correction, December 2, 2026 Eastern
+
+The owner supplied the original six-item checklist again after the assistant incorrectly reduced it to four items and invented a different bullet 5. Preserve this numbering for all future references. Repository cleanup belongs under source integration; it is not bullet 5. The four-item progress table below covers only items 1–4 and does not replace the six-item objective.
+
+1. **Complete the source integration that is now prepared.** Completion condition: the maintained mainline contains the reviewed application source, with recoverable history and accepted builds. Include deliberate disposition of superseded historical PRs; do not blindly merge them.
+2. **Establish compatibility of the exact accepted application with your installed RLink driver.** Completion condition: compatibility is demonstrated for the actual configuration intended for use, with its limits recorded. Reconcile existing exact executable/provider DLL, connection/status/VIN, stop/disconnect/export evidence before proposing any missing qualification.
+3. **Verify the scalar displays against actual SRX data.** Completion condition: supported scalar channels are demonstrated to be useful and accurate on this SRX; unsupported channels remain explicitly unavailable. Preserve responder and original bytes/value/display/export agreement, missing/stale/zero behavior and actual observation-period limits.
+4. **Determine what Mode06 can truthfully provide on this SRX.** Completion condition: every exposed interpretation is justified, and unsupported or uninterpretable results are clearly identified. Preserve advertised/returned monitor, TID, scaling, unit, reporting-period and cylinder-applicability qualifications. Six-cylinder support does not establish generic cylinder 7/8 capability. A targeted timing correction does not by itself justify every broader interpretation.
+5. **Correct only defects demonstrated by that remaining qualification.**
+
+   I cannot honestly specify repairs before finding a failure. If qualification reveals one, I would preserve the evidence, reproduce it offline where practical, make the narrow correction and run the smallest relevant validation.
+
+   A replacement executable would be warranted only when there is an actual correction or another specific reason to replace the accepted application. Any newly accepted package would receive its own identity and preservation record.
+
+   **Completion condition:** no unresolved defect prevents the agreed capabilities from working reliably.
+6. **Close the project against practical acceptance criteria.** Reconcile the final application, supported functions, limitations, usage and recovery instructions into one current acceptance record, distinguishing verified software behavior, verified owner-PC/RLink/SRX behavior, unsupported functions and remaining experimental interpretations. Completion condition: the owner has a usable, recoverable tool whose claims match its demonstrated capabilities.
+
+Previously completed reviews and targeted acceptance milestones remain valid at their exact scopes. This correction establishes the original objective and numbering; it does not independently declare item 5 or 6 complete, order another build or authorize another vehicle session.
+
+## Recorded completion milestones for items 1–4
 
 | Remaining-objective item | Verified outcome |
 | --- | --- |

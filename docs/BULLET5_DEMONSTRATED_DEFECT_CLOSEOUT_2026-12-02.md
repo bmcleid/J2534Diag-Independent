@@ -1,3 +1,5 @@
+**Follow-up, December 2, 2026 Eastern:** original bullet 6 is now complete in the [final practical acceptance record](J2534DIAG_FINAL_PRACTICAL_ACCEPTANCE_2026-12-02.md). The pending-next-objective wording below records the bullet 5 checkpoint and is superseded only for that documentation closeout; all qualification limits remain.
+
 # Bullet 5 — demonstrated qualification defects closed
 
 December 2, 2026 Eastern. Owner: Part 4 — Analyze J2534Diag, independent utility within the 2012 Cadillac SRX project.

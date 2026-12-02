@@ -1,44 +1,51 @@
 # J2534Diag independent Windows preview
 
-Current accepted correction: **R35 — bounded Mode06 result completion**. [Exact original-response replay, Windows gauge/export acceptance and git-preserved package](docs/R35_MODE06_RESULT_TIMING_CORRECTION_2026-12-01.md). Six original cylinder pairs including the retained A7reply are accepted in the corrected replay. Availability remains300ms; resultwait500ms; source/MID/session/expiry guards remain. Bullet4's agreed correction is complete; no new R35physical test claimed or requested. R34 remains the physical fallback. [PR #32](https://github.com/bmcleid/J2534Diag-Independent/pull/32) merged the R34/R35 source and exact preserved packages into master at `4ffb4d7813328959c081eac9af6a55c0b4592e35`.
+**Current acceptance:** [Final practical acceptance record — December 2, 2026](docs/J2534DIAG_FINAL_PRACTICAL_ACCEPTANCE_2026-12-02.md). It reconciles the original six-item checklist, demonstrated capabilities, exact accepted builds, limitations, usage and recovery.
 
-Integrated scalar correction: **R34 preserves original received scalar frames and RxStatus with saved observations**, plus independent offline byte-to-value verification. [Windows acceptance, exact package identity and preserved evidence](docs/R34_SCALAR_RAW_EVIDENCE_2026-12-01.md). PR #32 is merged; actual R34 physical response/value and lifecycle acceptance is recorded, and earlier fallbacks remain retained. No repeat vehicle session or immediate download/install requested.
+**R35 is the latest software-accepted correction. R34 remains the known physical managed/scalar/report fallback.** Actual R33/R34 driver/SRX operation and R35 original-payload offline replay are separate evidence. No physical R35 session or universal driver/vehicle qualification is claimed. No new download, installation, launch or scan is required by this closeout.
 
-J2534Diag provides CAN capture, six standard Mode01 scalar displays and observed-history charts, bounded experimental Mode06 discovery, and offline review of saved evidence. This workstream is separate from OneApp, Vgate, GenericDiagnosticTool and GM ECU Simulator.
+This independent workstream is separate from OneApp, Vgate, GenericDiagnosticTool and GM ECU Simulator.
 
-## Earlier R33 integration checkpoint (historical)
+## Accepted capabilities
 
-R33 is the latest **offline software-accepted** preview: runtime source `666e60440f4b5e7954ff7f15d0dcb421f0485d5e`. R30 remains the owner-PC fallback. Exact accepted R30/R31/R32/R33 ZIPs and checksums are preserved on `master`. The complete reviewed R33 preview source/history was integrated into master through [PR #31](https://github.com/bmcleid/J2534Diag-Independent/pull/31), merge `3173542719954b687401c95cb79a7a7c6c2cfda1`. The historical stacked PRs remain archival Draft records, explicitly marked as incorporated; they are not pending implementation tasks.
-
-- CAN recording/import retains raw provenance and explicit integrity limits. Historical native capture evidence does not prove lossless bus capture or current installed-driver compatibility.
-- Fuel Trims distinguishes source, freshness, unknown and genuine zero. R33 excludes disabled prerequisites from new chart points; its sustained synthetic checks cover 7,200 observations, not actual Cadillac accuracy or real-time throughput.
-- Experimental Mode06 discovery requests only advertised implemented monitors within its bounds. Saved results preserve raw values, unknown scaling and outcomes. GM reference labels do not establish this SRX's installed support or live cylinder activity.
-- Scalar Schema2 CSV review and separate `.mode6.json` review operate offline. R29 scalar sample opening and R32 Mode06 sample opening were observed on the owner PC at their recorded scopes.
-- Close/export failure recovery preserves in-memory evidence. Reports are bounded; autosave, crash recovery and recovery of evicted detail are not established capabilities.
-
-See the [release readiness and usage record](docs/J2534DIAG_R33_RELEASE_READINESS_2026-11-29.md), [R33 evidence](docs/R33_SUSTAINED_SCALAR_REVIEW_2026-11-29.md), and [current owner handoff](docs/NATIVE_GUI_PREVIEW_HANDOFF_2026-10-26.md). Broader compatibility, proprietary TCM/TFP decoding, exact installed Mode06 support/scaling and sustained vehicle accuracy remain UNVERIFIED.
+- CAN Listener capture/import preserves source provenance, accounting and explicit overflow/loss limits. Direct-native/current-provider compatibility remains qualified only by its recorded evidence.
+- Six standard Mode01 channels provide source-aware scalar display/history and Schema2 CSV evidence. Actual R34 original response bytes match all 681 exported observations. This does not establish independent sensor calibration or whole-bus losslessness.
+- Bounded Mode06 discovery requests advertised implemented monitors and preserves results, unknown interpretation, negative/timeout/ignored outcomes. This SRX report advertises A2–A7, not A8/A9. GM history/last-current reporting-period fields are not instantaneous live misfire counters or a mechanical diagnosis.
+- R35 corrects the retained A7 timing boundary with a bounded 500 ms result wait, availability still 300 ms and request/source/session guards retained. Exact original-payload production UI/export acceptance passed; it is an offline replay, not a new R35 vehicle session.
+- Scalar saved-session and Mode06 saved-report review work offline. Close/save/retained-resource/retry behavior retains its recorded software coverage; actual R33/R34 manual disconnect/export success is separately verified.
 
 ## Offline use
 
-No adapter or vehicle connection is needed to review saved reports. Windows and .NET Framework 4.8.1 are required to run the accepted Windows application; Visual Studio is needed only to build source.
+Use a complete extracted accepted package on Windows with .NET Framework 4.8.1. Development tools are needed only to build source.
 
-1. Use an already extracted accepted package and launch `J2534Diag.exe` while disconnected. Keep its supporting files together.
-2. For this application's scalar Schema2 CSV, select **Saved session → Open saved session…**.
-3. For a `.mode6.json` report, select **Misfire Monitor → Open Mode06 report…** while disconnected. This opens a separate offline viewer; it does not require Connect.
-4. Use the viewer's filters, search and selected-record details. Synthetic examples are demonstrations, not vehicle evidence. Recorded exporter/hash/VIN fields are claims; the file hash identifies the opened bytes.
+1. Launch `J2534Diag.exe` disconnected, keeping all supporting files together.
+2. For this application's sixteen-column Schema2 scalar CSV, choose **Saved session → Open saved session…**.
+3. For a `.mode6.json` report, choose **Misfire Monitor → Open Mode06 report…** while disconnected.
+4. Inspect filters, search, original source records and selected-record details. Synthetic examples are demonstrations; recorded exporter/VIN/hash fields are claims. File SHA-256 identifies the actual opened bytes.
 
-No new installation, scan or screenshot is requested. A new ZIP is delivered only when there is a specific owner-use purpose; intermediate work stays in the project record.
+## Connection modes and evidence limits
 
-## Connection modes — reference only
+Vehicle use is a separate operation. The demonstrated managed configuration used the registered ArtiDiag RLink / TOPDON V1.17 x64 DLL, Original J2534-Sharp receiver and 11-bit CAN/500 kbps. The provider's displayed name is not the application version.
 
-Connect is a separate operation. The managed capture-only choice opens a receive channel without application VIN/PID requests. Native capture preparation checks the selected DLL; its provider opens later at CAN Listener Start. Capture-only does not disable electrical CAN acknowledgements by the adapter.
+Active Connect can send VIN requests; active Fuel Trims can issue Mode01 requests; active Misfire Monitor can perform bounded Mode06 discovery and flow control. Capture-only suppresses application diagnostics but does not prove electrical silence/no CAN acknowledgements. Native preparation checks the DLL; the provider opens later at CAN Listener Start.
 
-Explicit active diagnostics can send VIN requests (Mode09/02 and UDS22/F190 fallbacks). Selecting Fuel Trims or Misfire Monitor on an active connection can start Mode01 polling or bounded Mode06 discovery, including applicable ISO-TP flow control. Automatic VIN identification applies to active mode only. None of these vehicle operations is requested by the offline instructions above.
+Clear Charts clears local history, not vehicle DTCs or adaptation. Programming, actuation, DTC clearing and proprietary TCM/TFP interpretation are outside accepted capability claims. The final record lists experimental/native behavior, reporting-period meaning, bounded retention, unavailable/zero distinctions and timing limits explicitly.
 
-**Clear Charts** clears chart history in the application; it is not a vehicle DTC or adaptation reset. This preview makes no verified SRX programming, actuation or proprietary transmission-decoding claim.
+## Exact builds and recovery
 
-## Source development
+Accepted packages and adjacent checksums are in `preserved-builds/j2534diag/`; master retains R30–R35.
 
-Use current `master` as the maintained source baseline and follow `AGENTS.md`, the shared coordination gate and the linked evidence records. Building requires Visual Studio 2022, the .NET Framework 4.8.1 targeting pack and restored NuGet dependencies. A fresh rebuild is not an accepted historical package; do not relabel it as one. The cumulative source integration is complete; do not replay the historical stacked PRs or delete their branches as routine cleanup.
+| Role | ZIP SHA-256 |
+| --- | --- |
+| R35 software correction | `1cc15d677bb6bb1226bb76fae256def6b63490f536ee5773cc4cb9798eecb38d` |
+| R34 known physical fallback | `6c88b776c46c04f943186f075b5a5437c8284f4fa750dca3fcc940a487cfb0f1` |
 
-See the [source integration completion record](docs/J2534DIAG_SOURCE_INTEGRATION_COMPLETED_2026-11-30.md) for exact verification and retained evidence. See the repository license for terms.
+When recovery is needed, retrieve the exact versioned ZIP/checksum, verify identity, extract into a separate version directory with its dependencies, verify the EXE identity and start disconnected. Do not overwrite a running application or relabel a new rebuild as an accepted historical artifact. Exact sizes, EXE hashes, older fallbacks, original preserve/merge commits and save-failure instructions are in the [final acceptance record](docs/J2534DIAG_FINAL_PRACTICAL_ACCEPTANCE_2026-12-02.md) and [preservation procedure](docs/BUILD_PRESERVATION.md). External mirrors were not refreshed by this closeout.
+
+## Maintained source and history
+
+Use `master` and follow `AGENTS.md` and the shared coordination records. PR #31 integrated the reviewed R33 history; PR #32 integrated R34/R35 source and original preservation commits at `4ffb4d7813328959c081eac9af6a55c0b4592e35`. Current source remains the accepted R35 runtime inputs plus documentation/evidence/preservation updates.
+
+The 29 historical Draft PRs remain archival/incorporated records, not missing runtime merges. Their optional closure and retained historical test branches do not require a new executable or vehicle test. The [current handoff](docs/NATIVE_GUI_PREVIEW_HANDOFF_2026-10-26.md), [bullet 5 defect ledger](docs/BULLET5_DEMONSTRATED_DEFECT_CLOSEOUT_2026-12-02.md) and dated acceptance records preserve earlier successes, failures and limitations.
+
+Building source requires Visual Studio 2022, the .NET Framework 4.8.1 targeting pack and restored NuGet dependencies. See the repository license for terms.

@@ -2,6 +2,12 @@
 
 Updated December 2, 2026 Eastern. This checkpoint governs continuation; older entries below are cumulative history, including superseded partial findings.
 
+## Bullet 6 completion and current acceptance — December 2, 2026 Eastern
+
+**CONFIRMED COMPLETE:** [Final practical acceptance record](J2534DIAG_FINAL_PRACTICAL_ACCEPTANCE_2026-12-02.md) is the current authority for accepted functions, evidence classes, unsupported/experimental interpretations, exact builds, ordinary offline/connection-mode reference use, save-failure handling and recovery. The original six-item practical acceptance workstream is closed at that record's finite preview scope; its limitations remain binding.
+
+R35 is the latest software-accepted correction; R34 is the known physical managed/scalar/report fallback, including its historical A7 limitation. R33/R34 owner-PC/driver/SRX evidence and R35 offline correction are distinguished. No physical R35 session, universal/native-driver compatibility, lossless capture, instantaneous misfire diagnosis, OEM timing guarantee or proprietary TCM/TFP capability is claimed. No new ZIP, code, test, hosted build or scan is needed. Original six-item numbering is retained; archival PR cleanup is administrative, not a new bullet 5.
+
 ## Authoritative six-item remaining-work checklist — owner correction, December 2, 2026 Eastern
 
 The owner supplied the original six-item checklist again after the assistant incorrectly reduced it to four items and invented a different bullet 5. Preserve this numbering for all future references. Repository cleanup belongs under source integration; it is not bullet 5. The four-item progress table below covers only items 1–4 and does not replace the six-item objective.

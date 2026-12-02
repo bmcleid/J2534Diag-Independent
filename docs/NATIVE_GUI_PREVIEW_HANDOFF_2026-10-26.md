@@ -1,6 +1,6 @@
 # Part 4 — Analyze J2534Diag: current continuation handoff
 
-Updated December 1, 2026 Eastern. This checkpoint governs continuation; older entries below are cumulative history, including superseded partial findings.
+Updated December 2, 2026 Eastern. This checkpoint governs continuation; older entries below are cumulative history, including superseded partial findings.
 
 ## Authoritative six-item remaining-work checklist — owner correction, December 2, 2026 Eastern
 
@@ -20,6 +20,12 @@ The owner supplied the original six-item checklist again after the assistant inc
 6. **Close the project against practical acceptance criteria.** Reconcile the final application, supported functions, limitations, usage and recovery instructions into one current acceptance record, distinguishing verified software behavior, verified owner-PC/RLink/SRX behavior, unsupported functions and remaining experimental interpretations. Completion condition: the owner has a usable, recoverable tool whose claims match its demonstrated capabilities.
 
 Previously completed reviews and targeted acceptance milestones remain valid at their exact scopes. This correction establishes the original objective and numbering; it does not independently declare item 5 or 6 complete, order another build or authorize another vehicle session.
+
+## Bullet 5 completion — December 2, 2026 Eastern
+
+**CONFIRMED COMPLETE for demonstrated qualification defects.** [Defect ledger and evidence reconciliation](BULLET5_DEMONSTRATED_DEFECT_CLOSEOUT_2026-12-02.md): B5-D1 missing original scalar response bytes is corrected in accepted R34; B5-D2 late cylinder 6 result retirement is corrected in accepted R35. Retained Windows/model/UI/export and original-owner CSV evidence were inspected and reused, not rerun. Fresh remote Git readback confirms accepted production inputs, exact R34/R35 package/EXE hashes, evidence archive CRC/hashes and original preservation commits on master. No additional demonstrated blocker or justified runtime change was found. No new build/ZIP/scan is needed.
+
+This closes original item 5, not repository cleanup. No physical R35 run or universal defect-free/timing claim is made. **Item 6 remains separate and pending:** practical final acceptance, supported functions, limits, usage and recovery. Original six-item numbering above remains authoritative.
 
 ## Recorded completion milestones for items 1–4
 

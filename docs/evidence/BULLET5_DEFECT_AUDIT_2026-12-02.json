@@ -1,0 +1,98 @@
+{
+  "date_eastern": "2026-12-02",
+  "scope": "Original checklist bullet 5: reconcile demonstrated qualification defects; inspect retained evidence, not repeat acceptance tests",
+  "reviewed_master": "4f2c543c7212cf14cdffaba768d2c2a90bf55f47",
+  "accepted_r35_source": "51099eedba853f7680d4e2274322347872fbe0d2",
+  "production_test_workflow_inputs_unchanged_since_r35_acceptance": true,
+  "new_build": false,
+  "new_test_suite_run": false,
+  "provider_calls": 0,
+  "vehicle_operation": false,
+  "packages": {
+    "R34": {
+      "path": "preserved-builds/j2534diag/vR34/J2534Diag-R34-Windows.zip",
+      "bytes": 1939174,
+      "sha256": "6c88b776c46c04f943186f075b5a5437c8284f4fa750dca3fcc940a487cfb0f1",
+      "exe_sha256": "bd05d07bd7fa261e0808157ec8114504c4eb9c4a9a0bae01322a070388bb14d7",
+      "zip_crc": "PASS",
+      "original_preserve_commit_on_master": "4ea009be0e242af371a8a40739f957a38737ef49"
+    },
+    "R35": {
+      "path": "preserved-builds/j2534diag/vR35/J2534Diag-R35-Windows.zip",
+      "bytes": 1936966,
+      "sha256": "1cc15d677bb6bb1226bb76fae256def6b63490f536ee5773cc4cb9798eecb38d",
+      "exe_sha256": "0eb743fb209b56a022b5fdc2c470cc961d258c3204ae7c3964579000be20f760",
+      "zip_crc": "PASS",
+      "original_preserve_commit_on_master": "22f5ac771558e3d1cbd597507fbf4fa6ce647a96"
+    }
+  },
+  "retained_evidence": {
+    "docs/evidence/R34-first-validation-evidence.zip": {
+      "sha256": "b127ce9a47b38443edf1db5b1f8993cefe02774cb17b63b89c0adb61854dc1db",
+      "zip_crc": "PASS",
+      "retained_log": "PASS raw evidence model checks=273; physical=False; providerHandles=0\r\nPASS raw evidence UI checks=14; providerHandles=0; physical=False"
+    },
+    "docs/evidence/R34-recovery-evidence.zip": {
+      "sha256": "1175af9de8ad9559932e9f60f0be6b9333988a5a7acedf69e2b33259f0362412",
+      "zip_crc": "PASS",
+      "retained_log": "PASS raw evidence UI checks=14; providerHandles=0; physical=False"
+    },
+    "docs/evidence/R35_FOCUSED_WINDOWS_TIMING_EVIDENCE.zip": {
+      "sha256": "4cd2a8794717afee4558ed73a9d820b9302681b8df1711d4f4fbad8821ebdd00",
+      "zip_crc": "PASS",
+      "retained_log": "PASS R35 model checks=49; UI/export checks=34; providerHandles=0; physical=False"
+    }
+  },
+  "r30_through_r33_fallback_trees_unchanged": true,
+  "r35_retained_replay_audit": {
+    "accepted_original_result_records": 12,
+    "a7_history": 0,
+    "a7_last_current": 1,
+    "result_rows_by_case": {
+      "normal.mode6.json": 12,
+      "boundary.mode6.json": 12,
+      "guards.mode6.json": 12,
+      "expired.mode6.json": 10,
+      "cancel.mode6.json": 10
+    },
+    "physical": false,
+    "timing": "reconstructed logical schedule from recorded UTC order, not original monotonic/bus trace"
+  },
+  "reused_owner_r34_raw_verification": {
+    "source_sha256": "2be76759f89ffa92761a890e3266c32030caace171b1ac79947b07e1e6d62f9c",
+    "observations": 681,
+    "errors": 0,
+    "read_from": "previously committed independent original-byte audit; private recording not reacquired or reprocessed"
+  },
+  "demonstrated_product_defects": [
+    {
+      "id": "B5-D1",
+      "description": "Scalar report omitted original received response bytes",
+      "fixed_in": "R34",
+      "state": "CLOSED"
+    },
+    {
+      "id": "B5-D2",
+      "description": "Mode06 result window retired before retained complete cylinder 6 reply",
+      "fixed_in": "R35",
+      "state": "CLOSED"
+    }
+  ],
+  "validation_harness_failure": {
+    "initial_run": 46697446855,
+    "initial_conclusion": "failure",
+    "cause": "Expected legacy verifier exit 2 propagated by PowerShell",
+    "recovery_run": 46697871588,
+    "recovery_conclusion": "success",
+    "state": "CLOSED; not a product runtime failure"
+  },
+  "disposition": "COMPLETE for demonstrated defects from the recorded qualification; no unresolved demonstrated blocker found in reviewed evidence; no universal defect-free or project-wide acceptance claim",
+  "retained_limits": [
+    "No physical R35 vehicle run",
+    "Unknown underlying ECU/driver/send/host cause of original delay",
+    "500ms app wait does not preempt blocked native calls or guarantee all future timing",
+    "Mode06 GM reference interpretations and unsupported mappings retain their recorded qualification",
+    "Historical R33 response bytes remain unavailable",
+    "Bullet 6 final practical acceptance record remains separate"
+  ]
+}

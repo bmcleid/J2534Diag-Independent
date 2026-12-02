@@ -1,0 +1,108 @@
+name: Focused Mode06 result timing correction
+on:
+  push:
+    paths:
+      - 'Services/Mode6DiscoverySession.cs'
+      - 'Tests/mode6-timing/**'
+      - '.github/workflows/mode6-timing.yml'
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  focused:
+    if: "contains(github.event.head_commit.message, '[mode6-timing]')"
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: microsoft/setup-msbuild@v2
+      - uses: NuGet/setup-nuget@v2
+      - name: Offline provider preflight
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force diagnostics | Out-Null
+          foreach ($view in @([Microsoft.Win32.RegistryView]::Registry64,[Microsoft.Win32.RegistryView]::Registry32)) {
+            foreach ($hive in @([Microsoft.Win32.RegistryHive]::LocalMachine,[Microsoft.Win32.RegistryHive]::CurrentUser)) {
+              $root = [Microsoft.Win32.RegistryKey]::OpenBaseKey($hive,$view)
+              try {
+                foreach ($name in @('SOFTWARE\PassThruSupport.04.04','SOFTWARE\PassThruSupport.05.00')) {
+                  $key = $root.OpenSubKey($name)
+                  if ($key) { try { if ($key.GetSubKeyNames().Count -ne 0) { throw 'Registered provider found' } } finally { $key.Dispose() } }
+                }
+              } finally { $root.Dispose() }
+            }
+          }
+          'RegisteredProviders=0;Physical=False' | Set-Content diagnostics/preflight.txt
+      - name: Build corrected product and only the new timing harness
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          nuget restore J2534Diag.sln -NonInteractive
+          if ($LASTEXITCODE -ne 0) { throw 'Restore failed' }
+          $identity = Get-Content Services/BuildIdentity.cs -Raw
+          $identity.Replace('SourceCommit = "workspace"',('SourceCommit = "'+$env:GITHUB_SHA+'"')) | Set-Content Services/BuildIdentity.cs -Encoding UTF8
+          & msbuild.exe J2534Diag.sln /p:Configuration=Release '/p:Platform=Any CPU' /verbosity:minimal 2>&1 | Tee-Object diagnostics/build.log
+          if ($LASTEXITCODE -ne 0) { throw 'Product build failed' }
+          & msbuild.exe Tests/mode6-timing/TimingUi.csproj /p:Configuration=Release /verbosity:minimal 2>&1 | Tee-Object diagnostics/harness-build.log
+          if ($LASTEXITCODE -ne 0) { throw 'Harness build failed' }
+      - name: Original-payload timing boundaries and actual six-cylinder UI export
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $hash = (Get-FileHash bin/Release/J2534Diag.exe -Algorithm SHA256).Hash
+          $p = Start-Process Tests/mode6-timing/bin/Release/TimingUi.exe -ArgumentList @((Join-Path $pwd Tests/mode6-timing/OwnerPayloads.json),(Join-Path $pwd diagnostics)) -PassThru -RedirectStandardOutput diagnostics/focused.log -RedirectStandardError diagnostics/focused-error.log
+          if (-not $p.WaitForExit(90000)) { Stop-Process -Id $p.Id -Force; throw 'New focused gate exceeded 90 seconds' }
+          Get-Content diagnostics/focused.log
+          Get-Content diagnostics/focused-error.log
+          if ($p.ExitCode -ne 0) { throw "Focused acceptance failed $($p.ExitCode)" }
+          if ((Get-FileHash bin/Release/J2534Diag.exe -Algorithm SHA256).Hash -ne $hash) { throw 'Tested executable mutated' }
+      - name: Package exact tested R35 product
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          @('R35 Mode06 result-window correction: availability300ms, results500ms.',
+            'Original actual SRX A7 payload replay now reaches both cylinder6 gauges and export.',
+            'Source/MID/session/cancellation/expired-response guards remain active; no automatic retry.',
+            'Replay uses original payloads with reconstructed logical timing, not a new physical session.',
+            'Keep accepted R34 as fallback. No repeat vehicle scan requested.',
+            "SourceCommit=$env:GITHUB_SHA") | Set-Content bin/Release/R35_README.txt
+          $hashes = Get-ChildItem bin/Release -File | Sort-Object Name | ForEach-Object { (Get-FileHash $_.FullName -Algorithm SHA256).Hash+'  '+$_.Name }
+          @('Release=R35',"SourceCommit=$env:GITHUB_SHA","WorkflowRun=$env:GITHUB_RUN_ID",'Mode06Timing=PASS','Physical=False','ProviderHandles=0','PayloadSHA256:') + $hashes | Set-Content bin/Release/ENGINEERING_PREVIEW_MANIFEST.txt
+          New-Item -ItemType Directory -Force deliverables | Out-Null
+          Compress-Archive bin/Release/* deliverables/J2534Diag-R35-Windows.zip
+          "ExecutableSHA256=$((Get-FileHash bin/Release/J2534Diag.exe -Algorithm SHA256).Hash)" | Set-Content diagnostics/package.txt
+          "PackageSHA256=$((Get-FileHash deliverables/J2534Diag-R35-Windows.zip -Algorithm SHA256).Hash)" | Add-Content diagnostics/package.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: J2534Diag-R35-Windows
+          path: deliverables/J2534Diag-R35-Windows.zip
+          retention-days: 90
+      - name: Preserve this exact accepted package in the same feature branch
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -C $env:GITHUB_REF_NAME $env:GITHUB_SHA
+          if ($LASTEXITCODE -ne 0) { throw 'Branch selection failed' }
+          git branch --set-upstream-to="origin/$env:GITHUB_REF_NAME" $env:GITHUB_REF_NAME
+          if ($LASTEXITCODE -ne 0) { throw 'Branch tracking failed' }
+          $expected = (Get-FileHash deliverables/J2534Diag-R35-Windows.zip -Algorithm SHA256).Hash
+          python tools/preserve_build.py deliverables/J2534Diag-R35-Windows.zip --product j2534diag --version R35 --expected-sha256 $expected --keep 6 --push 2>&1 | Tee-Object diagnostics/preservation.log
+          if ($LASTEXITCODE -ne 0) { throw 'Accepted package preservation failed; reuse existing artifact, do not rebuild' }
+          git rev-parse HEAD | Set-Content diagnostics/preserve-commit.txt
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: J2534Diag-R35-failed-runtime
+          path: bin/Release/**
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: J2534Diag-R35-timing-evidence
+          path: diagnostics/**
+          retention-days: 30

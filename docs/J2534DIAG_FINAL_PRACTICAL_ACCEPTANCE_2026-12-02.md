@@ -2,11 +2,19 @@
 
 December 2, 2026 Eastern. Owner: **Part 4 — Analyze J2534Diag**, within the 2012 Cadillac SRX project. Vehicle: 2012 Cadillac SRX Performance Collection AWD, 3.6 L V6. This independent utility remains separate from OneApp, Vgate, GenericDiagnosticTool and GM ECU Simulator.
 
-**Original bullet 6 COMPLETE:** the accepted application, supported capabilities, limits, usage and recovery are reconciled here. This is the current acceptance authority; older readiness documents describe their dated milestones.
+**Original bullet 6 documentation is complete:** the accepted software, supported capabilities, limits, usage and recovery are reconciled here. **Final operational acceptance of R35 remains unverified; unconditional project closure is not established.** This is the current acceptance authority; older readiness documents describe their dated milestones.
 
 **Decision: ACCEPTED for the finite independent Windows preview capabilities below.** R35 is the latest software-accepted correction. R34 remains the known physical fallback for its demonstrated managed/scalar/report workflow, with its original Mode06 A7 timing limitation retained. R33 supplies earlier exact driver/connection/display/lifecycle evidence. There is no new physical R35 session and no claim that one build was physically tested in every capability or failure condition.
 
 Reviewed master: `a7afbcfaade65d1182338ac005bfce03ce191232`. Runtime source remains `51099eedba853f7680d4e2274322347872fbe0d2`. No application code, executable, package, suite, hosted build or vehicle operation is created by this acceptance record.
+
+## Acceptance correction — December 2, 2026 Eastern
+
+The statement that all six original remaining-work items were fully closed overstated final-build vehicle acceptance. **The acceptance-document deliverable is complete; final operational acceptance of R35 is not established.** Exact R33/R34 managed driver/SRX/scalar/lifecycle evidence remains confirmed, as do installed Mode06 support/raw/reference findings and the preserved R35 offline correction. They are not a physical test of R35.
+
+If R35 is the final build intended for vehicle use, the remaining discriminator is a narrowly scoped real R35 workflow on the existing driver/SRX configuration, retaining its report and actual stop/disconnect outcome and checking corrected Mode06 behavior. Reuse established driver identities, formulas, original response findings and software suites; do not automatically repeat them. This record does not order, perform or claim a new scan.
+
+Original items: 1 source integration confirmed; 2 confirmed for R33/R34, final R35 operation unverified; 3 confirmed at the actual recorded six-channel scope; 4 installed support/returned fields/reference meanings established, R35 corrected vehicle behavior unverified; 5 demonstrated software corrections accepted/preserved, field outcome unverified; 6 documentation completed, unconditional final-project closure not established. Unsupported/experimental meanings stay explicit. Administrative PR closure is separate.
 
 ## 1. Accepted capabilities and evidence classes
 
@@ -102,12 +110,12 @@ The complete recovery rule is [BUILD_PRESERVATION.md](BUILD_PRESERVATION.md). No
 | Original item | Final disposition |
 | --- | --- |
 | 1. Source integration | **COMPLETE:** reviewed source/history and accepted artifacts are on master through PRs #31/#32. The 29 historical Draft PRs remain marked as archival/incorporated and open; closing those review records is optional administrative cleanup, not 29 missing runtime merges. Five historical test branches and legacy maintenance-only commits remain separately preserved. No branch deletion is needed for accepted recoverability. |
-| 2. Exact installed-driver compatibility | **COMPLETE at the demonstrated R33/R34 managed configuration scope.** R35 physical use and other receivers/drivers/configurations remain explicitly unverified. |
+| 2. Exact installed-driver compatibility | **CONFIRMED for demonstrated R33/R34 managed operation. Final R35 vehicle operation remains UNVERIFIED.** Existing successful records do not constitute a physical test of R35. Other receivers/drivers/configurations are outside those results. |
 | 3. Actual scalar qualification | **COMPLETE at the recorded six-channel scope:** original response/value agreement for 681 actual R34 observations plus retained R33 display evidence and offline freshness/zero/source tests. No sensor-calibration or universal-throughput claim. |
 | 4. Truthful Mode06 capabilities | **COMPLETE at the recorded advertisement/raw-definition/reference and original-data-plus-corrected-replay scope.** Unsupported A8/A9, unknown interpretation and lack of a physical R35 session are explicit. No live instantaneous cylinder-fault claim. |
 | 5. Demonstrated defects | **COMPLETE:** missing scalar bytes corrected in R34; early A7 request retirement corrected in R35. Retained validations and exact artifacts verified; no additional demonstrated blocker found. |
-| 6. Practical final acceptance | **COMPLETE:** this current record reconciles accepted functions, evidence classes, supported/unsupported/experimental meanings, identities, ordinary use and recovery. |
+| 6. Practical final acceptance | **DOCUMENTATION COMPLETE; unconditional final-project acceptance NOT ESTABLISHED.** This record reconciles functions, evidence, meanings, identities, use and recovery, but does not supply the missing physical R35 result if R35 is the intended final vehicle build. |
 
-This closes the six-item **practical acceptance workstream for the finite preview scope above**. It does not make every experimental feature physically qualified, establish a universal GM scanner or repair a vehicle fault. No open-ended new feature or repeated scan is required merely to keep the project active.
+This completes the **practical acceptance documentation**, not unconditional closure of the original six-item project objective. Existing software and R33/R34 physical acceptance remain valid at their scopes. R35 final operational qualification is still unverified. No open-ended feature expansion, calibration campaign, repeat full suite or whole-vehicle scan is implied by this distinction.
 
 The retained limitations are part of acceptance, not concealed successes. A newly observed material defect can reopen its affected criterion with preserved evidence and the smallest relevant verification. Additional features, broader native/driver qualification or a new physical R35 test require their own explicit scope; they are not silently added to this closeout.

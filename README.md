@@ -1,5 +1,7 @@
 # J2534Diag independent Windows preview
 
+**Acceptance clarification:** the six-item acceptance documentation is complete, but final operational acceptance of R35 is not established. Actual R33/R34 driver/SRX operation and R35 offline correction remain separate evidence. See the acceptance correction in the final record below.
+
 **Current acceptance:** [Final practical acceptance record — December 2, 2026](docs/J2534DIAG_FINAL_PRACTICAL_ACCEPTANCE_2026-12-02.md). It reconciles the original six-item checklist, demonstrated capabilities, exact accepted builds, limitations, usage and recovery.
 
 **R35 is the latest software-accepted correction. R34 remains the known physical managed/scalar/report fallback.** Actual R33/R34 driver/SRX operation and R35 original-payload offline replay are separate evidence. No physical R35 session or universal driver/vehicle qualification is claimed. No new download, installation, launch or scan is required by this closeout.

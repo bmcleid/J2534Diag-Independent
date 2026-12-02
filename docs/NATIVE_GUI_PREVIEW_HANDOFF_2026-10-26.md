@@ -2,7 +2,15 @@
 
 Updated December 2, 2026 Eastern. This checkpoint governs continuation; older entries below are cumulative history, including superseded partial findings.
 
-## Bullet 6 completion and current acceptance — December 2, 2026 Eastern
+## Acceptance correction — December 2, 2026 Eastern
+
+The statement that all six original remaining-work items were fully closed overstated final-build vehicle acceptance. **The acceptance-document deliverable is complete; final operational acceptance of R35 is not established.** Exact R33/R34 managed driver/SRX/scalar/lifecycle evidence remains confirmed, as do installed Mode06 support/raw/reference findings and the preserved R35 offline correction. They are not a physical test of R35.
+
+If R35 is the final build intended for vehicle use, the remaining discriminator is a narrowly scoped real R35 workflow on the existing driver/SRX configuration, retaining its report and actual stop/disconnect outcome and checking corrected Mode06 behavior. Reuse established driver identities, formulas, original response findings and software suites; do not automatically repeat them. This record does not order, perform or claim a new scan.
+
+Original items: 1 source integration confirmed; 2 confirmed for R33/R34, final R35 operation unverified; 3 confirmed at the actual recorded six-channel scope; 4 installed support/returned fields/reference meanings established, R35 corrected vehicle behavior unverified; 5 demonstrated software corrections accepted/preserved, field outcome unverified; 6 documentation completed, unconditional final-project closure not established. Unsupported/experimental meanings stay explicit. Administrative PR closure is separate.
+
+## Prior bullet 6 documentation closeout — superseded in part by the acceptance correction above
 
 **CONFIRMED COMPLETE:** [Final practical acceptance record](J2534DIAG_FINAL_PRACTICAL_ACCEPTANCE_2026-12-02.md) is the current authority for accepted functions, evidence classes, unsupported/experimental interpretations, exact builds, ordinary offline/connection-mode reference use, save-failure handling and recovery. The original six-item practical acceptance workstream is closed at that record's finite preview scope; its limitations remain binding.
 

@@ -2,6 +2,12 @@
 
 Updated December 2, 2026 Eastern. This checkpoint governs continuation; older entries below are cumulative history, including superseded partial findings.
 
+## Current authorized completion action — December 2, 2026 Eastern
+
+Owner is ready at the Windows laptop for [one focused R35 managed Mode06/lifecycle check](R35_FOCUSED_OWNER_ACCEPTANCE_2026-12-02.md). Exact preserved package delivered as libfile_9c6fb5b61b0c8191b6f7fed68b47c3ec; ZIP/EXEhash/CRC verified, no rebuild. Initial stage is disconnected launch/process hash; then one source-bounded Mode06 snapshot, stop/disconnect and original Mode06JSON plus event-only lifecycleCSV. Actual physical R35 acceptance **PENDING**; no new result claimed before owner evidence.
+
+Administrative cleanup **COMPLETE**: PRs1–29 closed as superseded/incorporated; source integrated through PR31/32, original records preserved, all29branch/head identities retained,0openPRs/38branches. No new merge or deletion. [Closure evidence](evidence/J2534DIAG_ARCHIVAL_PR_CLOSURE_2026-12-02.json). Earlier open-archival-PR status is historical. R34 remains the known physical fallback.
+
 ## Acceptance correction — December 2, 2026 Eastern
 
 The statement that all six original remaining-work items were fully closed overstated final-build vehicle acceptance. **The acceptance-document deliverable is complete; final operational acceptance of R35 is not established.** Exact R33/R34 managed driver/SRX/scalar/lifecycle evidence remains confirmed, as do installed Mode06 support/raw/reference findings and the preserved R35 offline correction. They are not a physical test of R35.

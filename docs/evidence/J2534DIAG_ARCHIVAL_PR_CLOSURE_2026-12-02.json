@@ -1,0 +1,278 @@
+{
+  "date_eastern": "2026-12-02",
+  "repository": "bmcleid/J2534Diag-Independent",
+  "owner_authorization": "Get it all done starting now; prior answer identified superseded Draft PR cleanup separately",
+  "disposition": "Closed as superseded/incorporated; original records and branches preserved",
+  "integration": {
+    "pr31": "3173542719954b687401c95cb79a7a7c6c2cfda1",
+    "pr32": "4ffb4d7813328959c081eac9af6a55c0b4592e35"
+  },
+  "open_pr_count_after": 0,
+  "branch_count_after": 38,
+  "all_original_pr_head_identities_retained": true,
+  "branches_deleted": 0,
+  "new_merges": 0,
+  "pull_requests": [
+    {
+      "number": 1,
+      "title": "CAN capture v2: timestamped full-snapshot CSV and legacy import",
+      "head_branch": "feature/can-capture-v2",
+      "head_sha": "d5391e40e15d2a5029ee6169f0cff008b0fc01d1",
+      "original_base": "dev/independent-baseline",
+      "disposition": "closed; not merged separately",
+      "original_body_preserved_under_disposition_prefix": true
+    },
+    {
+      "number": 2,
+      "title": "CAN capture reliability: exclusive receive leases and single-thread capture",
+      "head_branch": "feature/can-capture-reliability",
+      "head_sha": "c0d2a7f4f9bbc0c464c68910e69cf4f6f80b44ea",
+      "original_base": "feature/can-capture-v2",
+      "disposition": "closed; not merged separately",
+      "original_body_preserved_under_disposition_prefix": true
+    },
+    {
+      "number": 3,
+      "title": "Capture pump with injected CAN source and 7 deterministic hardware-free scenarios",
+      "head_branch": "feature/can-capture-fake-transport-tests",
+      "head_sha": "41f255dc7873cdfda8569519a0ef2d7872b0bdae",
+      "original_base": "feature/can-capture-reliability",
+      "disposition": "closed; not merged separately",
+      "original_body_preserved_under_disposition_prefix": true
+    },
+    {
+      "number": 4,
+      "title": "Preserve J2534 native timestamp, RxStatus and batch result in CAN captures",
+      "head_branch": "feature/j2534-native-rx-metadata",
+      "head_sha": "a39a5e0819f65682c868dd2cf6983cef8bc9dc84",
+      "original_base": "feature/can-capture-fake-transport-tests",
+      "disposition": "closed; not merged separately",
+      "original_body_preserved_under_disposition_prefix": true
+    },
+    {
+      "number": 5,
+      "title": "Continuous disk-backed CAN logging with bounded queue and integrity sidecar",
+      "head_branch": "feature/disk-backed-can-logging",
+      "head_sha": "7030df61c4e03d61dcd2e36c9a92b50c4a7b92b0",
+      "original_base": "feature/j2534-native-rx-metadata",
+      "disposition": "closed; not merged separately",
+      "original_body_preserved_under_disposition_prefix": true
+    },
+    {
+      "number": 6,
+      "title": "J2534 receive health: count empty reads, detect hardware overflow, report capture integrity",
+      "head_branch": "feature/j2534-read-health-integrity",
+      "head_sha": "22e69df3a391bd286093b876f1544a05a2a9f02c",
+      "original_base": "feature/disk-backed-can-logging",
+      "disposition": "closed; not merged separately",
+      "original_body_preserved_under_disposition_prefix": true
+    },
+    {
+      "number": 7,
+      "title": "Explicit capture-only J2534 CAN connection; default no diagnostic requests",
+      "head_branch": "feature/capture-only-connection",
+      "head_sha": "9af31a9de5f9698577d3561d20b1c46d938feced",
+      "original_base": "feature/j2534-read-health-integrity",
+      "disposition": "closed; not merged separately",
+      "original_body_preserved_under_disposition_prefix": true
+    },
+    {
+      "number": 8,
+      "title": "Guard J2534 disconnect/reconnect and VIN monitor lifecycle",
+      "head_branch": "feature/connection-lifecycle-guards",
+      "head_sha": "9f4bdc6354f676b668afd26b1af0574a750c0f7e",
+      "original_base": "feature/capture-only-connection",
+      "disposition": "closed; not merged separately",
+      "original_body_preserved_under_disposition_prefix": true
+    },
+    {
+      "number": 9,
+      "title": "Classify J2534 indications separately from classical CAN frames",
+      "head_branch": "feature/native-can-rejection-accounting",
+      "head_sha": "300f3c1569ca066de03badecab6cf41b852aadc7",
+      "original_base": "feature/connection-lifecycle-guards",
+      "disposition": "closed; not merged separately",
+      "original_body_preserved_under_disposition_prefix": true
+    },
+    {
+      "number": 10,
+      "title": "Offline import of existing six-column RLink CAN captures without recapture",
+      "head_branch": "feature/native-six-column-offline-import",
+      "head_sha": "de704a8867083e42df1d8060c180a67df18e70c4",
+      "original_base": "feature/native-can-rejection-accounting",
+      "disposition": "closed; not merged separately",
+      "original_body_preserved_under_disposition_prefix": true
+    },
+    {
+      "number": 11,
+      "title": "Show SHA-256 source provenance for offline J2534Diag CAN imports",
+      "head_branch": "feature/offline-capture-provenance-20261016",
+      "head_sha": "fa8528a09b98143d8bb0ac5b63e98377cf519085",
+      "original_base": "feature/native-six-column-offline-import",
+      "disposition": "closed; not merged separately",
+      "original_body_preserved_under_disposition_prefix": true
+    },
+    {
+      "number": 12,
+      "title": "Bind offline CAN import and SHA-256 to one locked source handle",
+      "head_branch": "feature/consistent-offline-import",
+      "head_sha": "e60e3de45525da3714d782909990076fd38107bc",
+      "original_base": "feature/offline-capture-provenance-20261016",
+      "disposition": "closed; not merged separately",
+      "original_body_preserved_under_disposition_prefix": true
+    },
+    {
+      "number": 13,
+      "title": "Reject offline CAN imports when source bytes change during parsing",
+      "head_branch": "feature/detect-offline-source-mutation",
+      "head_sha": "41fbb74fcc94f4cc557d699b7919631a5e7fcdfa",
+      "original_base": "feature/consistent-offline-import",
+      "disposition": "closed; not merged separately",
+      "original_body_preserved_under_disposition_prefix": true
+    },
+    {
+      "number": 14,
+      "title": "Prevent leaving CAN capture tab while receiver shutdown is incomplete",
+      "head_branch": "feature/guard-capture-tab-transition",
+      "head_sha": "1b4ef0f6d8f99697810d872cf645c0ae50719bbe",
+      "original_base": "feature/detect-offline-source-mutation",
+      "disposition": "closed; not merged separately",
+      "original_body_preserved_under_disposition_prefix": true
+    },
+    {
+      "number": 15,
+      "title": "Publish CAN integrity sidecars atomically after successful serialization",
+      "head_branch": "feature/atomic-capture-integrity-sidecar",
+      "head_sha": "20fddd85d8b4553b011097bfa9400c5f77f2e635",
+      "original_base": "feature/guard-capture-tab-transition",
+      "disposition": "closed; not merged separately",
+      "original_body_preserved_under_disposition_prefix": true
+    },
+    {
+      "number": 16,
+      "title": "Recover failed CAN integrity sidecar without reopening the vehicle",
+      "head_branch": "feature/retry-finalized-integrity-sidecar",
+      "head_sha": "8291ee361c54eafc8130c5a4c6f36c7f4df0a4d1",
+      "original_base": "feature/atomic-capture-integrity-sidecar",
+      "disposition": "closed; not merged separately",
+      "original_body_preserved_under_disposition_prefix": true
+    },
+    {
+      "number": 17,
+      "title": "Verify integrity retry source using SHA-256 and correct recovery dialogs",
+      "head_branch": "feature/release-readiness-retry-sha256",
+      "head_sha": "fb5adca9c2b2bbcea37548c67c26f1fb140cee0e",
+      "original_base": "feature/retry-finalized-integrity-sidecar",
+      "disposition": "closed; not merged separately",
+      "original_body_preserved_under_disposition_prefix": true
+    },
+    {
+      "number": 18,
+      "title": "Include source-pinned SHA-256 manifest in Windows engineering preview",
+      "head_branch": "feature/windows-preview-manifest",
+      "head_sha": "f14a046d66306b65869214c15ed3f3f9298ef524",
+      "original_base": "feature/release-readiness-retry-sha256",
+      "disposition": "closed; not merged separately",
+      "original_body_preserved_under_disposition_prefix": true
+    },
+    {
+      "number": 19,
+      "title": "Reproduce partial J2534 TIMEOUT read followed by overflow offline",
+      "head_branch": "feature/overflow-after-partial-timeout-regression",
+      "head_sha": "e5ebd8902e9a3e80b5130beb86836e8bddf3e8d6",
+      "original_base": "feature/windows-preview-manifest",
+      "disposition": "closed; not merged separately",
+      "original_body_preserved_under_disposition_prefix": true
+    },
+    {
+      "number": 20,
+      "title": "Record J2534 host read-vs-processing durations in integrity sidecars",
+      "head_branch": "feature/can-read-processing-timing",
+      "head_sha": "f1bee67962394f33a688d319d1142524793565d3",
+      "original_base": "feature/overflow-after-partial-timeout-regression",
+      "disposition": "closed; not merged separately",
+      "original_body_preserved_under_disposition_prefix": true
+    },
+    {
+      "number": 21,
+      "title": "Package verified read/processing telemetry as traceable Windows preview",
+      "head_branch": "feature/receive-timing-windows-preview",
+      "head_sha": "e736f936cc7316f42934bf12c6f5ff1e2d3d1fcd",
+      "original_base": "feature/can-read-processing-timing",
+      "disposition": "closed; not merged separately",
+      "original_body_preserved_under_disposition_prefix": true
+    },
+    {
+      "number": 22,
+      "title": "Measure CAN channel-to-filter and filter-to-first-read startup latency",
+      "head_branch": "feature/channel-start-first-read-timing",
+      "head_sha": "bd0a310f981936cde505055b35c77f3ea2fb33f7",
+      "original_base": "feature/receive-timing-windows-preview",
+      "disposition": "closed; not merged separately",
+      "original_body_preserved_under_disposition_prefix": true
+    },
+    {
+      "number": 23,
+      "title": "Audit memory/disk first-read parity and returned frames on native overflow",
+      "head_branch": "feature/offline-mode-parity-and-overflow-loss-audit",
+      "head_sha": "2fd05c0dc713225141c8e6ba57d9b62ec227384c",
+      "original_base": "feature/channel-start-first-read-timing",
+      "disposition": "closed; not merged separately",
+      "original_body_preserved_under_disposition_prefix": true
+    },
+    {
+      "number": 24,
+      "title": "Preserve validated partial frames on reported J2534 overflow without hiding loss",
+      "head_branch": "feature/preserve-overflow-partial-records",
+      "head_sha": "fe863fdbf0a1fe36ca3142447932a7ca93ed539a",
+      "original_base": "feature/offline-mode-parity-and-overflow-loss-audit",
+      "disposition": "closed; not merged separately",
+      "original_body_preserved_under_disposition_prefix": true
+    },
+    {
+      "number": 25,
+      "title": "Validate native J2534 pNumMsgs and partial overflow payloads offline",
+      "head_branch": "feature/native-read-count-verified-boundary",
+      "head_sha": "2dc93ed96fdd4999f9aa1788dbe8a538f0fc1713",
+      "original_base": "feature/preserve-overflow-partial-records",
+      "disposition": "closed; not merged separately",
+      "original_body_preserved_under_disposition_prefix": true
+    },
+    {
+      "number": 26,
+      "title": "Guard native J2534 single-owner CAN lifecycle with offline API and ABI tests",
+      "head_branch": "feature/native-single-owner-receive-lifecycle",
+      "head_sha": "0151fd0c24d5b514f125a6e33e72a64324e4979e",
+      "original_base": "feature/native-read-count-verified-boundary",
+      "disposition": "closed; not merged separately",
+      "original_body_preserved_under_disposition_prefix": true
+    },
+    {
+      "number": 27,
+      "title": "Verify actual Windows J2534 StdCall marshaling with synthetic native DLL",
+      "head_branch": "feature/native-stdcall-simulator-gate",
+      "head_sha": "cb5bc5cfa26aa7918c59c9cb97da01b876e6fb85",
+      "original_base": "feature/native-single-owner-receive-lifecycle",
+      "disposition": "closed; not merged separately",
+      "original_body_preserved_under_disposition_prefix": true
+    },
+    {
+      "number": 28,
+      "title": "Prevent managed J2534-Sharp and direct-native connections from overlapping",
+      "head_branch": "feature/shared-managed-native-ownership",
+      "head_sha": "e7632aad55b48d1038ff9fb9cf28c2d22109ce82",
+      "original_base": "feature/native-stdcall-simulator-gate",
+      "disposition": "closed; not merged separately",
+      "original_body_preserved_under_disposition_prefix": true
+    },
+    {
+      "number": 29,
+      "title": "Experimental direct-native CAN Listener GUI mode, DLL preflight, and unified disk integrity",
+      "head_branch": "feature/native-gui-capture-preview",
+      "head_sha": "d0dc4baa3b2e4cee41913f4c0e2630e0cb7f48bf",
+      "original_base": "feature/shared-managed-native-ownership",
+      "disposition": "closed; not merged separately",
+      "original_body_preserved_under_disposition_prefix": true
+    }
+  ]
+}

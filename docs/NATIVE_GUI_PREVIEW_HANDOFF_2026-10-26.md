@@ -1,8 +1,14 @@
 # Part 4 — Analyze J2534Diag: current continuation handoff
 
-Updated December 2, 2026 Eastern. This checkpoint governs continuation; older entries below are cumulative history, including superseded partial findings.
+Updated December 3, 2026 Eastern. This checkpoint governs continuation; older entries below are cumulative history, including superseded partial findings.
 
-## Current authorized completion action — December 2, 2026 Eastern
+## Current physical acceptance — reviewed December 3, 2026 Eastern
+
+**CONFIRMED PASS:** actual December 2 R35 owner reports match the accepted running EXE and project VIN; all12Mode06 result records match original payloads for advertisedA2–A7, including cylinder6history0/current0. Owner confirms **both cylinder6gauges showed values; no disconnect error**. Mode06Stopped14:48:11.6767695Eastern precedes finalDisconnectPending14:48:13.0751841/Succeeded14:48:13.4413141 and both exports. Earlierpre-session disconnectpair retained separately; the lifecycleCSV is deliberately event-only, not a new scalar session.
+
+[Actual R35 acceptance and exact original-file identities](R35_OWNER_PHYSICAL_ACCEPTANCE_2026-12-03.md); [independent audit](evidence/R35_OWNER_PHYSICAL_AUDIT_2026-12-03.json). Originalsix-item practical acceptance now closes at the documented capabilities and limits using actualR35evidence, not documentation alone. Previous no-physical-R35/pending statements describe dated earlier checkpoints. R35 is accepted at this managedMode06/report/stop/disconnect scope plus prior software acceptance; R34/R33/R30 remain fallbacks. No further scan/build/owner command is needed. Timing guarantees, native/universal compatibility, lossless capture and mechanical diagnosis remain unverified.
+
+## Historical preparation — December 2; completed by the actual result above
 
 Owner is ready at the Windows laptop for [one focused R35 managed Mode06/lifecycle check](R35_FOCUSED_OWNER_ACCEPTANCE_2026-12-02.md). Exact preserved package delivered as libfile_9c6fb5b61b0c8191b6f7fed68b47c3ec; ZIP/EXEhash/CRC verified, no rebuild. Initial stage is disconnected launch/process hash; then one source-bounded Mode06 snapshot, stop/disconnect and original Mode06JSON plus event-only lifecycleCSV. Actual physical R35 acceptance **PENDING**; no new result claimed before owner evidence.
 

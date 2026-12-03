@@ -1,6 +1,12 @@
 # Focused R35 owner-PC/RLink/SRX acceptance — December 2, 2026 Eastern
 
-**Status: AUTHORIZED; actual results PENDING.** The owner requested completion and answered “Yes, ready now.” This is Part 4 Analyze J2534Diag only. No new product build, broad suite, driver identity exercise or repeat six-channel qualification.
+**Status: focused actual R35 gate PASS, recorded December 2 and reviewed/owner-confirmed December 3, 2026 Eastern.** The owner requested completion and answered “Yes, ready now.” This is Part 4 Analyze J2534Diag only. No new product build, broad suite, driver identity exercise or repeat six-channel qualification.
+
+## Current physical acceptance — reviewed December 3, 2026 Eastern
+
+**CONFIRMED PASS:** actual December 2 R35 owner reports match the accepted running EXE and project VIN; all12Mode06 result records match original payloads for advertisedA2–A7, including cylinder6history0/current0. Owner confirms **both cylinder6gauges showed values; no disconnect error**. Mode06Stopped14:48:11.6767695Eastern precedes finalDisconnectPending14:48:13.0751841/Succeeded14:48:13.4413141 and both exports. Earlierpre-session disconnectpair retained separately; the lifecycleCSV is deliberately event-only, not a new scalar session.
+
+[Actual R35 acceptance and exact original-file identities](R35_OWNER_PHYSICAL_ACCEPTANCE_2026-12-03.md); [independent audit](evidence/R35_OWNER_PHYSICAL_AUDIT_2026-12-03.json). Originalsix-item practical acceptance now closes at the documented capabilities and limits using actualR35evidence, not documentation alone. Previous no-physical-R35/pending statements describe dated earlier checkpoints. R35 is accepted at this managedMode06/report/stop/disconnect scope plus prior software acceptance; R34/R33/R30 remain fallbacks. No further scan/build/owner command is needed. Timing guarantees, native/universal compatibility, lossless capture and mechanical diagnosis remain unverified.
 
 ## Exact artifact
 

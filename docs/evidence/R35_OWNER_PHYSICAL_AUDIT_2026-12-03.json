@@ -1,0 +1,357 @@
+{
+  "recorded_date_eastern": "2026-12-02",
+  "review_date_eastern": "2026-12-03",
+  "scope": "actual owner R35 managed Mode06 and event-only disconnect/export evidence",
+  "files": [
+    {
+      "name": "J2534Diag-Mode06-20261202-144849.mode6.json",
+      "library_file_id": "libfile_f4d837b3de7881919a703475f05d9891",
+      "bytes": 17618,
+      "sha256": "42e928124d0bb534ba0c314ca3b62de16af4c4e45f142951bac8f77e4392e2fd"
+    },
+    {
+      "name": "J2534Diag-R35-20261202-144940.csv",
+      "library_file_id": "libfile_f2f725130f908191a625c08e9a622b14",
+      "bytes": 3880,
+      "sha256": "5cd928f22cd23484d7072648e3e63a0807689ee03b9d85b0f4ae059453880fdd"
+    }
+  ],
+  "identity": {
+    "build": "R35",
+    "source_commit": "51099eedba853f7680d4e2274322347872fbe0d2",
+    "exe_sha256": "0eb743fb209b56a022b5fdc2c470cc961d258c3204ae7c3964579000be20f760",
+    "matches_owner_running_process_hash": true,
+    "project_vin_matches": true,
+    "connection_context": "J2534-Sharp managed CAN 11-bit; recorded application selection"
+  },
+  "mode06": {
+    "rows": 42,
+    "revision": 34,
+    "event_counts": {
+      "Status": 4,
+      "Request": 12,
+      "Availability": 6,
+      "Result": 12,
+      "Support": 8
+    },
+    "discarded_events": 0,
+    "session_status": "Stopped — prior support/results retained",
+    "availability": [
+      {
+        "page": "00",
+        "bitmap": "CC000001",
+        "payload_hex": "4600CC000001"
+      },
+      {
+        "page": "20",
+        "bitmap": "C0000C59",
+        "payload_hex": "4620C0000C59"
+      },
+      {
+        "page": "40",
+        "bitmap": "CC000001",
+        "payload_hex": "4640CC000001"
+      },
+      {
+        "page": "60",
+        "bitmap": "00000001",
+        "payload_hex": "466000000001"
+      },
+      {
+        "page": "80",
+        "bitmap": "00000001",
+        "payload_hex": "468000000001"
+      },
+      {
+        "page": "A0",
+        "bitmap": "7E000000",
+        "payload_hex": "46A07E000000"
+      }
+    ],
+    "accepted_original_payload_result_records": 12,
+    "reference_cylinder_history_last_current_pairs": {
+      "1": [
+        2,
+        0
+      ],
+      "2": [
+        0,
+        1
+      ],
+      "3": [
+        6,
+        7
+      ],
+      "4": [
+        0,
+        1
+      ],
+      "5": [
+        4,
+        9
+      ],
+      "6": [
+        0,
+        0
+      ]
+    },
+    "decoded_results": [
+      {
+        "source": "0x7E8",
+        "reference_cylinder": 1,
+        "mid": "A2",
+        "tid": "0B",
+        "uasid": "24",
+        "raw_value": 2,
+        "raw_minimum": 0,
+        "raw_maximum": 65535,
+        "payload_hex": "46A20B2400020000FFFFA20C2400000000FFFF",
+        "recorded_request_to_result_utc_ms": "53.1172000"
+      },
+      {
+        "source": "0x7E8",
+        "reference_cylinder": 1,
+        "mid": "A2",
+        "tid": "0C",
+        "uasid": "24",
+        "raw_value": 0,
+        "raw_minimum": 0,
+        "raw_maximum": 65535,
+        "payload_hex": "46A20B2400020000FFFFA20C2400000000FFFF",
+        "recorded_request_to_result_utc_ms": "53.1172000"
+      },
+      {
+        "source": "0x7E8",
+        "reference_cylinder": 2,
+        "mid": "A3",
+        "tid": "0B",
+        "uasid": "24",
+        "raw_value": 0,
+        "raw_minimum": 0,
+        "raw_maximum": 65535,
+        "payload_hex": "46A30B2400000000FFFFA30C2400010000FFFF",
+        "recorded_request_to_result_utc_ms": "33.8344000"
+      },
+      {
+        "source": "0x7E8",
+        "reference_cylinder": 2,
+        "mid": "A3",
+        "tid": "0C",
+        "uasid": "24",
+        "raw_value": 1,
+        "raw_minimum": 0,
+        "raw_maximum": 65535,
+        "payload_hex": "46A30B2400000000FFFFA30C2400010000FFFF",
+        "recorded_request_to_result_utc_ms": "33.8344000"
+      },
+      {
+        "source": "0x7E8",
+        "reference_cylinder": 3,
+        "mid": "A4",
+        "tid": "0B",
+        "uasid": "24",
+        "raw_value": 6,
+        "raw_minimum": 0,
+        "raw_maximum": 65535,
+        "payload_hex": "46A40B2400060000FFFFA40C2400070000FFFF",
+        "recorded_request_to_result_utc_ms": "33.5979000"
+      },
+      {
+        "source": "0x7E8",
+        "reference_cylinder": 3,
+        "mid": "A4",
+        "tid": "0C",
+        "uasid": "24",
+        "raw_value": 7,
+        "raw_minimum": 0,
+        "raw_maximum": 65535,
+        "payload_hex": "46A40B2400060000FFFFA40C2400070000FFFF",
+        "recorded_request_to_result_utc_ms": "33.5979000"
+      },
+      {
+        "source": "0x7E8",
+        "reference_cylinder": 4,
+        "mid": "A5",
+        "tid": "0B",
+        "uasid": "24",
+        "raw_value": 0,
+        "raw_minimum": 0,
+        "raw_maximum": 65535,
+        "payload_hex": "46A50B2400000000FFFFA50C2400010000FFFF",
+        "recorded_request_to_result_utc_ms": "49.3819000"
+      },
+      {
+        "source": "0x7E8",
+        "reference_cylinder": 4,
+        "mid": "A5",
+        "tid": "0C",
+        "uasid": "24",
+        "raw_value": 1,
+        "raw_minimum": 0,
+        "raw_maximum": 65535,
+        "payload_hex": "46A50B2400000000FFFFA50C2400010000FFFF",
+        "recorded_request_to_result_utc_ms": "49.3819000"
+      },
+      {
+        "source": "0x7E8",
+        "reference_cylinder": 5,
+        "mid": "A6",
+        "tid": "0B",
+        "uasid": "24",
+        "raw_value": 4,
+        "raw_minimum": 0,
+        "raw_maximum": 65535,
+        "payload_hex": "46A60B2400040000FFFFA60C2400090000FFFF",
+        "recorded_request_to_result_utc_ms": "33.5263000"
+      },
+      {
+        "source": "0x7E8",
+        "reference_cylinder": 5,
+        "mid": "A6",
+        "tid": "0C",
+        "uasid": "24",
+        "raw_value": 9,
+        "raw_minimum": 0,
+        "raw_maximum": 65535,
+        "payload_hex": "46A60B2400040000FFFFA60C2400090000FFFF",
+        "recorded_request_to_result_utc_ms": "33.5263000"
+      },
+      {
+        "source": "0x7E8",
+        "reference_cylinder": 6,
+        "mid": "A7",
+        "tid": "0B",
+        "uasid": "24",
+        "raw_value": 0,
+        "raw_minimum": 0,
+        "raw_maximum": 65535,
+        "payload_hex": "46A70B2400000000FFFFA70C2400000000FFFF",
+        "recorded_request_to_result_utc_ms": "35.8697000"
+      },
+      {
+        "source": "0x7E8",
+        "reference_cylinder": 6,
+        "mid": "A7",
+        "tid": "0C",
+        "uasid": "24",
+        "raw_value": 0,
+        "raw_minimum": 0,
+        "raw_maximum": 65535,
+        "payload_hex": "46A70B2400000000FFFFA70C2400000000FFFF",
+        "recorded_request_to_result_utc_ms": "35.8697000"
+      }
+    ],
+    "advertised_implemented_mids": [
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "A6",
+      "A7"
+    ],
+    "not_advertised": [
+      "A8",
+      "A9"
+    ],
+    "recorded_first_request_to_finished_seconds": "5.7286388",
+    "recorded_a7_request_to_result_utc_ms": "35.8697000"
+  },
+  "lifecycle_csv": {
+    "data_rows": 11,
+    "columns": 16,
+    "event_counts": {
+      "ExportMetadata": 1,
+      "Disconnect": 4,
+      "PidSummary": 6
+    },
+    "metadata": {
+      "Schema": "2",
+      "FreshnessSeconds": "2",
+      "HostTickFrequency": "10000000",
+      "RetainedRows": "4",
+      "DiscardedOldestRows": "0",
+      "DisconnectOutcome": "Succeeded",
+      "SessionState": "Idle",
+      "EligibleScalarFrames": "0",
+      "NonScalarOrInvalidIgnored": "0",
+      "CoalescedBeforeAcceptance": "0",
+      "QueueCapacityDiscarded": "0",
+      "InactiveOrGenerationDiscarded": "0",
+      "UnavailableUiDiscarded": "0",
+      "DecodeOrStateRejected": "0",
+      "ReportObservationRejected": "0"
+    },
+    "disconnect_events": [
+      {
+        "utc": "2026-12-02T19:46:52.6170797Z",
+        "eastern": "2026-12-02T14:46:52.617079-05:00",
+        "outcome": "Pending"
+      },
+      {
+        "utc": "2026-12-02T19:46:53.1679883Z",
+        "eastern": "2026-12-02T14:46:53.167988-05:00",
+        "outcome": "Succeeded"
+      },
+      {
+        "utc": "2026-12-02T19:48:13.0751841Z",
+        "eastern": "2026-12-02T14:48:13.075184-05:00",
+        "outcome": "Pending"
+      },
+      {
+        "utc": "2026-12-02T19:48:13.4413141Z",
+        "eastern": "2026-12-02T14:48:13.441314-05:00",
+        "outcome": "Succeeded"
+      }
+    ],
+    "post_mode06_stop_disconnect_pairs": 1,
+    "earlier_pre_session_disconnect_pairs": 1,
+    "earlier_pair_trigger": "not established by these files; no invented cause",
+    "scalar_observations": 0,
+    "session_state": "Idle",
+    "blank_session_vin_and_not_started_context": "expected event-only report, not a failed scalar test"
+  },
+  "chronology_eastern": {
+    "mode06_started": "2026-12-02T14:47:29.131785-05:00",
+    "first_request": "2026-12-02T14:47:29.246629-05:00",
+    "snapshot_finished": "2026-12-02T14:47:34.975268-05:00",
+    "mode06_stopped": "2026-12-02T14:48:11.676769-05:00",
+    "final_disconnect_pending": "2026-12-02T14:48:13.075184-05:00",
+    "final_disconnect_succeeded": "2026-12-02T14:48:13.441314-05:00",
+    "mode06_export_snapshot": "2026-12-02T14:49:21.782845-05:00",
+    "lifecycle_export": "2026-12-02T14:49:46.898990-05:00"
+  },
+  "checks": {
+    "json_no_duplicate_keys": true,
+    "both_exact_r35_identities_match": true,
+    "sequence_and_timestamps_ordered": true,
+    "source_and_advertisement_chain_valid": true,
+    "only_justified_12_requests": true,
+    "all_12_result_fields_match_original_payload": true,
+    "all_8_support_rows_match_bitmap": true,
+    "no_recorded_negative_timeout_ignored_or_send_failure": true,
+    "final_disconnect_follows_mode06_stop_and_precedes_exports": true,
+    "no_false_scalar_session_inferred": true,
+    "event_retention_and_summary_counts_reconcile": true
+  },
+  "display_owner_observation": {
+    "both_cylinder6_gauges_showed_numeric_values": true,
+    "disconnect_displayed_error": false,
+    "source": "Owner direct reply: Both showed values; no disconnect error",
+    "confirmed_date_eastern": "2026-12-03"
+  },
+  "limits": [
+    "Prior disconnect pair is retained and not assigned an unproved cause",
+    "UTC deltas are report timing, not monotonic/bus latency",
+    "This run did not reproduce a >300ms late reply; the prior focused timing boundary tests remain the evidence for that case",
+    "No physical cylinder fault, calibration, lossless capture or universal driver qualification claim",
+    "No new build, suite, driver command, vehicle scan or API/native-handle enumeration performed by this analysis"
+  ],
+  "disposition": {
+    "physical_managed_mode06_receive_report_stop_disconnect": "PASS",
+    "all_12_accepted_result_fields_match_original_payload": true,
+    "final_result_window_fix_live_workflow": "PASS at observed run; >300ms boundary remains covered by prior offline evidence",
+    "original_six_item_practical_acceptance": "COMPLETE at documented capabilities and limits",
+    "new_scan_required": false,
+    "new_build_required": false
+  }
+}

@@ -1,10 +1,10 @@
 # J2534Diag independent Windows preview
 
-**Acceptance clarification:** the six-item acceptance documentation is complete, but final operational acceptance of R35 is not established. Actual R33/R34 driver/SRX operation and R35 offline correction remain separate evidence. See the acceptance correction in the final record below.
+**Current acceptance — December 3, 2026:** actual R35 owner-PC/RLink/SRX Mode06 reception, all12result records, numeric cylinder6display and successful stop/disconnect/export are now confirmed. [Actual owner acceptance](docs/R35_OWNER_PHYSICAL_ACCEPTANCE_2026-12-03.md). The original six-item practical acceptance workstream closes at the documented capabilities and limits; no further scan or build is required.
 
 **Current acceptance:** [Final practical acceptance record — December 2, 2026](docs/J2534DIAG_FINAL_PRACTICAL_ACCEPTANCE_2026-12-02.md). It reconciles the original six-item checklist, demonstrated capabilities, exact accepted builds, limitations, usage and recovery.
 
-**R35 is the latest software-accepted correction. R34 remains the known physical managed/scalar/report fallback.** Actual R33/R34 driver/SRX operation and R35 original-payload offline replay are separate evidence. No physical R35 session or universal driver/vehicle qualification is claimed. No new download, installation, launch or scan is required by this closeout.
+**R35 is the latest accepted correction, including the focused actual managed Mode06/report/stop/disconnect workflow. R34/R33/R30 remain fallbacks.** Existing R33/R34 scalar qualification, prior R35 offline boundary validation and new actual R35 results retain their distinct evidence. No universal driver/vehicle qualification is claimed. No new download, installation, launch or scan is required by this closeout.
 
 This independent workstream is separate from OneApp, Vgate, GenericDiagnosticTool and GM ECU Simulator.
 
@@ -13,7 +13,7 @@ This independent workstream is separate from OneApp, Vgate, GenericDiagnosticToo
 - CAN Listener capture/import preserves source provenance, accounting and explicit overflow/loss limits. Direct-native/current-provider compatibility remains qualified only by its recorded evidence.
 - Six standard Mode01 channels provide source-aware scalar display/history and Schema2 CSV evidence. Actual R34 original response bytes match all 681 exported observations. This does not establish independent sensor calibration or whole-bus losslessness.
 - Bounded Mode06 discovery requests advertised implemented monitors and preserves results, unknown interpretation, negative/timeout/ignored outcomes. This SRX report advertises A2–A7, not A8/A9. GM history/last-current reporting-period fields are not instantaneous live misfire counters or a mechanical diagnosis.
-- R35 corrects the retained A7 timing boundary with a bounded 500 ms result wait, availability still 300 ms and request/source/session guards retained. Exact original-payload production UI/export acceptance passed; it is an offline replay, not a new R35 vehicle session.
+- R35 corrects the retained A7 timing boundary with a bounded 500 ms result wait, availability still 300 ms and request/source/session guards retained. Exact original-payload production UI/export acceptance passed offline; a separate actual R35session now confirms all12accepted records and owner-visible cylinder6values. The physical run does not recreate the >300ms late boundary.
 - Scalar saved-session and Mode06 saved-report review work offline. Close/save/retained-resource/retry behavior retains its recorded software coverage; actual R33/R34 manual disconnect/export success is separately verified.
 
 ## Offline use

@@ -109,7 +109,7 @@ namespace J2534Diag.Tests
                             trimmed.Contains(".StartPeriodicMessage("))
                         {
                             if (Path.GetFileName(file) == "J2534Manager.cs" &&
-                                trimmed == "Channel.SendMessage(message);")
+                                trimmed == "Channel.SendMessage(frame);")
                             {
                                 approvedSends++;
                                 continue;

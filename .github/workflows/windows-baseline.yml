@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   build:
-    if: "!contains(github.event.head_commit.message, '[saved-review]') && !contains(github.event.head_commit.message, '[mode6-review]') && !contains(github.event.head_commit.message, '[mode6-discovery]') && !contains(github.event.head_commit.message, '[mode6-report]') && !contains(github.event.head_commit.message, '[scalar-sustained]') && !contains(github.event.head_commit.message, '[scalar-evidence]') && !contains(github.event.head_commit.message, '[mode6-timing]')"
+    if: "!contains(github.event.head_commit.message, '[gm-modules]') && !contains(github.event.head_commit.message, '[saved-review]') && !contains(github.event.head_commit.message, '[mode6-review]') && !contains(github.event.head_commit.message, '[mode6-discovery]') && !contains(github.event.head_commit.message, '[mode6-report]') && !contains(github.event.head_commit.message, '[scalar-sustained]') && !contains(github.event.head_commit.message, '[scalar-evidence]') && !contains(github.event.head_commit.message, '[mode6-timing]')"
     runs-on: windows-2022
     timeout-minutes: 20
     steps:

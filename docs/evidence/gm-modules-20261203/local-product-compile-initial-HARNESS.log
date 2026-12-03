@@ -1,0 +1,11 @@
+  Determining projects to restore...
+  Restored /workspace/scratch/d846c0fe6360/compile-check/CrossCheck.csproj (in 27.19 sec).
+/workspace/scratch/d846c0fe6360/j2534diag/Services/CaptureEvidencePackage.cs(82,39): error CS0246: The type or namespace name 'ZipArchive' could not be found (are you missing a using directive or an assembly reference?) [/workspace/scratch/d846c0fe6360/compile-check/CrossCheck.csproj]
+
+Build FAILED.
+
+/workspace/scratch/d846c0fe6360/j2534diag/Services/CaptureEvidencePackage.cs(82,39): error CS0246: The type or namespace name 'ZipArchive' could not be found (are you missing a using directive or an assembly reference?) [/workspace/scratch/d846c0fe6360/compile-check/CrossCheck.csproj]
+    0 Warning(s)
+    1 Error(s)
+
+Time Elapsed 00:00:28.94

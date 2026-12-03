@@ -42,6 +42,9 @@ namespace J2534Diag
                 FormBorderStyle = FormBorderStyle.None };
             savedTab.Controls.Add(_savedSessionReview);
             _savedSessionReview.Show();
+            var moduleTab=new TabPage("GM module evidence") {Name="tabGmModuleEvidence"};
+            var moduleReview=new GmModuleReviewForm {TopLevel=false,Dock=DockStyle.Fill,FormBorderStyle=FormBorderStyle.None};
+            moduleTab.Controls.Add(moduleReview);tabControl1.TabPages.Add(moduleTab);moduleReview.Show();
         }
 
         public void UpdateSelectedVehicle(bool connected, string vin)

@@ -1,0 +1,70 @@
+name: Focused GM module offline integration
+on:
+  push:
+    branches: ['feature/gm-readonly-module-expansion-20261203']
+    paths: ['Services/**','Forms/**','Tests/modules/**','J2534Diag.csproj','.github/workflows/gm-module-review.yml']
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  offline:
+    if: "contains(github.event.head_commit.message, '[gm-modules]')"
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: microsoft/setup-msbuild@v2
+      - uses: NuGet/setup-nuget@v2
+      - name: Refuse registered vehicle providers
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force diagnostics | Out-Null
+          foreach ($view in @([Microsoft.Win32.RegistryView]::Registry64,[Microsoft.Win32.RegistryView]::Registry32)) {
+            foreach ($hive in @([Microsoft.Win32.RegistryHive]::LocalMachine,[Microsoft.Win32.RegistryHive]::CurrentUser)) {
+              $root = [Microsoft.Win32.RegistryKey]::OpenBaseKey($hive,$view)
+              try {
+                foreach ($name in @('SOFTWARE\PassThruSupport.04.04','SOFTWARE\PassThruSupport.05.00')) {
+                  $key = $root.OpenSubKey($name)
+                  if ($key) { try { if ($key.GetSubKeyNames().Count -ne 0) { throw 'Registered provider found' } } finally { $key.Dispose() } }
+                }
+              } finally { $root.Dispose() }
+            }
+          }
+          'RegisteredProviders=0;Physical=False;NewGateOnly=True' | Set-Content diagnostics/preflight.txt
+      - name: Compile product and only the new module UI harness
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          nuget restore J2534Diag.sln -NonInteractive
+          if ($LASTEXITCODE -ne 0) { throw 'Restore failed' }
+          $identity = Get-Content Services/BuildIdentity.cs -Raw
+          $identity.Replace('SourceCommit = "workspace"',('SourceCommit = "'+$env:GITHUB_SHA+'"')) | Set-Content Services/BuildIdentity.cs -Encoding UTF8
+          & msbuild.exe J2534Diag.sln /p:Configuration=Release '/p:Platform=Any CPU' /verbosity:minimal 2>&1 | Tee-Object diagnostics/build.log
+          if ($LASTEXITCODE -ne 0) { throw 'Product compile failed' }
+          & msbuild.exe Tests/modules/ModuleUi.csproj /p:Configuration=Release /verbosity:minimal 2>&1 | Tee-Object diagnostics/ui-build.log
+          if ($LASTEXITCODE -ne 0) { throw 'New UI harness compile failed' }
+      - name: Exercise new actual offline WinForms review only
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $p = Start-Process Tests/modules/bin/Release/ModuleUi.exe -ArgumentList @((Join-Path $pwd docs/evidence/gm-modules-20261203),(Join-Path $pwd diagnostics)) -PassThru -RedirectStandardOutput diagnostics/ui-checks.log -RedirectStandardError diagnostics/ui-error.log
+          if (-not $p.WaitForExit(60000)) { Stop-Process -Id $p.Id -Force; throw 'UI check exceeded bound' }
+          Get-Content diagnostics/ui-checks.log
+          Get-Content diagnostics/ui-error.log
+          if ($p.ExitCode -ne 0) { throw "New module UI gate failed $($p.ExitCode)" }
+          Get-FileHash bin/Release/J2534Diag.exe -Algorithm SHA256 | Format-List | Out-File diagnostics/product-sha256.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gm-module-offline-evidence
+          path: diagnostics/**
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: gm-module-development-runtime
+          path: bin/Release/**
+          retention-days: 30

@@ -115,6 +115,10 @@
     <Compile Include="Services\DiagnosticTransmitPolicy.cs" />
     <Compile Include="Services\GmModuleSnapshot.cs" />
     <Compile Include="Services\NativeGmModuleSession.cs" />
+    <Compile Include="Services\GmModuleProvider.cs" />
+    <Compile Include="Services\GmModuleWorker.cs" />
+    <Compile Include="Services\GmModuleWorkerSupervisor.cs" />
+    <Compile Include="Services\GmModuleWorkerJob.cs" />
     <Compile Include="Services\NativeGmModuleFixtureApi.cs" />
     <Compile Include="Services\GmModuleEvidenceFile.cs" />
     <Compile Include="Forms\GmModuleReviewForm.cs" />

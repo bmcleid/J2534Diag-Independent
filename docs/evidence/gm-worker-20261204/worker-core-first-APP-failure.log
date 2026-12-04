@@ -1,0 +1,19 @@
+PASS immutable qualification identity
+PASS locked-file revalidation
+PASS registration drift denied
+PASS relative registration refused
+PASS wrong provider hash refused
+PASS fresh scoped request
+PASS request boundary consent
+PASS request boundary single
+PASS request boundary apps
+PASS request boundary engine
+PASS request boundary vin
+PASS request boundary time
+PASS request boundary origin
+PASS request boundary module
+PASS request boundary fixture
+PASS physical worker release denied
+System.IO.InvalidDataException: Invalid worker field type: ConsentUtc
+   at J2534Diag.GmModuleWorker.Parse[T](String json) in /workspace/scratch/d846c0fe6360/j2534diag/Services/GmModuleWorker.cs:line 58
+   at WorkerCoreTests.Main(String[] args) in /workspace/scratch/d846c0fe6360/j2534diag/Tests/modules/WorkerCoreTests.cs:line 31

@@ -16,15 +16,16 @@ namespace J2534Diag
         [MarshalAs(UnmanagedType.ByValArray,SizeConst=4128)]public byte[] Data;
     }
 
-    // This qualification binding intentionally accepts only the named compiled
-    // fake DLL with pinned bytes AND its private identity export. Not a physical
-    // provider selector. A later registered physical binding needs separate review.
-    public sealed class NativeGmModuleFixtureApi:INativeGmModuleApi
+    // Common native call body, with immutable registration/file validation.
+    // Fixture binding still requires its private identity; physical binding uses
+    // only the reviewed registration and pinned historical TOPDON bytes.
+    public abstract class NativeGmModuleApi:INativeGmModuleApi
     {
         private IntPtr _library;private FileStream _file;private readonly GmModuleRoute _route;
+        private readonly GmModuleProvider _provider;
         private bool _openState,_channelState,_filterState,_spent;private uint _device,_channel;
         private readonly List<string> _trace=new List<string>();
-        private static readonly List<NativeGmModuleFixtureApi> FailedLoads=new List<NativeGmModuleFixtureApi>();
+        private static readonly List<NativeGmModuleApi> FailedLoads=new List<NativeGmModuleApi>();
         public IEnumerable<string> NativeTrace {get {return _trace.ToArray();}}
         public int NativeWriteEntries {get;private set;}
         public uint LastReadCount {get;private set;}
@@ -44,23 +45,18 @@ namespace J2534Diag
         private OpenCall _open;private CloseCall _close;private ConnectCall _connect;private DisconnectCall _disconnect;
         private FilterCall _filter;private StopCall _stop;private WriteCall _write;private ReadCall _read;
 
-        public NativeGmModuleFixtureApi(string path,string expectedSha256,GmModuleRoute route)
+        private protected NativeGmModuleApi(GmModuleProvider provider,GmModuleRoute route)
         {
             if(Environment.OSVersion.Platform!=PlatformID.Win32NT || !Environment.Is64BitProcess)
-                throw new PlatformNotSupportedException("Requires isolated x64 Windows fake-driver qualification.");
-            if(route==null || !GmModuleRoute.Reviewed.Contains(route))throw new ArgumentException("Reviewed route required.");
-            _route=route;
-            if(string.IsNullOrWhiteSpace(path) || !Path.IsPathRooted(path) ||
-                !string.Equals(Path.GetFileName(path),"mock-gm-module.dll",StringComparison.OrdinalIgnoreCase) ||
-                expectedSha256==null || expectedSha256.Length!=64 || !expectedSha256.All(Uri.IsHexDigit))
-                throw new InvalidOperationException("Only fingerprinted mock-gm-module.dll is permitted here.");
+                throw new PlatformNotSupportedException("Requires x64 Windows native module binding.");
+            if(provider==null || route==null || !GmModuleRoute.Reviewed.Contains(route))throw new ArgumentException("Require reviewed provider/route.");
+            _provider=provider;_route=route;string path=provider.Path;
             try {
                 _file=new FileStream(Path.GetFullPath(path),FileMode.Open,FileAccess.Read,FileShare.Read);
-                string actual;using(var sha=SHA256.Create())actual=BitConverter.ToString(sha.ComputeHash(_file)).Replace("-","");
-                if(!actual.Equals(expectedSha256,StringComparison.OrdinalIgnoreCase))throw new InvalidDataException("Fake DLL bytes changed.");
+                _provider.Revalidate(_file);
                 _library=LoadLibraryEx(Path.GetFullPath(path),IntPtr.Zero,0x900); // DLL directory and System32 only.
                 if(_library==IntPtr.Zero)throw new Win32Exception(Marshal.GetLastWin32Error());
-                if(Resolve<Identity>("ModuleFixtureIdentity")()!=0x4D4F444C)throw new InvalidDataException("Not the module qualification fixture.");
+                if(_provider.IsFixture && Resolve<Identity>("ModuleFixtureIdentity")()!=0x4D4F444C)throw new InvalidDataException("Not the module qualification fixture.");
                 _open=Resolve<OpenCall>("PassThruOpen");_close=Resolve<CloseCall>("PassThruClose");
                 _connect=Resolve<ConnectCall>("PassThruConnect");_disconnect=Resolve<DisconnectCall>("PassThruDisconnect");
                 _filter=Resolve<FilterCall>("PassThruStartMsgFilter");_stop=Resolve<StopCall>("PassThruStopMsgFilter");
@@ -72,13 +68,13 @@ namespace J2534Diag
         }
         private T Resolve<T>(string name) where T:class
         {IntPtr address=GetProcAddress(_library,name);if(address==IntPtr.Zero)throw new EntryPointNotFoundException(name);return (T)(object)Marshal.GetDelegateForFunctionPointer(address,typeof(T));}
-        private void Loaded() {if(_library==IntPtr.Zero)throw new ObjectDisposedException("NativeGmModuleFixtureApi");}
+        private void Loaded() {if(_library==IntPtr.Zero)throw new ObjectDisposedException("NativeGmModuleApi");}
         private void Channel(uint channel) {Loaded();if(!_channelState || channel!=_channel)throw new InvalidOperationException("Channel is not owned.");}
         private void Trace(string value) {if(_trace.Count>=512)throw new InvalidDataException("Native trace capacity exceeded.");_trace.Add(value);}
         private static ModuleNativeMessage Message(byte[] data)
         {var m=new ModuleNativeMessage {ProtocolID=5,DataSize=(uint)data.Length,Data=new byte[4128]};Array.Copy(data,m.Data,data.Length);return m;}
         public uint Open(out uint device)
-        {Loaded();if(_openState)throw new InvalidOperationException("Already opened.");uint s=_open(IntPtr.Zero,out device);if(s==0){_device=device;_openState=true;}Trace("NativeOpen="+s);return s;}
+        {Loaded();if(_openState)throw new InvalidOperationException("Already opened.");_provider.Revalidate(_file);uint s=_open(IntPtr.Zero,out device);if(s==0){_device=device;_openState=true;}Trace("NativeOpen="+s);return s;}
         public uint ConnectCan500k(uint device,out uint channel)
         {Loaded();if(!_openState || device!=_device || _channelState)throw new InvalidOperationException("Device is not exclusively owned.");uint s=_connect(device,5,0,500000,out channel);if(s==0){_channel=channel;_channelState=true;}Trace("NativeConnect="+s);return s;}
         public uint StartExactFilter(uint channel,uint responder,out uint filter)
@@ -93,6 +89,7 @@ namespace J2534Diag
             byte[] exact=frame==null?null:(byte[])frame.Clone();_route.RequireRequest(exact);
             var m=Message(exact);uint count=1;
             if(permission==null)throw new InvalidOperationException("No scoped permission.");
+            _provider.Revalidate(_file);
             NativeGmModuleSession.RequirePermission(permission,cancellation);
             _spent=true;NativeWriteEntries++; // Counts every delegate entry, including rejected native writes.
             uint s=_write(channel,ref m,ref count,100);
@@ -143,4 +140,13 @@ namespace J2534Diag
             _library=IntPtr.Zero;_file.Dispose();_file=null;Trace("NativeUnload=Succeeded");
         }
     }
+    public sealed class NativeGmModuleFixtureApi:NativeGmModuleApi
+    {
+        public NativeGmModuleFixtureApi(string path,string sha256,GmModuleRoute route):base(GmModuleProvider.Fixture(path,sha256),route) {}
+    }
+    public sealed class NativeGmModuleRegisteredApi:NativeGmModuleApi
+    {
+        public NativeGmModuleRegisteredApi(GmModuleProvider provider,GmModuleRoute route):base(provider,route) {}
+    }
+
 }

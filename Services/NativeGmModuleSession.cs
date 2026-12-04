@@ -37,40 +37,41 @@ namespace J2534Diag
         private INativeGmModuleApi _retainedApi;
         private int _used;
         public NativeGmModuleReport Run(GmModuleRoute route,Func<INativeGmModuleApi> factory,
-            Func<bool> permission,CancellationToken cancellation)
+            Func<bool> permission,CancellationToken cancellation,Action<string> observer=null)
         {
             if(route==null || !GmModuleRoute.Reviewed.Contains(route) || factory==null || permission==null)
                 throw new ArgumentException("Require an exact reviewed module and scoped callbacks.");
             if(Interlocked.Exchange(ref _used,1)!=0)throw new InvalidOperationException("Session is one-shot.");
-            var events=new List<string>();
+            var events=new Journal(observer);
+            Func<bool> scopedPermission=()=>permission() && !events.ObserverFailed;
             var result=new GmModuleReply(route).Snapshot("NotStarted");
             bool lease=false,opened=false,connected=false,filtered=false,uncertain=false,failedCleanup=false;
             bool callPending=false;uint device=0,channel=0,filter=0;
             string cleanup="NotOpened";
             try {
-                RequirePermission(permission,cancellation);
+                RequirePermission(scopedPermission,cancellation);
                 if(!J2534ConnectionOwnership.TryAcquire(this,"GM module qualification"))
                     throw new InvalidOperationException("Another connection owns J2534; no factory called.");
                 lease=true;
-                RequirePermission(permission,cancellation);
-                events.Add("Factory ENTER");callPending=true;
+                RequirePermission(scopedPermission,cancellation);
+                events.Add("Factory ENTER");RequirePermission(scopedPermission,cancellation);callPending=true;
                 _retainedApi=factory();
                 if(_retainedApi==null)throw new InvalidOperationException("Factory returned no API.");
                 callPending=false;events.Add("Factory RETURNED");
-                RequirePermission(permission,cancellation);
-                events.Add("Open ENTER");callPending=true;
+                RequirePermission(scopedPermission,cancellation);
+                events.Add("Open ENTER");RequirePermission(scopedPermission,cancellation);callPending=true;
                 uint status=_retainedApi.Open(out device);callPending=false;
                 events.Add("Open="+status);if(status!=0){uncertain=device!=0;throw new InvalidOperationException("Open failed.");}opened=true;
-                RequirePermission(permission,cancellation);
-                events.Add("Connect ENTER");callPending=true;
+                RequirePermission(scopedPermission,cancellation);
+                events.Add("Connect ENTER");RequirePermission(scopedPermission,cancellation);callPending=true;
                 status=_retainedApi.ConnectCan500k(device,out channel);callPending=false;
                 events.Add("Connect="+status);if(status!=0){uncertain=channel!=0;throw new InvalidOperationException("Connect failed.");}connected=true;
-                RequirePermission(permission,cancellation);
-                events.Add("Filter ENTER");callPending=true;
+                RequirePermission(scopedPermission,cancellation);
+                events.Add("Filter ENTER");RequirePermission(scopedPermission,cancellation);callPending=true;
                 status=_retainedApi.StartExactFilter(channel,route.ResponseId,out filter);callPending=false;
                 events.Add("Filter="+status);if(status!=0){uncertain=filter!=0;throw new InvalidOperationException("Filter failed.");}filtered=true;
-                RequirePermission(permission,cancellation);
-                result=GmModuleReadSession.RunInjected(route,new Link(_retainedApi,route,channel,permission,cancellation,events),permission,cancellation);
+                RequirePermission(scopedPermission,cancellation);
+                result=GmModuleReadSession.RunInjected(route,new Link(_retainedApi,route,channel,scopedPermission,cancellation,events),scopedPermission,cancellation);
             } catch(OperationCanceledException) {result.Outcome="Cancelled";}
             catch(Exception e) {result.Outcome="AcquisitionRefusedOrFailed";events.Add(e.GetType().Name+": "+e.Message);}
             finally {
@@ -96,14 +97,22 @@ namespace J2534Diag
         }
         internal static void RequirePermission(Func<bool> permission,CancellationToken cancellation)
         {cancellation.ThrowIfCancellationRequested();if(!permission())throw new InvalidOperationException("Module read permission absent/revoked.");}
-        private static void TryCleanup(string name,Func<uint> call,List<string> events,ref bool failed)
-        {try {uint status=call();events.Add(name+"="+status);if(status!=0)failed=true;}
+        private static void TryCleanup(string name,Func<uint> call,Journal events,ref bool failed)
+        {try {events.Add(name+" ENTER");uint status=call();events.Add(name+"="+status);if(status!=0)failed=true;}
             catch(Exception e) {failed=true;events.Add(name+" failed: "+e.GetType().Name+": "+e.Message);}}
+        private sealed class Journal:List<string>
+        {
+            private readonly Action<string> _observer;
+            public bool ObserverFailed {get;private set;}
+            public Journal(Action<string> observer) {_observer=observer;}
+            public new void Add(string value) {base.Add(value);if(_observer!=null)try {_observer(value);}catch {ObserverFailed=true;}}
+            public new void AddRange(IEnumerable<string> values) {foreach(string value in values)Add(value);}
+        }
         private sealed class Link:IGmModuleInjectedTransport
         {
             private readonly INativeGmModuleApi _api;private readonly GmModuleRoute _route;private readonly uint _channel;
-            private readonly Func<bool> _permission;private readonly CancellationToken _cancellation;private readonly List<string> _events;
-            public Link(INativeGmModuleApi api,GmModuleRoute route,uint channel,Func<bool> permission,CancellationToken cancellation,List<string> events)
+            private readonly Func<bool> _permission;private readonly CancellationToken _cancellation;private readonly Journal _events;
+            public Link(INativeGmModuleApi api,GmModuleRoute route,uint channel,Func<bool> permission,CancellationToken cancellation,Journal events)
             {_api=api;_route=route;_channel=channel;_permission=permission;_cancellation=cancellation;_events=events;}
             public void Send(byte[] frame)
             {

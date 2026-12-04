@@ -1,0 +1,3 @@
+PASS nine native call bodies identical ignoring whitespace and added provider.Revalidate before Open/Write.
+PASS GmModuleSnapshot/DiagnosticTransmitPolicy/NativeJ2534StdCallApi exact unchanged.
+Native session adds streaming journal/permission revocation; new worker tests remain pending.

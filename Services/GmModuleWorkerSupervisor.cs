@@ -58,7 +58,7 @@ namespace J2534Diag
                         RedirectStandardOutput=true,RedirectStandardError=true,StandardOutputEncoding=new UTF8Encoding(false,true),StandardErrorEncoding=new UTF8Encoding(false,true)};
                     _child=new Process {StartInfo=start};_child.Start();
                     _job=GmModuleWorkerJob.Attach(_child); // Must succeed BEFORE any request/permission is delivered.
-                    var stdout=ReadBoundedAsync(_child.StandardOutput,262144);var stderr=ReadBoundedAsync(_child.StandardError,65536);
+                    var stdout=ReadBoundedAsync(_child.StandardOutput,262144,evidence);var stderr=ReadBoundedAsync(_child.StandardError,65536,evidence+".stages.txt");
                     capturedOutput=stdout;capturedDiagnostics=stderr;
                     cancellation.ThrowIfCancellationRequested();GmModuleWorker.ValidateRequest(request);
                     _child.StandardInput.WriteLine(JsonConvert.SerializeObject(request,GmModuleWorker.Settings));_child.StandardInput.Flush();
@@ -104,11 +104,21 @@ namespace J2534Diag
                 // file lease and durable marker. No automatic bypass/recovery.
             }
         }
-        private static async Task<string> ReadBoundedAsync(StreamReader reader,int maximum)
+        private static async Task<string> ReadBoundedAsync(StreamReader reader,int maximum,string evidence)
         {
             var text=new StringBuilder();var buffer=new char[2048];int n;
-            while((n=await reader.ReadAsync(buffer,0,buffer.Length).ConfigureAwait(false))!=0) {
-                if(text.Length+n>maximum)throw new InvalidDataException("Worker stream exceeds bound.");text.Append(buffer,0,n);
+            // Persist only a bounded original prefix as it arrives. A faulted read
+            // must not erase the evidence that caused rejection/quarantine.
+            using(var saved=new StreamWriter(evidence,false,new UTF8Encoding(false))) {
+                saved.AutoFlush=true;
+                while((n=await reader.ReadAsync(buffer,0,buffer.Length).ConfigureAwait(false))!=0) {
+                    int retained=Math.Min(n,maximum-text.Length);
+                    if(retained>0) {text.Append(buffer,0,retained);saved.Write(buffer,0,retained);}
+                    if(retained!=n) {
+                        File.WriteAllText(evidence+".truncated","Character limit="+maximum.ToString(System.Globalization.CultureInfo.InvariantCulture));
+                        throw new InvalidDataException("Worker stream exceeds bound; original prefix retained.");
+                    }
+                }
             }
             return text.ToString();
         }

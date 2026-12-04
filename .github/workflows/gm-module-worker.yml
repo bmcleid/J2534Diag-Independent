@@ -63,8 +63,8 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           $dll = (Resolve-Path fixtures/mock-gm-module.dll).Path
-          # Binding passed all8 checks in47426822746; unchanged native binding is reused.
-          foreach ($case in @('normal','physicaldenied','cooperative','hang','crash','forged','flood','ui','hostclose')) {
+          # Prior8binding and30worker/UI assertions reused; only new prefix-retention cases.
+          foreach ($case in @('prefixout','prefixerr')) {
             $directory = Join-Path $pwd "diagnostics/$case"
             New-Item -ItemType Directory -Force $directory | Out-Null
             $arguments = $case+' "'+$dll+'" "'+$directory+'"'

@@ -24,6 +24,7 @@ static class ModuleWorkerChecks
         string ready=Environment.GetEnvironmentVariable("GM_STANDIN_READY");if(ready!=null)File.WriteAllText(ready,"ready");
         if(mode=="hang"){Thread.Sleep(Timeout.Infinite);return 4;}
         if(mode=="crash")return 17;
+        if(mode=="stderrflood"){Console.Error.Write(new string('Y',100000));Console.Error.Flush();Thread.Sleep(Timeout.Infinite);return 4;}
         if(mode=="flood"){Console.Write(new string('X',300000));Console.Out.Flush();Thread.Sleep(Timeout.Infinite);return 4;}
         if(mode=="cooperative")Console.ReadLine();
         var reply=new GmWorkerReply {Origin=r.Origin,Module=r.Module,Nonce=mode=="forged"?Guid.NewGuid().ToString("N"):r.Nonce,SourceCommit=BuildIdentity.SourceCommit,
@@ -92,12 +93,18 @@ static class ModuleWorkerChecks
                 }
             } else {
                 var request=Request(dll);var cancel=new CancellationTokenSource();string ready=Path.Combine(root,"ready");Environment.SetEnvironmentVariable("GM_STANDIN_READY",ready);
-                string runMode=mode=="normal" || mode=="physicaldenied"?"real":mode;
+                string runMode=mode=="normal" || mode=="physicaldenied"?"real":mode=="prefixout"?"flood":mode=="prefixerr"?"stderrflood":mode;
                 if(mode=="physicaldenied"){request.Origin="Registered";request.FixturePath="";request.FixtureSha256="";}
                 var task=Supervisor(runMode,root).RunAsync(request,cancel.Token);
                 if(mode=="hang" || mode=="cooperative"){Ready(ready).GetAwaiter().GetResult();cancel.Cancel();}
                 var result=task.GetAwaiter().GetResult();File.WriteAllText(Path.Combine(root,"parent-result.json"),JsonConvert.SerializeObject(result,Formatting.Indented));
-                if(mode=="normal") {
+                if(mode=="prefixout" || mode=="prefixerr") {
+                    string saved=result.EvidencePath+(mode=="prefixerr"?".stages.txt":"");
+                    int limit=mode=="prefixerr"?65536:262144;char expected=mode=="prefixerr"?'Y':'X';
+                    Check(File.Exists(saved) && File.ReadAllText(saved)==new string(expected,limit),"exact bounded original prefix survives rejected worker");
+                    Check(File.ReadAllText(saved+".truncated")=="Character limit="+limit,"truncation is explicit and separate from raw prefix");
+                    Check(result.Reply==null && result.Quarantined && result.ChildExited && File.Exists(Path.Combine(root,"provider.lease.dirty")),"retained prefix never becomes accepted result or clean release");
+                } else if(mode=="normal") {
                     Check(result.Reply!=null && result.Outcome=="SourceFormatComplete" && result.ChildExited,"actual product worker/protocol/exit accepted");
                     Check(result.Reply.RawFrames.Contains("0000054381B90200D3") && result.Reply.Trace.Contains("NativeUnload=Succeeded"),"native raw bytes and release cross process");
                     Check(!File.Exists(Path.Combine(root,"provider.lease.dirty")) && J2534ConnectionOwnership.CurrentOwner==null,"validated exit clears durable lease");

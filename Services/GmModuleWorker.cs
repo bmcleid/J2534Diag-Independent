@@ -99,8 +99,13 @@ namespace J2534Diag
         }
         public static int Entry()
         {
-            Console.OutputEncoding=new UTF8Encoding(false);
             try {
+                // WinExe has redirected pipe handles but no console code page.
+                // Set explicit stream readers/writers; OutputEncoding's setter
+                // calls console APIs and fails with ERROR_INVALID_HANDLE here.
+                Console.SetOut(new StreamWriter(Console.OpenStandardOutput(),new UTF8Encoding(false),1024) {AutoFlush=true});
+                Console.SetError(new StreamWriter(Console.OpenStandardError(),new UTF8Encoding(false),1024) {AutoFlush=true});
+                Console.SetIn(new StreamReader(Console.OpenStandardInput(),new UTF8Encoding(false,true),false,1024));
                 string line=ReadLineBounded(Console.In,8192);var request=Parse<GmWorkerRequest>(line);ValidateRequest(request);
                 var cancel=new CancellationTokenSource();
                 var control=new Thread(()=> {try {string command=ReadLineBounded(Console.In,128);if(command==null || command=="cancel:"+request.Nonce)cancel.Cancel();else cancel.Cancel();}catch {cancel.Cancel();}}) {IsBackground=true};control.Start();

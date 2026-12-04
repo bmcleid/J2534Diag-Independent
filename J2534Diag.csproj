@@ -114,6 +114,8 @@
     <Compile Include="Services\ChannelLifecyclePolicy.cs" />
     <Compile Include="Services\DiagnosticTransmitPolicy.cs" />
     <Compile Include="Services\GmModuleSnapshot.cs" />
+    <Compile Include="Services\NativeGmModuleSession.cs" />
+    <Compile Include="Services\NativeGmModuleFixtureApi.cs" />
     <Compile Include="Services\GmModuleEvidenceFile.cs" />
     <Compile Include="Forms\GmModuleReviewForm.cs" />
     <Compile Include="Services\J2534Manager.cs" />

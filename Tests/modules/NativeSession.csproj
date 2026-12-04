@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><TargetFramework>net10.0</TargetFramework><OutputType>Exe</OutputType><EnableDefaultCompileItems>false</EnableDefaultCompileItems><Nullable>disable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors></PropertyGroup>
+<ItemGroup><Compile Include="../../Services/GmModuleSnapshot.cs"/><Compile Include="../../Services/NativeGmModuleSession.cs"/><Compile Include="../../Services/NativeGmModuleFixtureApi.cs"/><Compile Include="../../Services/J2534ConnectionOwnership.cs"/><Compile Include="NativeSessionTests.cs"/></ItemGroup>
+</Project>

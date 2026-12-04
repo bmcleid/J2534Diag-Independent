@@ -1,0 +1,97 @@
+PASS no consent no factory
+PASS pre-cancel no factory
+PASS competing owner preserved
+PASS bounded read arguments
+PASS bounded read arguments
+PASS one exact request completes
+PASS full lifecycle order
+PASS normal cleanup/lease
+PASS normal unload last
+PASS failure Open cleanup/lease
+PASS failure Open unload last
+PASS failure incomplete Open
+PASS failure Connect cleanup/lease
+PASS failure Connect unload last
+PASS failure incomplete Connect
+PASS failure Filter cleanup/lease
+PASS failure Filter unload last
+PASS failure incomplete Filter
+PASS bounded read arguments
+PASS failure Read cleanup/lease
+PASS failure Read unload last
+PASS failure incomplete Read
+PASS bounded read arguments
+PASS failure Write cleanup/lease
+PASS failure Write unload last
+PASS failure incomplete Write
+PASS cancel Open cleanup/lease
+PASS cancel Open unload last
+PASS cancel prevents write Open
+PASS cancel Connect cleanup/lease
+PASS cancel Connect unload last
+PASS cancel prevents write Connect
+PASS cancel Filter cleanup/lease
+PASS cancel Filter unload last
+PASS cancel prevents write Filter
+PASS bounded read arguments
+PASS cancel Read cleanup/lease
+PASS cancel Read unload last
+PASS cancel prevents write Read
+PASS bounded read arguments
+PASS revocation cleanup/lease
+PASS revocation unload last
+PASS final permission revoked zero writes
+PASS bounded read arguments
+PASS bounded read arguments
+PASS bounded read arguments
+PASS bounded read arguments
+PASS busyqueue cleanup/lease
+PASS busyqueue unload last
+PASS native nonempty queue withheld including indications
+PASS bounded read arguments
+PASS bounded read arguments
+PASS bounded read arguments
+PASS bounded read arguments
+PASS busyqueue cleanup/lease
+PASS busyqueue unload last
+PASS native nonempty queue withheld including indications
+PASS bounded read arguments
+PASS bounded read arguments
+PASS session cannot be reused
+PASS bounded read arguments
+PASS bounded read arguments
+PASS cleanup failure suppresses completion
+PASS cleanup failure retains lease
+PASS quarantine blocks next factory
+PASS all cleanup stages attempted
+PASS unsafe cleanup never unloads
+PASS child Stop checks=7
+PASS isolated cleanup Stop 
+PASS bounded read arguments
+PASS bounded read arguments
+PASS cleanup failure suppresses completion
+PASS cleanup failure retains lease
+PASS quarantine blocks next factory
+PASS all cleanup stages attempted
+PASS unsafe cleanup never unloads
+PASS child Disconnect checks=7
+PASS isolated cleanup Disconnect 
+PASS bounded read arguments
+PASS bounded read arguments
+PASS cleanup failure suppresses completion
+PASS cleanup failure retains lease
+PASS quarantine blocks next factory
+PASS all cleanup stages attempted
+PASS unsafe cleanup never unloads
+PASS child Close checks=7
+PASS isolated cleanup Close 
+PASS bounded read arguments
+PASS bounded read arguments
+PASS cleanup failure suppresses completion
+PASS cleanup failure retains lease
+PASS quarantine blocks next factory
+PASS all cleanup stages attempted
+PASS unsafe cleanup never unloads
+PASS child Unload checks=7
+PASS isolated cleanup Unload 
+PASS new session checks=64 plus isolated child assertions; no provider/device/vehicle

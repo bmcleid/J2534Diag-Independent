@@ -26,3 +26,11 @@ Standing SRX coordination rule5 requires stopping after two failures at a step. 
 4. Preserve exact new logs/artifact and update PR/shared/Library records after verified results. No accepted build replacement or merge is authorized here.
 
 Registered binding, process/controller code and real hardware compatibility remain UNVERIFIED until their gates. AWD/module identity/live definitions remain NOT IMPLEMENTED. Do not ask for an ordinary scan or enable physical use to compensate for missing software qualification or definitions.
+
+## December4 — owner-approved remaining local gate PASS
+
+Owner explicitly approved ONE remaining-only local build/run. Exact restored source823d6a2/f053c2d verified unchanged before execution; official SDK10.0.404archiveSHA512 verified. FIRST/ONLY approved build PASS0warnings/errors; --remaining run PASS12pending JSON/result checks, exit0. Prior16passes reused, NOT rerun. Combined28assertions across the original partial run and approved remaining run are NOT a fresh28-pass suite. Both prior APP/HARNESS failures remain preserved. approved-remaining-receipt.json binds source/mode/build/run/DLLSHA.
+
+Final all-production-source net481 cross-compile PASS0errors/2existing unused designer-field warnings; final new ModuleWorkerChecks harness Roslyn/net481 compile PASS. This local product check excludes resource embedding/Windows execution. New workflow YAML parses; nine runtime source identities exactly match approved checkpoint. No production changes after the approved remaining gate. The exact old compiled fake was recovered from its preserved original artifact, archive/memberSHA256 checked; no native-fixture rebuild or24-case repeat.
+
+Verification pause is lifted for this scoped local gate. Proceeding to the first planned Windowsworker/UI job under original authorized implementation scope. Runtime-source artifact has its own first verification budget; previous12GUI/84core/24native and16prior provider/request checks remain excluded. Real hardware release remains denied. Actual Windows outcome will be recorded separately.

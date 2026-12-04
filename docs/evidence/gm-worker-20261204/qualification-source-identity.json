@@ -1,0 +1,11 @@
+{
+  "Services/GmModuleProvider.cs": "c216bb08009c4e7023278758c9780c086e17df8b662d6959923f83e6202cf6b8",
+  "Services/GmModuleWorker.cs": "b72ca03fad22e35544d87643ce8dec6d5145f820f3359b7d1ada6cdb521f16cd",
+  "Services/GmModuleWorkerSupervisor.cs": "a2a37862012f9b24cffa8245bb89a15b4ee9d870ecc0fe51c778a3f24c6869bc",
+  "Services/GmModuleWorkerJob.cs": "0366b9b82c20fcbd2a0026a8ed20847df8e2b9efe44cd01da76ea5d073b94beb",
+  "Services/NativeGmModuleFixtureApi.cs": "ae836a9cab56608ae6c0344813c81621a86f061db9be85c59dfca4be4be0199f",
+  "Services/NativeGmModuleSession.cs": "3cc20b02b5038d6da49876e6aca4a640e952f369cf33af6c0756c203a04dd9f3",
+  "Forms/GmModuleReviewForm.cs": "3573a5cbc71eebf6385ec712742fd33f01af50e30ba865eadd4a2b508f7e4f68",
+  "Forms/MainForm.cs": "a91ef0fcafea7dba5ee89b93392cf6ee6baa7490f52e642d0c52f23dde3e61de",
+  "Program.cs": "b106bf34de3da728b3375f120f0bbfc92002a816bf3871fbea1465891ea07d08"
+}

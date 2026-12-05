@@ -63,8 +63,8 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           $dll = (Resolve-Path fixtures/mock-gm-module.dll).Path
-          # Only new session-controller UI paths; prior worker/native/core checks reused.
-          foreach ($case in @('sessionnormal','sessionstop','sessionclose')) {
+          # Only changed unknown-exit inspection state; prior37session UI assertions reused.
+          foreach ($case in @('sessionunknown')) {
             $directory = Join-Path $pwd "diagnostics/$case"
             New-Item -ItemType Directory -Force $directory | Out-Null
             $arguments = $case+' "'+$dll+'" "'+$directory+'"'

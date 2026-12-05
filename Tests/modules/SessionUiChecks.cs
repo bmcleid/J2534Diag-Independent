@@ -18,6 +18,28 @@ static class SessionUiChecks
     internal static int Run(string mode,string dll,string root)
     {
         int exit=1;Directory.CreateDirectory(root);Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);
+        if(mode=="sessionunknown") {
+            string marker=Path.Combine(root,"provider.lease.dirty");File.WriteAllText(marker,"retain unknown-exit evidence");
+            var unknownController=new GmModuleSessionController(()=>GmModuleProvider.Fixture(dll,GmModuleWorker.FixtureSha256),root,true);
+            using(var unknown=new GmModuleReviewForm(unknownController,()=>{throw new Exception("No worker may start");})) {
+                unknown.Shown+=(sender,eventArgs)=> {
+                    try {
+                        // Inject only the otherwise OS-dependent unknown-exit UI state.
+                        // No child/native call is made in this focused presentation gate.
+                        typeof(GmModuleReviewForm).GetField("_workerUncertain",BindingFlags.Instance|BindingFlags.NonPublic).SetValue(unknown,true);
+                        typeof(GmModuleReviewForm).GetMethod("RefreshControls",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(unknown,null);
+                        Check(Field<Button>(unknown,"_recovery").Enabled && !Field<Button>(unknown,"_start").Enabled && !Field<Button>(unknown,"_review").Enabled,"unknown exit allows inspection while session controls remain blocked");
+                        Field<Button>(unknown,"_recovery").PerformClick();
+                        Check(Field<TextBox>(unknown,"_detail").Text.Contains(root) && Field<TextBox>(unknown,"_detail").Text.Contains("BLOCKED"),"unknown-exit recovery shows preserved evidence location and block");
+                        Check(File.ReadAllText(marker)=="retain unknown-exit evidence","inspection does not erase unknown-exit marker");
+                        unknown.Close();Check(!unknown.IsDisposed && unknown.WorkerActive,"recovery inspection cannot unlock Close or claim worker exit");exit=0;
+                    }catch(Exception error){Console.Error.WriteLine(error);exit=1;}
+                    finally {unknown.Dispose();}
+                };
+                Application.Run(unknown);
+            }
+            Console.WriteLine("Unknown-exit recovery checks="+checks+"; injected state only; no process/native operation");return exit;
+        }
         using(var production=new GmModuleReviewForm()) {
             Check(!Field<Button>(production,"_start").Enabled && Field<Button>(production,"_review").Enabled,"production defaults static review only; live start blocked");
             Check(Field<ComboBox>(production,"_module").Items.Cast<string>().SequenceEqual(new[]{"EBCM","BCM","AFL"}),"only three reviewed snapshot targets exposed");

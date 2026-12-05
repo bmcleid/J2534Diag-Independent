@@ -52,7 +52,7 @@ namespace J2534Diag
             _review.Click+=(s,e)=>ReviewProvider();
             _module.SelectedIndexChanged+=(s,e)=> {_controller.Invalidate();ClearConfirmations();RefreshControls();};
             foreach(var box in new[]{_single,_closed,_engineOff,_consent})box.CheckedChanged+=(s,e)=>RefreshControls();
-            _recovery.Click+=(s,e)=> {if(!WorkerActive){ClearEvidence();_controller.Invalidate();ClearConfirmations();_detail.Text=_controller.RecoveryText();RefreshControls();}};
+            _recovery.Click+=(s,e)=> {if(_workerTask==null){ClearEvidence();_controller.Invalidate();ClearConfirmations();_detail.Text=_controller.RecoveryText();RefreshControls();}};
             _start.Click+=async (s,e)=>await StartSessionAsync();
             _freshness.Tick+=(s,e)=>RefreshControls();_freshness.Start();
             Disposed+=(s,e)=>_freshness.Dispose();
@@ -75,7 +75,7 @@ namespace J2534Diag
         private void RefreshControls()
         {
             bool idle=!WorkerActive;
-            _review.Enabled=idle;_module.Enabled=idle;_recovery.Enabled=idle;
+            _review.Enabled=idle;_module.Enabled=idle;_recovery.Enabled=_workerTask==null;
             foreach(var box in new[]{_single,_closed,_engineOff,_consent})box.Enabled=idle;
             _start.Enabled=idle && _controller.CanStart && _single.Checked && _closed.Checked && _engineOff.Checked && _consent.Checked;
 

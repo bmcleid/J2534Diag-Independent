@@ -41,13 +41,14 @@ namespace J2534Diag
         {
             _controller=controller;_supervisor=supervisor;
             Width=1000;Height=650;
-            Text="GM module evidence — offline";
+            Text=GmModuleQualification.Enabled?"EBCM qualification — "+BuildIdentity.Description:"GM module evidence — offline";
             var bar=new FlowLayoutPanel {Dock=DockStyle.Top,AutoSize=true};
             var notice=new Label {Dock=DockStyle.Top,AutoSize=true,Text="Saved module review and bounded EBCM / BCM / AFL snapshots. Live physical release remains blocked. AWD / module identity / interpreted live data are not implemented."};
+            if(GmModuleQualification.Enabled)notice.Text="EBCM QUALIFICATION ONLY — one read-only A9 mask12 snapshot; no polling/retry. This build is not physically qualified. Review provider first.";
             bar.Controls.AddRange(new Control[]{_open,_save,_review,_module,_start,_stop,_recovery});
             var consentBar=new FlowLayoutPanel {Dock=DockStyle.Top,AutoSize=true,FlowDirection=FlowDirection.TopDown,WrapContents=false};
             consentBar.Controls.AddRange(new Control[]{_single,_closed,_engineOff,_consent,_state});
-            _module.Items.AddRange(new object[]{"EBCM","BCM","AFL"});_module.SelectedIndex=0;
+            _module.Items.AddRange(GmModuleQualification.Enabled?new object[]{"EBCM"}:new object[]{"EBCM","BCM","AFL"});_module.SelectedIndex=0;
             Controls.Add(_detail);Controls.Add(consentBar);Controls.Add(notice);Controls.Add(bar);
             _review.Click+=(s,e)=>ReviewProvider();
             _module.SelectedIndexChanged+=(s,e)=> {_controller.Invalidate();ClearConfirmations();RefreshControls();};
@@ -56,7 +57,7 @@ namespace J2534Diag
             _start.Click+=async (s,e)=>await StartSessionAsync();
             _freshness.Tick+=(s,e)=>RefreshControls();_freshness.Start();
             Disposed+=(s,e)=>_freshness.Dispose();
-            _state.Text="Physical module reads are not released. Static review opens no device.";
+            _state.Text=GmModuleQualification.Enabled?"Qualification candidate: review opens no device; Start requires all confirmations.":"Physical module reads are not released. Static review opens no device.";
             RefreshControls();
             _open.Click+=(s,e)=> {using(var dialog=new OpenFileDialog {Filter="Module evidence (*.module.txt)|*.module.txt"}) {
                 if(dialog.ShowDialog(this)!=DialogResult.OK)return;

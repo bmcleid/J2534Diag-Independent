@@ -20,7 +20,7 @@ namespace J2534Diag
             {
                 Application.EnableVisualStyles();
                 Application.SetCompatibleTextRenderingDefault(false);
-                Application.Run(new MainForm());
+                Application.Run(GmModuleQualification.Enabled?(Form)new GmModuleReviewForm():new MainForm());
             }
             catch (Exception ex)
             {

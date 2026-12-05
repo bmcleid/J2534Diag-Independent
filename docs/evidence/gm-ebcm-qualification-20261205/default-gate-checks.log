@@ -1,0 +1,2 @@
+PASS ordinary build retains physical release block
+PASS ordinary build cannot borrow qualification scope

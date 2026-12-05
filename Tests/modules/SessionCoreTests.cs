@@ -12,6 +12,20 @@ static class SessionCoreTests
     {
         try {
             string dll=Path.GetFullPath(args[0]),root=Path.GetFullPath(args[1]);Directory.CreateDirectory(root);
+            if(args.Length>2 && args[2]=="--default-gate-only") {
+                Check(!GmModuleQualification.Enabled && !GmModuleReadSession.PhysicalQualified,"ordinary build retains physical release block");
+                Check(!GmModuleQualification.Allows("EBCM") && !GmModuleQualification.Allows("BCM"),"ordinary build cannot borrow qualification scope");return 0;
+            }
+            if(args.Length>2 && args[2]=="--qualification-only") {
+                Check(GmModuleQualification.Enabled && !GmModuleReadSession.PhysicalQualified,"qualification scope does not claim physical acceptance");
+                var scoped=new GmWorkerRequest {Origin="Registered",Module="EBCM",Nonce=Guid.NewGuid().ToString("N"),ConsentUtc=DateTime.UtcNow.ToString("O"),Vin="3GYFNEE31CS519173",ReadConsent=true,SingleAdapterObserved=true,OtherAppsClosed=true,EngineOffObserved=true,ReviewedProviderPath=dll,ReviewedProviderSha256=GmModuleProvider.TopdonSha256};
+                GmModuleWorker.ValidateRequest(scoped);Check(true,"only scoped EBCM registration envelope admitted without native access");
+                foreach(string target in new[]{"BCM","AFL","ParkingBrake","AWD"}) {scoped.Module=target;Denied(()=>GmModuleWorker.ValidateRequest(scoped),"qualification denies "+target);}
+                GmModuleQualification.ConsumeAttempt(root);string attempt=GmModuleQualification.AttemptPath(root);string original=File.ReadAllText(attempt);
+                bool refused=false;try{GmModuleQualification.ConsumeAttempt(root);}catch(IOException){refused=true;}
+                Check(refused && File.ReadAllText(attempt)==original,"one build attempt is retained and cannot be repeated");
+                return 0;
+            }
             if(args.Length>2 && args[2]=="--nonce-only") {
                 var nonceRequest=new GmWorkerRequest {Origin="Fixture",Module="EBCM",Nonce=Guid.NewGuid().ToString("N"),ConsentUtc=DateTime.UtcNow.ToString("O"),Vin="3GYFNEE31CS519173",ReadConsent=true,SingleAdapterObserved=true,OtherAppsClosed=true,EngineOffObserved=true,FixturePath=dll,FixtureSha256=GmModuleWorker.FixtureSha256};
                 string nonceReceipt=Path.Combine(root,nonceRequest.Nonce+".launch-used");File.WriteAllText(nonceReceipt,"existing consent receipt");

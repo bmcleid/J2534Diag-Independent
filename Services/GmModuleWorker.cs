@@ -10,6 +10,24 @@ using Newtonsoft.Json.Linq;
 
 namespace J2534Diag
 {
+    internal static class GmModuleQualification
+    {
+        internal static bool Enabled {get {
+#if GM_EBCM_QUALIFICATION
+            return true;
+#else
+            return false;
+#endif
+        }}
+        internal static bool Allows(string module) {return Enabled && module=="EBCM";}
+        internal static string AttemptPath(string root) {return Path.Combine(root,"EBCM-qualification-"+BuildIdentity.SourceCommit+".attempt-used");}
+        internal static void ConsumeAttempt(string root)
+        {
+            if(!Enabled)throw new InvalidOperationException("No qualification build scope.");
+            using(var f=new FileStream(AttemptPath(root),FileMode.CreateNew,FileAccess.Write,FileShare.Read))
+            using(var w=new StreamWriter(f,new UTF8Encoding(false)))w.Write(DateTime.UtcNow.ToString("O"));
+        }
+    }
     public sealed class GmWorkerRequest
     {
         public string Format {get;set;}="J2534Diag.ModuleWorker/1";
@@ -74,7 +92,7 @@ namespace J2534Diag
                 throw new InvalidDataException("No fresh scoped module-read consent.");
             GmModuleRoute.Named(r.Module);
             if(r.Origin=="Registered") {
-                if(!PhysicalReleaseAllowed())throw new InvalidOperationException("Physical module worker is not released.");
+                if(!PhysicalReleaseAllowed() && !GmModuleQualification.Allows(r.Module))throw new InvalidOperationException("Physical module worker is not released.");
                 if(!Path.IsPathRooted(r.ReviewedProviderPath) || r.ReviewedProviderSha256!=GmModuleProvider.TopdonSha256)throw new InvalidDataException("Reviewed provider identity is missing.");
                 if(r.FixturePath!="" || r.FixtureSha256!="")throw new InvalidDataException("Physical request cannot supply a DLL path.");
             } else if(r.ReviewedProviderPath!="" || r.ReviewedProviderSha256!="" || r.FixtureSha256!=FixtureSha256 || string.IsNullOrWhiteSpace(r.FixturePath) || !Path.IsPathRooted(r.FixturePath))

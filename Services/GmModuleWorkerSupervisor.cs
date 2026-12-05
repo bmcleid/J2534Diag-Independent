@@ -51,6 +51,7 @@ namespace J2534Diag
                 _lease=new FileStream(file,FileMode.OpenOrCreate,FileAccess.ReadWrite,FileShare.None);
                 if(File.Exists(marker))throw new InvalidOperationException("Unverified previous worker cleanup; restart refused.");
                 cancellation.ThrowIfCancellationRequested();
+                if(request.Origin=="Registered" && GmModuleQualification.Enabled)GmModuleQualification.ConsumeAttempt(root);
                 // Consent nonce is one-shot across supervisor instances/processes.
                 // Failed attempts remain consumed; this is never removed by recovery UI.
                 using(var used=new FileStream(Path.Combine(root,request.Nonce+".launch-used"),FileMode.CreateNew,FileAccess.Write,FileShare.Read))

@@ -16,17 +16,18 @@ namespace J2534Diag
         internal string DirectoryPath {get;private set;}
         internal string PlanPath {get;private set;}
         internal string ReviewText {get;private set;}="No provider reviewed. No device opened.";
-        internal bool ReleaseAllowed {get {return _fixture || GmModuleReadSession.PhysicalQualified;}}
+        internal bool ReleaseAllowed {get {return _fixture || GmModuleReadSession.PhysicalQualified || GmModuleQualification.Enabled;}}
         internal bool HasFreshReview {get {return _review!=null && DateTime.UtcNow>=_reviewed && DateTime.UtcNow-_reviewed<TimeSpan.FromSeconds(60);}}
-        internal bool CanStart {get {return ReleaseAllowed && HasFreshReview && !_active && !_blocked && !File.Exists(Path.Combine(DirectoryPath,"provider.lease.dirty"));}}
+        internal bool CanStart {get {return ReleaseAllowed && HasFreshReview && !_active && !_blocked && (_fixture || !File.Exists(GmModuleQualification.AttemptPath(DirectoryPath))) && !File.Exists(Path.Combine(DirectoryPath,"provider.lease.dirty"));}}
         internal GmModuleSessionController():this(GmModuleProvider.CaptureTopdon,Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"J2534Diag","ModuleWorkers","Registered"),false) {}
         internal GmModuleSessionController(Func<GmModuleProvider> capture,string directory,bool fixture)
         {_capture=capture;DirectoryPath=Path.GetFullPath(directory);_fixture=fixture;}
         internal void Invalidate() {_review=null;ReviewText="Review consumed or invalidated. Review again before another session.";}
         internal string RecoveryText()
         {
+            bool attempted=GmModuleQualification.Enabled && File.Exists(GmModuleQualification.AttemptPath(DirectoryPath));
             bool dirty=File.Exists(Path.Combine(DirectoryPath,"provider.lease.dirty"));
-            return "Evidence folder: "+DirectoryPath+"\r\n"+(dirty || _blocked?
+            return "Evidence folder: "+DirectoryPath+"\r\n"+(attempted?"This build's qualification attempt is consumed. Preserve evidence; no second attempt.\r\n":"")+(dirty || _blocked?
                 "BLOCKED: cleanup/evidence unverified. Preserve session files; close other diagnostic apps and obtain evidence review. No automatic reconnect, marker deletion or reset.":
                 "No recorded cleanup block here. This does not prove adapter release or exclude another application's ownership.");
         }
@@ -44,6 +45,7 @@ namespace J2534Diag
         }
         internal GmWorkerRequest Begin(string module,bool consent,bool single,bool closed,bool engineOff)
         {
+            if(!_fixture && GmModuleQualification.Enabled && !GmModuleQualification.Allows(module))throw new InvalidDataException("Qualification permits EBCM only.");
             if(module!="EBCM" && module!="BCM" && module!="AFL")throw new InvalidDataException("Module is outside this UI release scope.");
             if(!consent || !single || !closed || !engineOff)throw new InvalidDataException("All scoped session confirmations are required.");
             if(!CanStart)throw new InvalidOperationException("Fresh review/release required, or recovery block is present.");

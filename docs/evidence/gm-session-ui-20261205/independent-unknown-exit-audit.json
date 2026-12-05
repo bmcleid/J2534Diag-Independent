@@ -1,0 +1,11 @@
+{
+  "run": 47462005721,
+  "job": 145489563528,
+  "source": "06dfe8931ecafc28555d16d2d105daa958c418a3",
+  "assertions": 4,
+  "marker_preserved": true,
+  "no_session_plan_or_native_operation": true,
+  "zip_crc_sha256": "PASS",
+  "exe_sha256": "2265fab9ffa8473b9935a21d6578f2e8485f02b192d70c459ba88f349f9d29ef",
+  "scope": "injected unknown-exit UI state; no actual OS exit failure or vendor hang induced"
+}

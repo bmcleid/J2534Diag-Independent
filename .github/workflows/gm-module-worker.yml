@@ -2,7 +2,7 @@ name: Focused GM module worker and UI
 on:
   push:
     branches: ['feature/gm-readonly-module-expansion-20261203']
-    paths: ['Services/GmModule*.cs','Services/NativeGmModule*.cs','Forms/GmModuleReviewForm.cs','Forms/MainForm.cs','Program.cs','Tests/modules/ModuleWorkerChecks*','J2534Diag.csproj','.github/workflows/gm-module-worker.yml']
+    paths: ['Services/GmModule*.cs','Services/NativeGmModule*.cs','Forms/GmModuleReviewForm.cs','Forms/MainForm.cs','Program.cs','Tests/modules/ModuleWorkerChecks*','Tests/modules/Session*','J2534Diag.csproj','.github/workflows/gm-module-worker.yml']
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -63,8 +63,8 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           $dll = (Resolve-Path fixtures/mock-gm-module.dll).Path
-          # Prior8binding and30worker/UI assertions reused; only new prefix-retention cases.
-          foreach ($case in @('prefixout','prefixerr')) {
+          # Only new session-controller UI paths; prior worker/native/core checks reused.
+          foreach ($case in @('sessionnormal','sessionstop','sessionclose')) {
             $directory = Join-Path $pwd "diagnostics/$case"
             New-Item -ItemType Directory -Force $directory | Out-Null
             $arguments = $case+' "'+$dll+'" "'+$directory+'"'

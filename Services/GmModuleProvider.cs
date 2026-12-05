@@ -53,6 +53,8 @@ namespace J2534Diag
             using(var file=new FileStream(value.Path,FileMode.Open,FileAccess.Read,FileShare.Read))value.Revalidate(file);
             return value;
         }
+        internal void Verify()
+        {using(var file=new FileStream(Path,FileMode.Open,FileAccess.Read,FileShare.Read))Revalidate(file);}
         internal void Revalidate(FileStream lockedFile)
         {
             if(DateTime.UtcNow<_observed || DateTime.UtcNow-_observed>TimeSpan.FromMinutes(2))throw new InvalidDataException("Provider observation expired.");

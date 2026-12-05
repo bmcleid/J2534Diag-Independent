@@ -22,6 +22,8 @@ namespace J2534Diag
         public bool SingleAdapterObserved {get;set;}
         public bool OtherAppsClosed {get;set;}
         public bool EngineOffObserved {get;set;}
+        public string ReviewedProviderPath {get;set;}="";
+        public string ReviewedProviderSha256 {get;set;}="";
         public string FixturePath {get;set;}="";
         public string FixtureSha256 {get;set;}="";
     }
@@ -73,8 +75,9 @@ namespace J2534Diag
             GmModuleRoute.Named(r.Module);
             if(r.Origin=="Registered") {
                 if(!PhysicalReleaseAllowed())throw new InvalidOperationException("Physical module worker is not released.");
+                if(!Path.IsPathRooted(r.ReviewedProviderPath) || r.ReviewedProviderSha256!=GmModuleProvider.TopdonSha256)throw new InvalidDataException("Reviewed provider identity is missing.");
                 if(r.FixturePath!="" || r.FixtureSha256!="")throw new InvalidDataException("Physical request cannot supply a DLL path.");
-            } else if(r.FixtureSha256!=FixtureSha256 || string.IsNullOrWhiteSpace(r.FixturePath) || !Path.IsPathRooted(r.FixturePath))
+            } else if(r.ReviewedProviderPath!="" || r.ReviewedProviderSha256!="" || r.FixtureSha256!=FixtureSha256 || string.IsNullOrWhiteSpace(r.FixturePath) || !Path.IsPathRooted(r.FixturePath))
                 throw new InvalidDataException("Only the previously qualified compiled fixture is permitted.");
         }
         private static bool PhysicalReleaseAllowed() {return GmModuleReadSession.PhysicalQualified;}
@@ -112,8 +115,14 @@ namespace J2534Diag
                 NativeGmModuleApi api=null;var route=GmModuleRoute.Named(request.Module);
                 var report=new NativeGmModuleSession().Run(route,()=> {
                     ValidateRequest(request);
+                    GmModuleProvider reviewed=null;
+                    if(request.Origin=="Registered") {
+                        reviewed=GmModuleProvider.CaptureTopdon();
+                        if(!string.Equals(reviewed.Path,Path.GetFullPath(request.ReviewedProviderPath),StringComparison.OrdinalIgnoreCase) || reviewed.Sha256!=request.ReviewedProviderSha256)
+                            throw new InvalidDataException("Child provider differs from owner-reviewed registration/file.");
+                    }
                     api=request.Origin=="Fixture"?(NativeGmModuleApi)new NativeGmModuleFixtureApi(request.FixturePath,request.FixtureSha256,route):
-                        new NativeGmModuleRegisteredApi(GmModuleProvider.CaptureTopdon(),route);
+                        new NativeGmModuleRegisteredApi(reviewed,route);
                     return api;
                 },()=>!cancel.IsCancellationRequested,cancel.Token,stage=>Console.Error.WriteLine(DateTime.UtcNow.ToString("O")+" "+stage));
                 var reply=new GmWorkerReply {Origin=request.Origin,Module=request.Module,Nonce=request.Nonce,SourceCommit=BuildIdentity.SourceCommit,

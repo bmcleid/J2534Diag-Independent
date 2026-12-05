@@ -51,6 +51,10 @@ namespace J2534Diag
                 _lease=new FileStream(file,FileMode.OpenOrCreate,FileAccess.ReadWrite,FileShare.None);
                 if(File.Exists(marker))throw new InvalidOperationException("Unverified previous worker cleanup; restart refused.");
                 cancellation.ThrowIfCancellationRequested();
+                // Consent nonce is one-shot across supervisor instances/processes.
+                // Failed attempts remain consumed; this is never removed by recovery UI.
+                using(var used=new FileStream(Path.Combine(root,request.Nonce+".launch-used"),FileMode.CreateNew,FileAccess.Write,FileShare.Read))
+                using(var receipt=new StreamWriter(used,new UTF8Encoding(false)))receipt.Write(DateTime.UtcNow.ToString("O"));
                 using(var image=new FileStream(_executable,FileMode.Open,FileAccess.Read,FileShare.Read)) {
                     using(var h=SHA256.Create())if(BitConverter.ToString(h.ComputeHash(image))!=_sha)throw new InvalidDataException("Worker executable changed.");
                     File.WriteAllText(marker,request.Nonce+"\n"+DateTime.UtcNow.ToString("O"));

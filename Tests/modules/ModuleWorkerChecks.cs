@@ -43,6 +43,7 @@ static class ModuleWorkerChecks
     {
         try {
             if(args.Length==1 && args[0].StartsWith("--standin-"))return Standin(args[0].Substring(10));
+            if(args[0].StartsWith("session"))return SessionUiChecks.Run(args[0],Path.GetFullPath(args[1]),Path.GetFullPath(args[2]));
             string mode=args[0],dll=Path.GetFullPath(args[1]),root=Path.GetFullPath(args[2]);Directory.CreateDirectory(root);
             Environment.SetEnvironmentVariable("GM_MODULE_NATIVE_LOG",Path.Combine(root,"native.txt"));
             Environment.SetEnvironmentVariable("GM_MODULE_CASE","normal");

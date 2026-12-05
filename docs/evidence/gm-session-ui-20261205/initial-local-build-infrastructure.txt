@@ -1,0 +1,1 @@
+First local Product.csproj build --no-restore failed MSB3644: net481 reference assemblies missing after environment cache pruning. No source compiler failure established. Recovery: restore actual projection dependencies, include the new controller source, then compile once. Prior SDK10.0.404 still available. This is infrastructure/dependency state, not application qualification.

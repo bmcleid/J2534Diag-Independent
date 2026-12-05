@@ -438,9 +438,12 @@ namespace J2534Diag
         public void SendDiagnosticMessage(IEnumerable<byte> message)
         {
             DiagnosticTransmitPolicy.RequireActiveDiagnostics(CaptureOnlyMode);
+            // Materialize once: validate precisely the bytes handed to J2534.
+            byte[] frame = message == null ? null : message.ToArray();
+            DiagnosticTransmitPolicy.RequireReviewedLegacyFrame(frame);
             if (Channel == null || Channel.IsDisposed)
                 throw new InvalidOperationException("A J2534 diagnostic channel must be connected before transmitting.");
-            Channel.SendMessage(message);
+            Channel.SendMessage(frame);
         }
 
         public void SendFlowControl(byte[] canId, int blockSize = 0, int separationTime = 0)

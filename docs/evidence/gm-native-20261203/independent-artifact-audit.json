@@ -1,0 +1,109 @@
+{
+  "source": "5bcfc4dee750715baeda1f4a3245250288d3fc9a",
+  "run": 47249912606,
+  "job": 144762701048,
+  "artifact_id": 15798241928,
+  "artifact_bytes": 2052233,
+  "artifact_sha256": "91579c000655c37777ce2ffaf836ffa80ea334083520e817f6ffb726d795bf71",
+  "CRC": "PASS",
+  "exe_sha256": "f475fd6e3232c4044bc2d139c07f3fa509bbd4ea432c13d3fc9b332e4b2b1290",
+  "native_fixture_sha256": "eb21a5d4f51ed9777e92d79b731815fab4b6908f63cd02df3f341b2d2fc27e9d",
+  "cases": [
+    {
+      "case": "badcount-EBCM.native",
+      "native_write_entries": 1
+    },
+    {
+      "case": "badextra-EBCM.native",
+      "native_write_entries": 1
+    },
+    {
+      "case": "badprotocol-EBCM.native",
+      "native_write_entries": 1
+    },
+    {
+      "case": "badsize-EBCM.native",
+      "native_write_entries": 1
+    },
+    {
+      "case": "closefail-EBCM.native",
+      "native_write_entries": 1
+    },
+    {
+      "case": "connectfail-EBCM.native",
+      "native_write_entries": 0
+    },
+    {
+      "case": "disconnectfail-EBCM.native",
+      "native_write_entries": 1
+    },
+    {
+      "case": "empty-EBCM.native",
+      "native_write_entries": 1
+    },
+    {
+      "case": "filterfail-EBCM.native",
+      "native_write_entries": 0
+    },
+    {
+      "case": "gate-EBCM.native",
+      "native_write_entries": 1
+    },
+    {
+      "case": "indication-EBCM.native",
+      "native_write_entries": 1
+    },
+    {
+      "case": "normal-AFL.native",
+      "native_write_entries": 1
+    },
+    {
+      "case": "normal-BCM.native",
+      "native_write_entries": 1
+    },
+    {
+      "case": "normal-EBCM.native",
+      "native_write_entries": 1
+    },
+    {
+      "case": "normal-Parking-brake.native",
+      "native_write_entries": 1
+    },
+    {
+      "case": "openfail-EBCM.native",
+      "native_write_entries": 0
+    },
+    {
+      "case": "partialwrite-EBCM.native",
+      "native_write_entries": 1
+    },
+    {
+      "case": "queuebusy-EBCM.native",
+      "native_write_entries": 0
+    },
+    {
+      "case": "queueindication-EBCM.native",
+      "native_write_entries": 0
+    },
+    {
+      "case": "readfail-EBCM.native",
+      "native_write_entries": 1
+    },
+    {
+      "case": "stopfail-EBCM.native",
+      "native_write_entries": 1
+    },
+    {
+      "case": "timeoutdata-EBCM.native",
+      "native_write_entries": 1
+    },
+    {
+      "case": "writefail-EBCM.native",
+      "native_write_entries": 1
+    },
+    {
+      "case": "wrongsource-EBCM.native",
+      "native_write_entries": 1
+    }
+  ]
+}

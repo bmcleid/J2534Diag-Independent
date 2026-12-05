@@ -1,0 +1,13 @@
+PASS strict request roundtrip
+PASS string cannot impersonate boolean
+PASS unknown metadata rejected
+PASS duplicate JSON field rejected
+PASS missing fields rejected
+PASS reply identity/raw completion accepted
+PASS reply nonce substitution rejected
+PASS reply child identity rejected
+PASS forged completion rejected by raw replay
+PASS known no-acquisition cancellation is clean
+PASS unproved post-factory cleanup rejected
+PASS quarantined child result rejected
+PASS TOTAL 12 NEW provider/worker boundary checks; no DLL loaded/native call

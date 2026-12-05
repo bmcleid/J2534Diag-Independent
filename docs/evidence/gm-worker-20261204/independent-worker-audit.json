@@ -1,0 +1,24 @@
+{
+  "run": 47427910966,
+  "job": 145373172318,
+  "source": "4b2cf57cf8561279900a0583d645420fd62551de",
+  "counts": {
+    "hang": 3,
+    "hostclose": 6,
+    "cooperative": 2,
+    "ui": 5,
+    "crash": 3,
+    "forged": 3,
+    "physicaldenied": 2,
+    "flood": 3,
+    "normal": 3
+  },
+  "assertions": 30,
+  "binding_prior_reused": 8,
+  "zip_crc": "PASS",
+  "native_trace": "PASS",
+  "quarantine_markers": "PASS",
+  "exe_sha256": "bc3594f8c4e00d6efe0b2620533d249cc240995dd48e797f4334c6a0a35e9706",
+  "ui_screenshot": "Inspected: fixture EBCM raw report; live disabled",
+  "limitation": "Flood rejects safely but over-limit stdout prefix is not persisted; EvidencePath can name an absent file. Fix before physical enablement."
+}

@@ -1,0 +1,12 @@
+/workspace/scratch/d846c0fe6360/j2534diag/Controls/SelectedVehicleControl.Designer.cs(13,44): warning CS0169: The field 'SelectedVehicleControl.lblMake' is never used [/workspace/scratch/d846c0fe6360/final-compile/Product.csproj]
+/workspace/scratch/d846c0fe6360/j2534diag/Controls/SelectedVehicleControl.Designer.cs(14,44): warning CS0169: The field 'SelectedVehicleControl.lblModel' is never used [/workspace/scratch/d846c0fe6360/final-compile/Product.csproj]
+  Product -> /workspace/scratch/d846c0fe6360/final-compile/bin/Release/net481/J2534Diag.exe
+
+Build succeeded.
+
+/workspace/scratch/d846c0fe6360/j2534diag/Controls/SelectedVehicleControl.Designer.cs(13,44): warning CS0169: The field 'SelectedVehicleControl.lblMake' is never used [/workspace/scratch/d846c0fe6360/final-compile/Product.csproj]
+/workspace/scratch/d846c0fe6360/j2534diag/Controls/SelectedVehicleControl.Designer.cs(14,44): warning CS0169: The field 'SelectedVehicleControl.lblModel' is never used [/workspace/scratch/d846c0fe6360/final-compile/Product.csproj]
+    2 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.61

@@ -1,0 +1,85 @@
+PASS original normalized source excerpt SHA256
+PASS physical module activation withheld
+PASS BCM original response fixtures present
+PASS BCM other mask denied
+PASS BCM other target denied
+PASS BCM cannot bypass generic gate
+PASS BCM exact terminal handling
+PASS BCM exact DTC suffix and raw status
+PASS BCM offline report raw replay and byte hash
+PASS BCM report provenance and limitations
+PASS EBCM original response fixtures present
+PASS EBCM other mask denied
+PASS EBCM other target denied
+PASS EBCM cannot bypass generic gate
+PASS EBCM exact terminal handling
+PASS EBCM exact DTC suffix and raw status
+PASS EBCM offline report raw replay and byte hash
+PASS EBCM report provenance and limitations
+PASS AFL original response fixtures present
+PASS AFL other mask denied
+PASS AFL other target denied
+PASS AFL cannot bypass generic gate
+PASS AFL exact terminal handling
+PASS AFL offline report raw replay and byte hash
+PASS AFL report provenance and limitations
+PASS Parking brake original response fixtures present
+PASS Parking brake other mask denied
+PASS Parking brake other target denied
+PASS Parking brake cannot bypass generic gate
+PASS Parking brake exact terminal handling
+PASS Parking brake offline report raw replay and byte hash
+PASS Parking brake report provenance and limitations
+PASS WrongResponder
+PASS MalformedOrUnknownService
+PASS InvalidReceiveMetadata
+PASS UnknownTerminal
+PASS NegativeResponse
+PASS nonterminal row is partial
+PASS duplicate cannot become complete
+PASS data after terminal rejected
+PASS exact observed AFL FB variant
+PASS unknown AFL variant stays partial
+PASS bounded raw retention
+PASS AWD profile absent
+PASS denial before send
+PASS pre-cancel sends zero
+PASS one exact send and bounded successful read
+PASS revocation discards terminal batch
+PASS mid-read cancel refuses terminal batch
+PASS send error no read/retry
+PASS read error no retry
+PASS provider count bound
+PASS empty input bounded without resend
+PASS forbidden service 04
+PASS forbidden service 14
+PASS forbidden service 11
+PASS forbidden service 27
+PASS forbidden service 2E
+PASS forbidden service 31
+PASS forbidden service 34
+PASS forbidden service 36
+PASS existing scalar request 06
+PASS existing scalar request 07
+PASS existing scalar request 08
+PASS existing scalar request 09
+PASS existing scalar request 0C
+PASS existing scalar request 11
+PASS reviewed legacy frame 000007E00209020000000000
+PASS reviewed legacy frame 000007DF0322F19000000000
+PASS reviewed legacy frame 18DB33F10322F19000000000
+PASS reviewed legacy frame 000007DF0206000000000000
+PASS reviewed legacy frame 000007E00206A70000000000
+PASS reviewed legacy frame 000007E03000000000000000
+PASS unexpected padding denied
+PASS short TX frame denied
+PASS capture-only blocks all transmission
+PASS unknown file module rejected
+PASS wrong recorded VIN rejected
+PASS forged physical origin rejected
+PASS malformed raw file rejected
+PASS unrecognized decoded claim rejected
+PASS oversized file rejected
+PASS same materialized bytes gated before sole native send
+PASS one application J2534 write call
+PASS TOTAL 84 new checks; no provider/device/vehicle operations

@@ -1,0 +1,15 @@
+{
+  "prefixout": {
+    "retained_characters": 262144,
+    "prefix_exact": true,
+    "truncation_marker": true,
+    "quarantine": true
+  },
+  "prefixerr": {
+    "retained_characters": 65536,
+    "prefix_exact": true,
+    "truncation_marker": true,
+    "quarantine": true
+  },
+  "exe_sha256": "4f3594a67ffd24620537d0fe58004984a2b134bf5879e6c811e14639a61692e3"
+}

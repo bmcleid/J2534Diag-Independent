@@ -1,0 +1,7 @@
+PASS qualification scope does not claim physical acceptance
+PASS only scoped EBCM registration envelope admitted without native access
+PASS qualification denies BCM
+PASS qualification denies AFL
+PASS qualification denies ParkingBrake
+PASS qualification denies AWD
+PASS one build attempt is retained and cannot be repeated

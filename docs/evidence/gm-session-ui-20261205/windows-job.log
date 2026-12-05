@@ -1,0 +1,302 @@
+﻿2026-12-05T01:27:46.5981215Z Current runner version: '2.338.2'
+2026-12-05T01:27:46.6002758Z ##[group]Runner Image Provisioner
+2026-12-05T01:27:46.6003391Z Hosted Compute Agent
+2026-12-05T01:27:46.6003851Z Version: 20261111.635
+2026-12-05T01:27:46.6004312Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-05T01:27:46.6004864Z Build Date: 2026-11-11T01:49:01Z
+2026-12-05T01:27:46.6005363Z Worker ID: {899e2069-584f-4dc0-8daf-db9ba257e0d0}
+2026-12-05T01:27:46.6005886Z Region: westus2
+2026-12-05T01:27:46.6006280Z Cloud: Azure
+2026-12-05T01:27:46.6006649Z ##[endgroup]
+2026-12-05T01:27:46.6007628Z ##[group]Operating System
+2026-12-05T01:27:46.6008091Z Microsoft Windows Server 2022
+2026-12-05T01:27:46.6008526Z 10.0.20348
+2026-12-05T01:27:46.6008893Z Datacenter
+2026-12-05T01:27:46.6009254Z ##[endgroup]
+2026-12-05T01:27:46.6009621Z ##[group]Runner Image
+2026-12-05T01:27:46.6010071Z Image: windows-2022
+2026-12-05T01:27:46.6010478Z Version: 20261129.381.1
+2026-12-05T01:27:46.6011553Z Included Software: https://github.com/actions/runner-images/blob/win22/20261129.381/images/windows/Windows2022-Readme.md
+2026-12-05T01:27:46.6012670Z Image Release: https://github.com/actions/runner-images/releases/tag/win22%2F20261129.381
+2026-12-05T01:27:46.6013392Z ##[endgroup]
+2026-12-05T01:27:46.6014166Z ##[group]GITHUB_TOKEN Permissions
+2026-12-05T01:27:46.6015632Z Contents: read
+2026-12-05T01:27:46.6016050Z Metadata: read
+2026-12-05T01:27:46.6016447Z ##[endgroup]
+2026-12-05T01:27:46.6018096Z Secret source: Actions
+2026-12-05T01:27:46.6018774Z Cache mode: write
+2026-12-05T01:27:46.6019277Z Prepare workflow directory
+2026-12-05T01:27:46.6284429Z Prepare all required actions
+2026-12-05T01:27:46.6324870Z Getting action download info
+2026-12-05T01:27:47.0678999Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-05T01:27:47.1754408Z Download action repository 'microsoft/setup-msbuild@v2' (SHA:6fb02220983dee41ce7ae257b6f4d8f9bf5ed4ce)
+2026-12-05T01:27:47.3537171Z Download action repository 'NuGet/setup-nuget@v2' (SHA:d105a947828025cd7a980103c35ba2bfae586d0f)
+2026-12-05T01:27:47.5167558Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-05T01:27:47.7808353Z Complete job name: worker
+2026-12-05T01:27:47.9095639Z ##[group]Run actions/checkout@v4
+2026-12-05T01:27:47.9096490Z with:
+2026-12-05T01:27:47.9096823Z   repository: bmcleid/J2534Diag-Independent
+2026-12-05T01:27:47.9099884Z   token: ***
+2026-12-05T01:27:47.9100182Z   ssh-strict: true
+2026-12-05T01:27:47.9100485Z   ssh-user: git
+2026-12-05T01:27:47.9100796Z   persist-credentials: true
+2026-12-05T01:27:47.9101142Z   clean: true
+2026-12-05T01:27:47.9101450Z   sparse-checkout-cone-mode: true
+2026-12-05T01:27:47.9101815Z   fetch-depth: 1
+2026-12-05T01:27:47.9102108Z   fetch-tags: false
+2026-12-05T01:27:47.9102424Z   show-progress: true
+2026-12-05T01:27:47.9102730Z   lfs: false
+2026-12-05T01:27:47.9103012Z   submodules: false
+2026-12-05T01:27:47.9103321Z   set-safe-directory: true
+2026-12-05T01:27:47.9103701Z   allow-unsafe-pr-checkout: false
+2026-12-05T01:27:47.9104231Z ##[endgroup]
+2026-12-05T01:27:48.0236253Z Syncing repository: bmcleid/J2534Diag-Independent
+2026-12-05T01:27:48.0237748Z ##[group]Getting Git version info
+2026-12-05T01:27:48.0238314Z Working directory is 'D:\a\J2534Diag-Independent\J2534Diag-Independent'
+2026-12-05T01:27:48.0800531Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-05T01:27:48.3913957Z git version 2.56.1.windows.1
+2026-12-05T01:27:48.3947653Z ##[endgroup]
+2026-12-05T01:27:48.3966438Z Temporarily overriding HOME='D:\a\_temp\9fa93f7e-f7a2-4540-86e8-47ffb2db7e76' before making global git config changes
+2026-12-05T01:27:48.3968205Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T01:27:48.3976747Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\J2534Diag-Independent\J2534Diag-Independent
+2026-12-05T01:27:48.4530527Z Deleting the contents of 'D:\a\J2534Diag-Independent\J2534Diag-Independent'
+2026-12-05T01:27:48.4534879Z ##[group]Initializing the repository
+2026-12-05T01:27:48.4542366Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\J2534Diag-Independent\J2534Diag-Independent
+2026-12-05T01:27:48.5219050Z Initialized empty Git repository in D:/a/J2534Diag-Independent/J2534Diag-Independent/.git/
+2026-12-05T01:27:48.5250997Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/bmcleid/J2534Diag-Independent
+2026-12-05T01:27:48.5820739Z ##[endgroup]
+2026-12-05T01:27:48.5821424Z ##[group]Disabling automatic garbage collection
+2026-12-05T01:27:48.5827795Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-05T01:27:48.6064110Z ##[endgroup]
+2026-12-05T01:27:48.6064757Z ##[group]Setting up auth
+2026-12-05T01:27:48.6074149Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T01:27:48.6315965Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-05T01:27:49.8049860Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T01:27:49.8294587Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-05T01:27:50.2431485Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T01:27:50.2676181Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-05T01:27:50.6701482Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-05T01:27:50.6949000Z ##[endgroup]
+2026-12-05T01:27:50.6949548Z ##[group]Fetching the repository
+2026-12-05T01:27:50.6961212Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +430f1a2d79366e7015e37a870e5c28a14f93261e:refs/remotes/origin/feature/gm-readonly-module-expansion-20261203
+2026-12-05T01:27:52.7158974Z From https://github.com/bmcleid/J2534Diag-Independent
+2026-12-05T01:27:52.7159848Z  * [new ref]         430f1a2d79366e7015e37a870e5c28a14f93261e -> origin/feature/gm-readonly-module-expansion-20261203
+2026-12-05T01:27:52.7185006Z ##[endgroup]
+2026-12-05T01:27:52.7185332Z ##[group]Determining the checkout info
+2026-12-05T01:27:52.7187210Z ##[endgroup]
+2026-12-05T01:27:52.7198470Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-05T01:27:52.7598111Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-05T01:27:52.7834357Z ##[group]Checking out the ref
+2026-12-05T01:27:52.7842354Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B feature/gm-readonly-module-expansion-20261203 refs/remotes/origin/feature/gm-readonly-module-expansion-20261203
+2026-12-05T01:27:52.9497848Z Switched to a new branch 'feature/gm-readonly-module-expansion-20261203'
+2026-12-05T01:27:52.9553993Z branch 'feature/gm-readonly-module-expansion-20261203' set up to track 'origin/feature/gm-readonly-module-expansion-20261203'.
+2026-12-05T01:27:52.9591293Z ##[endgroup]
+2026-12-05T01:27:52.9947670Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-05T01:27:53.0175044Z 430f1a2d79366e7015e37a870e5c28a14f93261e
+2026-12-05T01:27:53.0534947Z ##[group]Run microsoft/setup-msbuild@v2
+2026-12-05T01:27:53.0535269Z with:
+2026-12-05T01:27:53.0535465Z   msbuild-architecture: x86
+2026-12-05T01:27:53.0535649Z ##[endgroup]
+2026-12-05T01:27:53.1495531Z [command]C:\ProgramData\Chocolatey\bin\vswhere.exe -products * -requires Microsoft.Component.MSBuild -property installationPath -latest
+2026-12-05T01:27:53.6159581Z C:\Program Files\Microsoft Visual Studio\2022\Enterprise
+2026-12-05T01:27:53.6409935Z ##[group]Run NuGet/setup-nuget@v2
+2026-12-05T01:27:53.6410212Z with:
+2026-12-05T01:27:53.6410367Z   nuget-version: latest
+2026-12-05T01:27:53.6410535Z ##[endgroup]
+2026-12-05T01:27:53.7335571Z (node:1916) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-05T01:27:53.7336401Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-05T01:27:53.9801757Z Installed nuget.exe version 8.0.0
+2026-12-05T01:27:54.0026955Z ##[group]Run $ErrorActionPreference = 'Stop'
+2026-12-05T01:27:54.0027375Z [36;1m$ErrorActionPreference = 'Stop'[0m
+2026-12-05T01:27:54.0027701Z [36;1mNew-Item -ItemType Directory -Force diagnostics | Out-Null[0m
+2026-12-05T01:27:54.0028204Z [36;1mforeach ($view in @([Microsoft.Win32.RegistryView]::Registry64,[Microsoft.Win32.RegistryView]::Registry32)) {[0m
+2026-12-05T01:27:54.0028817Z [36;1m  foreach ($hive in @([Microsoft.Win32.RegistryHive]::LocalMachine,[Microsoft.Win32.RegistryHive]::CurrentUser)) {[0m
+2026-12-05T01:27:54.0029290Z [36;1m    $root = [Microsoft.Win32.RegistryKey]::OpenBaseKey($hive,$view)[0m
+2026-12-05T01:27:54.0029555Z [36;1m    try {[0m
+2026-12-05T01:27:54.0029850Z [36;1m      foreach ($name in @('SOFTWARE\PassThruSupport.04.04','SOFTWARE\PassThruSupport.05.00')) {[0m
+2026-12-05T01:27:54.0030214Z [36;1m        $key = $root.OpenSubKey($name)[0m
+2026-12-05T01:27:54.0030706Z [36;1m        if ($key) { try { if ($key.GetSubKeyNames().Count -ne 0) { throw 'Registered provider found' } } finally { $key.Dispose() } }[0m
+2026-12-05T01:27:54.0031092Z [36;1m      }[0m
+2026-12-05T01:27:54.0031250Z [36;1m    } finally { $root.Dispose() }[0m
+2026-12-05T01:27:54.0031445Z [36;1m  }[0m
+2026-12-05T01:27:54.0031577Z [36;1m}[0m
+2026-12-05T01:27:54.0031897Z [36;1m'RegisteredProviders=0;Physical=False;NewWorkerChecksOnly=True' | Set-Content diagnostics/preflight.txt[0m
+2026-12-05T01:27:54.0454113Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-05T01:27:54.0454432Z env:
+2026-12-05T01:27:54.0454659Z   NUGET: C:\hostedtoolcache\windows\nuget.exe\8.0.0\x64/nuget.exe
+2026-12-05T01:27:54.0454917Z ##[endgroup]
+2026-12-05T01:27:54.4171470Z ##[group]Run $ErrorActionPreference = 'Stop'
+2026-12-05T01:27:54.4171804Z [36;1m$ErrorActionPreference = 'Stop'[0m
+2026-12-05T01:27:54.4172180Z [36;1m$archive = (Resolve-Path docs/evidence/gm-native-20261203/windows-native-evidence.zip).Path[0m
+2026-12-05T01:27:54.4172902Z [36;1mif ((Get-FileHash $archive -Algorithm SHA256).Hash -ne '91579C000655C37777CE2FFAF836FFA80EA334083520E817F6FFB726D795BF71') { throw 'Original evidence identity mismatch' }[0m
+2026-12-05T01:27:54.4173488Z [36;1mExpand-Archive $archive fixtures[0m
+2026-12-05T01:27:54.4173751Z [36;1m$dll = (Resolve-Path fixtures/mock-gm-module.dll).Path[0m
+2026-12-05T01:27:54.4174037Z [36;1m$hash = (Get-FileHash $dll -Algorithm SHA256).Hash[0m
+2026-12-05T01:27:54.4174491Z [36;1mif ($hash -ne 'EB21A5D4F51ED9777E92D79B731815FAB4B6908F63CD02DF3F341B2D2FC27E9D') { throw 'Original fake DLL mismatch' }[0m
+2026-12-05T01:27:54.4175045Z [36;1m"ReusedFakeDLL_SHA256=$hash" | Set-Content diagnostics/fake-identity.txt[0m
+2026-12-05T01:27:54.4206746Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-05T01:27:54.4207008Z env:
+2026-12-05T01:27:54.4207206Z   NUGET: C:\hostedtoolcache\windows\nuget.exe\8.0.0\x64/nuget.exe
+2026-12-05T01:27:54.4207451Z ##[endgroup]
+2026-12-05T01:27:55.0977239Z ##[group]Run $ErrorActionPreference = 'Stop'
+2026-12-05T01:27:55.0977578Z [36;1m$ErrorActionPreference = 'Stop'[0m
+2026-12-05T01:27:55.0977830Z [36;1mnuget restore J2534Diag.sln -NonInteractive[0m
+2026-12-05T01:27:55.0978289Z [36;1mif ($LASTEXITCODE -ne 0) { throw 'Restore failed' }[0m
+2026-12-05T01:27:55.0978589Z [36;1m$identity = Get-Content Services/BuildIdentity.cs -Raw[0m
+2026-12-05T01:27:55.0979088Z [36;1m$identity.Replace('SourceCommit = "workspace"',('SourceCommit = "'+$env:GITHUB_SHA+'"')) | Set-Content Services/BuildIdentity.cs -Encoding UTF8[0m
+2026-12-05T01:27:55.0979805Z [36;1m& msbuild.exe J2534Diag.sln /p:Configuration=Release '/p:Platform=Any CPU' /verbosity:minimal 2>&1 | Tee-Object diagnostics/product-build.log[0m
+2026-12-05T01:27:55.0980337Z [36;1mif ($LASTEXITCODE -ne 0) { throw 'Product compile failed' }[0m
+2026-12-05T01:27:55.0980913Z [36;1m& msbuild.exe Tests/modules/ModuleWorkerChecks.csproj /p:Configuration=Release /verbosity:minimal 2>&1 | Tee-Object diagnostics/harness-build.log[0m
+2026-12-05T01:27:55.0981451Z [36;1mif ($LASTEXITCODE -ne 0) { throw 'New harness compile failed' }[0m
+2026-12-05T01:27:55.0981771Z [36;1mCopy-Item bin/Release/* Tests/modules/bin/Release/ -Force[0m
+2026-12-05T01:27:55.1011879Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-05T01:27:55.1012143Z env:
+2026-12-05T01:27:55.1012344Z   NUGET: C:\hostedtoolcache\windows\nuget.exe\8.0.0\x64/nuget.exe
+2026-12-05T01:27:55.1012591Z ##[endgroup]
+2026-12-05T01:27:56.8535528Z MSBuild auto-detection: using msbuild version '17.14.60.43110' from 'C:\Program Files\Microsoft Visual Studio\2022\Enterprise\MSBuild\Current\Bin'.
+2026-12-05T01:28:06.3249313Z Restoring NuGet package J2534-Sharp.1.0.0-CI00036.
+2026-12-05T01:28:06.3251007Z Restoring NuGet package Newtonsoft.Json.13.0.3.
+2026-12-05T01:28:07.0192107Z   GET https://api.nuget.org/v3-flatcontainer/j2534-sharp/1.0.0-ci00036/j2534-sharp.1.0.0-ci00036.nupkg
+2026-12-05T01:28:07.0192816Z   GET https://api.nuget.org/v3-flatcontainer/newtonsoft.json/13.0.3/newtonsoft.json.13.0.3.nupkg
+2026-12-05T01:28:07.0269681Z   OK https://api.nuget.org/v3-flatcontainer/j2534-sharp/1.0.0-ci00036/j2534-sharp.1.0.0-ci00036.nupkg 7ms
+2026-12-05T01:28:07.0308126Z   OK https://api.nuget.org/v3-flatcontainer/newtonsoft.json/13.0.3/newtonsoft.json.13.0.3.nupkg 11ms
+2026-12-05T01:28:07.5726760Z Installed J2534-Sharp 1.0.0-CI00036 from https://api.nuget.org/v3/index.json to C:\Users\runneradmin\.nuget\packages\j2534-sharp\1.0.0-ci00036 with content hash uLWH+B911nU6O8Y43BrV/Edn2ZHH+jPMlWQZu21bedhplC5+6x9ipq8LuqcB6x9rIwIBsKnphmfSiCCKpuvJbw==.
+2026-12-05T01:28:07.5767156Z Adding package 'J2534-Sharp.1.0.0-CI00036' to folder 'D:\a\J2534Diag-Independent\J2534Diag-Independent\packages'
+2026-12-05T01:28:07.5872686Z Added package 'J2534-Sharp.1.0.0-CI00036' to folder 'D:\a\J2534Diag-Independent\J2534Diag-Independent\packages'
+2026-12-05T01:28:07.6642731Z Installed Newtonsoft.Json 13.0.3 from https://api.nuget.org/v3/index.json to C:\Users\runneradmin\.nuget\packages\newtonsoft.json\13.0.3 with content hash HrC5BXdl00IP9zeV+0Z848QWPAoCr9P3bDEZguI+gkLcBKAOxix/tLEAAHC+UvDNPv4a2d18lOReHMOagPa+zQ==.
+2026-12-05T01:28:07.6667508Z Adding package 'Newtonsoft.Json.13.0.3' to folder 'D:\a\J2534Diag-Independent\J2534Diag-Independent\packages'
+2026-12-05T01:28:07.6800996Z Added package 'Newtonsoft.Json.13.0.3' to folder 'D:\a\J2534Diag-Independent\J2534Diag-Independent\packages'
+2026-12-05T01:28:07.7105071Z   GET https://api.nuget.org/v3/vulnerabilities/index.json
+2026-12-05T01:28:07.7135566Z   OK https://api.nuget.org/v3/vulnerabilities/index.json 3ms
+2026-12-05T01:28:07.7584957Z   GET https://api.nuget.org/v3-vulnerabilities/2026.12.03.23.44.28/vulnerability.base.json
+2026-12-05T01:28:07.7593479Z   GET https://api.nuget.org/v3-vulnerabilities/2026.12.03.23.44.28/2026.12.04.11.44.31/vulnerability.update.json
+2026-12-05T01:28:07.7624100Z   OK https://api.nuget.org/v3-vulnerabilities/2026.12.03.23.44.28/vulnerability.base.json 3ms
+2026-12-05T01:28:07.7632327Z   OK https://api.nuget.org/v3-vulnerabilities/2026.12.03.23.44.28/2026.12.04.11.44.31/vulnerability.update.json 3ms
+2026-12-05T01:28:07.8316114Z 
+2026-12-05T01:28:07.8316577Z NuGet Config files used:
+2026-12-05T01:28:07.8317485Z     C:\Users\runneradmin\AppData\Roaming\NuGet\NuGet.Config
+2026-12-05T01:28:07.8317875Z     C:\Program Files (x86)\NuGet\Config\Microsoft.VisualStudio.FallbackLocation.config
+2026-12-05T01:28:07.8318293Z     C:\Program Files (x86)\NuGet\Config\Microsoft.VisualStudio.Offline.config
+2026-12-05T01:28:07.8318523Z 
+2026-12-05T01:28:07.8318585Z Feeds used:
+2026-12-05T01:28:07.8318760Z     https://api.nuget.org/v3/index.json
+2026-12-05T01:28:07.8319019Z     C:\Program Files (x86)\Microsoft SDKs\NuGetPackages\
+2026-12-05T01:28:07.8324086Z 
+2026-12-05T01:28:07.8324978Z Installed:
+2026-12-05T01:28:07.8383703Z     2 package(s) to packages.config projects
+2026-12-05T01:28:08.0532700Z MSBuild version 17.14.60+43b635718 for .NET Framework
+2026-12-05T01:28:08.0768159Z 
+2026-12-05T01:28:20.7554373Z D:\a\J2534Diag-Independent\J2534Diag-Independent\Controls\SelectedVehicleControl.Designer.cs(14,44): warning CS0169: The field 'SelectedVehicleControl.lblModel' is never used [D:\a\J2534Diag-Independent\J2534Diag-Independent\J2534Diag.csproj]
+2026-12-05T01:28:20.7556608Z D:\a\J2534Diag-Independent\J2534Diag-Independent\Controls\SelectedVehicleControl.Designer.cs(13,44): warning CS0169: The field 'SelectedVehicleControl.lblMake' is never used [D:\a\J2534Diag-Independent\J2534Diag-Independent\J2534Diag.csproj]
+2026-12-05T01:28:20.7722611Z   J2534Diag -> D:\a\J2534Diag-Independent\J2534Diag-Independent\bin\Release\J2534Diag.exe
+2026-12-05T01:28:20.8593697Z MSBuild version 17.14.60+43b635718 for .NET Framework
+2026-12-05T01:28:20.8834399Z 
+2026-12-05T01:28:21.1152830Z   ModuleWorkerChecks -> D:\a\J2534Diag-Independent\J2534Diag-Independent\Tests\modules\bin\Release\ModuleWorkerChecks.exe
+2026-12-05T01:28:21.1754135Z ##[group]Run $ErrorActionPreference = 'Stop'
+2026-12-05T01:28:21.1754473Z [36;1m$ErrorActionPreference = 'Stop'[0m
+2026-12-05T01:28:21.1754745Z [36;1m$dll = (Resolve-Path fixtures/mock-gm-module.dll).Path[0m
+2026-12-05T01:28:21.1755114Z [36;1m# Only new session-controller UI paths; prior worker/native/core checks reused.[0m
+2026-12-05T01:28:21.1755538Z [36;1mforeach ($case in @('sessionnormal','sessionstop','sessionclose')) {[0m
+2026-12-05T01:28:21.1755860Z [36;1m  $directory = Join-Path $pwd "diagnostics/$case"[0m
+2026-12-05T01:28:21.1756149Z [36;1m  New-Item -ItemType Directory -Force $directory | Out-Null[0m
+2026-12-05T01:28:21.1756439Z [36;1m  $arguments = $case+' "'+$dll+'" "'+$directory+'"'[0m
+2026-12-05T01:28:21.1757142Z [36;1m  $p = Start-Process Tests/modules/bin/Release/ModuleWorkerChecks.exe -ArgumentList $arguments -PassThru -RedirectStandardOutput "diagnostics/$case.log" -RedirectStandardError "diagnostics/$case.error.txt"[0m
+2026-12-05T01:28:21.1758002Z [36;1m  if (-not $p.WaitForExit(20000)) { Stop-Process -Id $p.Id -Force; throw "New worker case timeout: $case" }[0m
+2026-12-05T01:28:21.1758395Z [36;1m  Get-Content "diagnostics/$case.log"[0m
+2026-12-05T01:28:21.1758630Z [36;1m  Get-Content "diagnostics/$case.error.txt"[0m
+2026-12-05T01:28:21.1758950Z [36;1m  if ($p.ExitCode -ne 0) { throw "New worker case failed: $case ($($p.ExitCode))" }[0m
+2026-12-05T01:28:21.1759232Z [36;1m}[0m
+2026-12-05T01:28:21.1779391Z [36;1mGet-FileHash bin/Release/J2534Diag.exe -Algorithm SHA256 | Format-List | Out-File diagnostics/product-sha256.txt[0m
+2026-12-05T01:28:21.1826469Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-05T01:28:21.1826900Z env:
+2026-12-05T01:28:21.1827218Z   NUGET: C:\hostedtoolcache\windows\nuget.exe\8.0.0\x64/nuget.exe
+2026-12-05T01:28:21.1827615Z ##[endgroup]
+2026-12-05T01:28:22.6250297Z PASS production defaults static review only; live start blocked
+2026-12-05T01:28:22.6252882Z PASS only three reviewed snapshot targets exposed
+2026-12-05T01:28:22.6254398Z PASS actual static-review control displays identity with no native call
+2026-12-05T01:28:22.6255600Z PASS fresh review and explicit confirmations enable one fixture session
+2026-12-05T01:28:22.6256766Z PASS expired review disables actual Start control
+2026-12-05T01:28:22.6258456Z PASS target change consumes review and clears consent
+2026-12-05T01:28:22.6259530Z PASS controls hold review/target/start while worker active
+2026-12-05T01:28:22.6260524Z PASS actual session shows active status
+2026-12-05T01:28:22.6261806Z PASS actual Start retains plan and outcome files
+2026-12-05T01:28:22.6263369Z PASS completion consumes review and all session consent
+2026-12-05T01:28:22.6264441Z PASS ended status follows worker disposition
+2026-12-05T01:28:22.6265773Z PASS new controls deliver actual pinned-worker raw report
+2026-12-05T01:28:22.6267112Z PASS form closes after worker/controller disposition
+2026-12-05T01:28:22.6268466Z PASS controller outcome persisted before close
+2026-12-05T01:28:22.6270316Z Session UI checks=14; no real provider or vehicle
+2026-12-05T01:28:23.1787649Z PASS production defaults static review only; live start blocked
+2026-12-05T01:28:23.1788105Z PASS only three reviewed snapshot targets exposed
+2026-12-05T01:28:23.1789573Z PASS actual static-review control displays identity with no native call
+2026-12-05T01:28:23.1790864Z PASS fresh review and explicit confirmations enable one fixture session
+2026-12-05T01:28:23.1792265Z PASS controls hold review/target/start while worker active
+2026-12-05T01:28:23.1793410Z PASS actual session shows active status
+2026-12-05T01:28:23.1794529Z PASS actual Start retains plan and outcome files
+2026-12-05T01:28:23.1795748Z PASS completion consumes review and all session consent
+2026-12-05T01:28:23.1797427Z PASS ended status follows worker disposition
+2026-12-05T01:28:23.1799018Z PASS recovery control inspects without clearing marker
+2026-12-05T01:28:23.1802758Z PASS blocked cleanup cannot be rearmed by reviewing again
+2026-12-05T01:28:23.1803270Z PASS form closes after worker/controller disposition
+2026-12-05T01:28:23.1803571Z PASS controller outcome persisted before close
+2026-12-05T01:28:23.1804795Z Session UI checks=13; no real provider or vehicle
+2026-12-05T01:28:23.7137192Z PASS production defaults static review only; live start blocked
+2026-12-05T01:28:23.7138406Z PASS only three reviewed snapshot targets exposed
+2026-12-05T01:28:23.7139063Z PASS actual static-review control displays identity with no native call
+2026-12-05T01:28:23.7139765Z PASS fresh review and explicit confirmations enable one fixture session
+2026-12-05T01:28:23.7140566Z PASS controls hold review/target/start while worker active
+2026-12-05T01:28:23.7141424Z PASS actual session shows active status
+2026-12-05T01:28:23.7142691Z PASS Close waits for controller-owned session cancellation
+2026-12-05T01:28:23.7143300Z PASS form closes after worker/controller disposition
+2026-12-05T01:28:23.7144380Z PASS controller outcome persisted before close
+2026-12-05T01:28:23.7145155Z PASS close preserves blocked cleanup evidence
+2026-12-05T01:28:23.7146364Z Session UI checks=10; no real provider or vehicle
+2026-12-05T01:28:23.8274177Z ##[group]Run actions/upload-artifact@v4
+2026-12-05T01:28:23.8274447Z with:
+2026-12-05T01:28:23.8274627Z   name: gm-module-worker-evidence
+2026-12-05T01:28:23.8274937Z   path: diagnostics/**
+Tests/modules/bin/Release/**
+fixtures/mock-gm-module.dll
+
+2026-12-05T01:28:23.8275243Z   retention-days: 30
+2026-12-05T01:28:23.8275411Z   if-no-files-found: warn
+2026-12-05T01:28:23.8275589Z   compression-level: 6
+2026-12-05T01:28:23.8275757Z   overwrite: false
+2026-12-05T01:28:23.8275920Z   include-hidden-files: false
+2026-12-05T01:28:23.8276091Z env:
+2026-12-05T01:28:23.8276286Z   NUGET: C:\hostedtoolcache\windows\nuget.exe\8.0.0\x64/nuget.exe
+2026-12-05T01:28:23.8276542Z ##[endgroup]
+2026-12-05T01:28:23.9754832Z (node:5460) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-05T01:28:23.9755376Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-05T01:28:23.9921777Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-05T01:28:23.9924956Z The least common ancestor is D:\a\J2534Diag-Independent\J2534Diag-Independent. This will be the root directory of the artifact
+2026-12-05T01:28:23.9926172Z With the provided path, there will be 44 files uploaded
+2026-12-05T01:28:23.9930100Z Artifact name is valid!
+2026-12-05T01:28:23.9931329Z Root directory input is valid!
+2026-12-05T01:28:24.3725940Z Beginning upload of artifact content to blob storage
+2026-12-05T01:28:24.5114622Z (node:5460) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-05T01:28:25.3854229Z Uploaded bytes 2119856
+2026-12-05T01:28:25.4596703Z Finished uploading artifact content to blob storage!
+2026-12-05T01:28:25.4597495Z SHA256 digest of uploaded artifact zip is 502de87c3bbbd8e9a38c68f12c97435413d9616921936c9bf9b1de7cf3b92ca8
+2026-12-05T01:28:25.4599137Z Finalizing artifact upload
+2026-12-05T01:28:25.8262131Z Artifact gm-module-worker-evidence.zip successfully finalized. Artifact ID 15907175681
+2026-12-05T01:28:25.8263280Z Artifact gm-module-worker-evidence has been successfully uploaded! Final size is 2119856 bytes. Artifact ID is 15907175681
+2026-12-05T01:28:25.8271463Z Artifact download URL: https://github.com/bmcleid/J2534Diag-Independent/actions/runs/47461482358/artifacts/15907175681
+2026-12-05T01:28:25.8530792Z Post job cleanup.
+2026-12-05T01:28:25.9828662Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-05T01:28:26.0048528Z git version 2.56.1.windows.1
+2026-12-05T01:28:26.0095245Z Temporarily overriding HOME='D:\a\_temp\ed2f20ea-a870-4ff5-931f-29b5d7504c56' before making global git config changes
+2026-12-05T01:28:26.0096160Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T01:28:26.0104031Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\J2534Diag-Independent\J2534Diag-Independent
+2026-12-05T01:28:26.0350718Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T01:28:26.0600029Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-05T01:28:26.4777621Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T01:28:26.4992900Z http.https://github.com/.extraheader
+2026-12-05T01:28:26.5024166Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-05T01:28:26.5271189Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-05T01:28:26.9462810Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T01:28:26.9709568Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-05T01:28:27.3820058Z Cleaning up orphan processes
+2026-12-05T01:28:27.4048509Z Terminate orphan process: pid (3904) (VBCSCompiler)
+2026-12-05T01:28:27.4152491Z Terminate orphan process: pid (5724) (conhost)
+2026-12-05T01:28:27.4217746Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4, microsoft/setup-msbuild@v2, NuGet/setup-nuget@v2. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

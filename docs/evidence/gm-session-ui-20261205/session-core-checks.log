@@ -1,0 +1,21 @@
+PASS production release stays blocked without registry/device access
+PASS no implicit provider review
+PASS static review binds exact fixture bytes
+PASS missing confirmation 0
+PASS missing confirmation 1
+PASS missing confirmation 2
+PASS missing confirmation 3
+PASS no guessed AWD route
+PASS parking-brake route absent from session UI scope
+PASS plan saved before launch with fresh nonce
+PASS review consumed at session boundary
+PASS duplicate session refused
+PASS outcome retained and review remains consumed
+PASS expired review cannot start
+PASS changed registration blocked before launch
+PASS failed revalidation consumes prior review
+PASS unknown cleanup blocks review and restart
+PASS previous dirty marker blocks new controller
+PASS recovery inspection preserves dirty evidence
+PASS outcome persistence failure blocks another session
+PASS TOTAL 20 NEW controller checks; no DLL loaded or device accessed

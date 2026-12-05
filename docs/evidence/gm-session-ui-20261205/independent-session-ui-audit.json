@@ -1,0 +1,37 @@
+{
+  "source": "430f1a2d79366e7015e37a870e5c28a14f93261e",
+  "run": 47461482358,
+  "job": 145487838951,
+  "counts": {
+    "sessionnormal": 14,
+    "sessionstop": 13,
+    "sessionclose": 10
+  },
+  "sessions": {
+    "sessionnormal": {
+      "nonce": "46ed3a4d2045489ea9ba033fa56b0bf4",
+      "plan_outcome_match": true,
+      "launch_receipt_preserved": true,
+      "dirty_marker": false,
+      "child_exited": true
+    },
+    "sessionstop": {
+      "nonce": "f6016a9af6cb479797e27411bd2e8ceb",
+      "plan_outcome_match": true,
+      "launch_receipt_preserved": true,
+      "dirty_marker": true,
+      "child_exited": true
+    },
+    "sessionclose": {
+      "nonce": "0be2b9e087df46a28085999c625b37cf",
+      "plan_outcome_match": true,
+      "launch_receipt_preserved": true,
+      "dirty_marker": true,
+      "child_exited": true
+    }
+  },
+  "exe_sha256": "3c528f1f3046778ff700479f9d7efb81cbf52c5b6c927e167733fefa7547000b",
+  "screenshot": "Visually inspected: all session controls/cleared consent, ended label, raw report visible; physical release blocked",
+  "zip_crc_sha256": "PASS",
+  "scope": "pinned fake and standin processes only, not installed TOPDON or vendor hang"
+}

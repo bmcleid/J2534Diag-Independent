@@ -1,0 +1,82 @@
+name: Focused GM module native fixture
+on:
+  push:
+    branches: ['feature/gm-readonly-module-expansion-20261203']
+    paths: ['Services/NativeGmModule*.cs','Tests/modules/Native*','Tests/modules/mock-gm-module.cpp','J2534Diag.csproj','.github/workflows/gm-module-native.yml']
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  native:
+    if: "contains(github.event.head_commit.message, '[gm-native]')"
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: microsoft/setup-msbuild@v2
+      - uses: NuGet/setup-nuget@v2
+      - name: Refuse physical providers
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force diagnostics | Out-Null
+          foreach ($view in @([Microsoft.Win32.RegistryView]::Registry64,[Microsoft.Win32.RegistryView]::Registry32)) {
+            foreach ($hive in @([Microsoft.Win32.RegistryHive]::LocalMachine,[Microsoft.Win32.RegistryHive]::CurrentUser)) {
+              $root = [Microsoft.Win32.RegistryKey]::OpenBaseKey($hive,$view)
+              try {
+                foreach ($name in @('SOFTWARE\PassThruSupport.04.04','SOFTWARE\PassThruSupport.05.00')) {
+                  $key = $root.OpenSubKey($name)
+                  if ($key) { try { if ($key.GetSubKeyNames().Count -ne 0) { throw 'Registered provider found' } } finally { $key.Dispose() } }
+                }
+              } finally { $root.Dispose() }
+            }
+          }
+          'RegisteredProviders=0;Physical=False;NewNativeGateOnly=True' | Set-Content diagnostics/preflight.txt
+      - name: Build product and only new native harness
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          nuget restore J2534Diag.sln -NonInteractive
+          if ($LASTEXITCODE -ne 0) { throw 'Restore failed' }
+          $identity = Get-Content Services/BuildIdentity.cs -Raw
+          $identity.Replace('SourceCommit = "workspace"',('SourceCommit = "'+$env:GITHUB_SHA+'"')) | Set-Content Services/BuildIdentity.cs -Encoding UTF8
+          & msbuild.exe J2534Diag.sln /p:Configuration=Release '/p:Platform=Any CPU' /verbosity:minimal 2>&1 | Tee-Object diagnostics/build.log
+          if ($LASTEXITCODE -ne 0) { throw 'Product compile failed' }
+          & msbuild.exe Tests/modules/NativeWindows.csproj /p:Configuration=Release /verbosity:minimal 2>&1 | Tee-Object diagnostics/harness-build.log
+          if ($LASTEXITCODE -ne 0) { throw 'New harness compile failed' }
+      - uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+      - name: Compile new isolated module fake
+        shell: cmd
+        run: cl /nologo /LD /W4 /WX /EHsc /Fe:mock-gm-module.dll Tests\modules\mock-gm-module.cpp
+      - name: Run each new native scenario in an isolated process
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $dll = (Resolve-Path mock-gm-module.dll).Path
+          $hash = (Get-FileHash $dll -Algorithm SHA256).Hash
+          "FakeDLL_SHA256=$hash" | Set-Content diagnostics/fake-identity.txt
+          $cases = @(@('normal','BCM'),@('normal','EBCM'),@('normal','AFL'),@('normal','Parking brake'),@('gate','EBCM'))
+          foreach ($mode in @('openfail','connectfail','filterfail','writefail','partialwrite','readfail','badcount','badprotocol','badextra','badsize','wrongsource','timeoutdata','empty','indication','queuebusy','queueindication','stopfail','disconnectfail','closefail')) { $cases += ,@($mode,'EBCM') }
+          foreach ($case in $cases) {
+            $tag = $case[0]+'-'+$case[1].Replace(' ','-')
+            $arguments = '"'+$dll+'" '+$hash+' '+$case[0]+' "'+$case[1]+'" "'+(Join-Path $pwd diagnostics)+'"'
+            $p = Start-Process Tests/modules/bin/Release/NativeWindows.exe -ArgumentList $arguments -PassThru -RedirectStandardOutput "diagnostics/$tag.log" -RedirectStandardError "diagnostics/$tag.error.txt"
+            if (-not $p.WaitForExit(15000)) { Stop-Process -Id $p.Id -Force; throw "Native fixture case timeout: $tag" }
+            Get-Content "diagnostics/$tag.log"
+            Get-Content "diagnostics/$tag.error.txt"
+            if ($p.ExitCode -ne 0) { throw "Native case failed: $tag ($($p.ExitCode))" }
+          }
+          Get-FileHash bin/Release/J2534Diag.exe -Algorithm SHA256 | Format-List | Out-File diagnostics/product-sha256.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gm-module-native-evidence
+          path: |
+            diagnostics/**
+            mock-gm-module.dll
+            Tests/modules/bin/Release/**
+          retention-days: 30

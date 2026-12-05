@@ -15,10 +15,11 @@ static class SessionUiChecks
     static void Check(bool value,string label){if(!value)throw new Exception(label);checks++;Console.WriteLine("PASS "+label);}
     static void Confirm(GmModuleReviewForm form){foreach(string n in new[]{"_single","_closed","_engineOff","_consent"})Field<CheckBox>(form,n).Checked=true;}
     static async Task Wait(Func<bool> ready){var watch=Stopwatch.StartNew();while(!ready()){if(watch.ElapsedMilliseconds>10000)throw new TimeoutException("UI transition timeout");await Task.Delay(10);}}
-    static int Qualification(string dll,string root)
+    static int Qualification(string dll,string root,bool remaining=false)
     {
         int result=1;Environment.SetEnvironmentVariable("GM_MODULE_NATIVE_LOG",Path.Combine(root,"native.txt"));
         Environment.SetEnvironmentVariable("GM_MODULE_CASE","normal");
+        if(!remaining) {
         using(var defaults=new GmModuleReviewForm()) {
             Check(GmModuleQualification.Enabled && !GmModuleReadSession.PhysicalQualified,"candidate has separate qualification scope, no physical acceptance claim");
             Check(Field<ComboBox>(defaults,"_module").Items.Cast<string>().SequenceEqual(new[]{"EBCM"}) && !Field<Button>(defaults,"_start").Enabled,"standalone candidate exposes only EBCM and starts unarmed");
@@ -38,16 +39,28 @@ static class SessionUiChecks
             };
             Application.Run(form);
         }
+        }
         using(var product=Process.Start(new ProcessStartInfo(typeof(BuildIdentity).Assembly.Location) {UseShellExecute=false})) {
-            if(!product.WaitForInputIdle(10000))throw new Exception("Candidate startup timeout");
-            Check(product.MainWindowTitle.StartsWith("EBCM qualification"),"actual no-argument executable opens standalone qualification UI");
-            product.CloseMainWindow();Check(product.WaitForExit(5000) && product.ExitCode==0,"standalone offline startup/Close needs no provider/device");
+            try {
+                if(!product.WaitForInputIdle(10000))throw new Exception("Candidate startup timeout");
+                var observed=Stopwatch.StartNew();string title="";
+                while(observed.ElapsedMilliseconds<5000) {
+                    product.Refresh();if(product.HasExited)break;title=product.MainWindowTitle;
+                    if(product.MainWindowHandle!=IntPtr.Zero && title.StartsWith("EBCM qualification"))break;
+                    System.Threading.Thread.Sleep(20);
+                }
+                File.WriteAllText(Path.Combine(root,"startup-observation.txt"),"Product="+typeof(BuildIdentity).Assembly.Location+"\r\nTitle="+title+"\r\nElapsedMs="+observed.ElapsedMilliseconds);
+                Check(title.StartsWith("EBCM qualification"),"actual no-argument executable opens standalone qualification UI");
+                product.CloseMainWindow();Check(product.WaitForExit(5000) && product.ExitCode==0,"standalone offline startup/Close needs no provider/device");
+                result=0;
+            } finally {if(!product.HasExited){product.CloseMainWindow();if(!product.WaitForExit(2000)){product.Kill();product.WaitForExit(2000);}}}
         }
         Console.WriteLine("Qualification UI checks="+checks+"; fake only");return result;
     }
     internal static int Run(string mode,string dll,string root)
     {
         int exit=1;Directory.CreateDirectory(root);Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);
+        if(mode=="sessionqualificationremaining")return Qualification(dll,root,true);
         if(mode=="sessionqualification")return Qualification(dll,root);
         if(mode=="sessionunknown") {
             string marker=Path.Combine(root,"provider.lease.dirty");File.WriteAllText(marker,"retain unknown-exit evidence");

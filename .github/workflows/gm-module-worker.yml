@@ -45,26 +45,30 @@ jobs:
           $hash = (Get-FileHash $dll -Algorithm SHA256).Hash
           if ($hash -ne 'EB21A5D4F51ED9777E92D79B731815FAB4B6908F63CD02DF3F341B2D2FC27E9D') { throw 'Original fake DLL mismatch' }
           "ReusedFakeDLL_SHA256=$hash" | Set-Content diagnostics/fake-identity.txt
-      - name: Compile final product and new worker harness only
+      - name: Recover exact compiled candidate and build remaining startup harness only
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          nuget restore J2534Diag.sln -NonInteractive
-          if ($LASTEXITCODE -ne 0) { throw 'Restore failed' }
-          $identity = Get-Content Services/BuildIdentity.cs -Raw
-          $identity.Replace('SourceCommit = "workspace"',('SourceCommit = "'+$env:GITHUB_SHA+'"')) | Set-Content Services/BuildIdentity.cs -Encoding UTF8
-          & msbuild.exe J2534Diag.sln /p:Configuration=Release /p:DefineConstants=GM_EBCM_QUALIFICATION '/p:Platform=Any CPU' /verbosity:minimal 2>&1 | Tee-Object diagnostics/product-build.log
-          if ($LASTEXITCODE -ne 0) { throw 'Product compile failed' }
+          $archive = (Resolve-Path docs/evidence/gm-ebcm-qualification-20261205/windows-first-startup-failure.zip).Path
+          if ((Get-FileHash $archive -Algorithm SHA256).Hash -ne '718516AB2ECE04B42F3DE255588472835A32EBD3717926CE5FA5A2CCFB85A7CF') { throw 'First artifact mismatch' }
+          Expand-Archive $archive first
+          New-Item -ItemType Directory -Force bin/Release | Out-Null
+          foreach ($name in @('J2534Diag.exe','J2534Diag.exe.config','J2534-Sharp.dll','Newtonsoft.Json.dll')) {
+            Copy-Item (Join-Path first/Tests/modules/bin/Release $name) (Join-Path bin/Release $name)
+          }
+          if ((Get-FileHash bin/Release/J2534Diag.exe -Algorithm SHA256).Hash -ne 'D5F969B6D46E9CA249CF2C973A949DF44985FFD0BF3645514625F77770102D0C') { throw 'Candidate bytes changed' }
+          New-Item -ItemType Directory -Force packages/Newtonsoft.Json.13.0.3/lib/net45 | Out-Null
+          Copy-Item bin/Release/Newtonsoft.Json.dll packages/Newtonsoft.Json.13.0.3/lib/net45/
           & msbuild.exe Tests/modules/ModuleWorkerChecks.csproj /p:Configuration=Release /verbosity:minimal 2>&1 | Tee-Object diagnostics/harness-build.log
-          if ($LASTEXITCODE -ne 0) { throw 'New harness compile failed' }
+          if ($LASTEXITCODE -ne 0) { throw 'Remaining startup harness compile failed' }
           Copy-Item bin/Release/* Tests/modules/bin/Release/ -Force
       - name: Exercise new provider, process and actual UI paths only
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
           $dll = (Resolve-Path fixtures/mock-gm-module.dll).Path
-          # Only qualification compile policy, standalone entry and new candidate path; old gates reused.
-          foreach ($case in @('sessionqualification')) {
+          # Six passed candidate assertions reused; only remaining startup/Close and packaging.
+          foreach ($case in @('sessionqualificationremaining')) {
             $directory = Join-Path $pwd "diagnostics/$case"
             New-Item -ItemType Directory -Force $directory | Out-Null
             $arguments = $case+' "'+$dll+'" "'+$directory+'"'

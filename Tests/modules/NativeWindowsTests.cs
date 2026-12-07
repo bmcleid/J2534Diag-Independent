@@ -43,7 +43,7 @@ static class NativeWindowsTests
                 Check(factoryCalls==1 && api!=null,"one fingerprinted fake binding");
                 Check(api.NativeWriteEntries==(mode=="openfail" || mode=="connectfail" || mode=="filterfail" || mode=="queuebusy" || mode=="queueindication"?0:1),"exact native write-entry budget");
                 bool quarantine=mode=="stopfail" || mode=="disconnectfail" || mode=="closefail";
-                bool success=mode=="normal" || mode=="indication" || quarantine;
+                bool success=mode=="normal" || mode=="indication" || mode=="timeoutdata" || quarantine;
                 Check(report.Result.Complete==(success && !quarantine),"complete result only after successful data and cleanup");
                 Check(report.Quarantined==quarantine,"native cleanup quarantine state");
                 string[] stages=File.ReadAllLines(log);
@@ -56,12 +56,12 @@ static class NativeWindowsTests
                 } else {
                     Check(report.CleanupOutcome=="Succeeded" && J2534ConnectionOwnership.CurrentOwner==null,"native cleanup proven and shared lease released");
                     Check(GetModuleHandle(dll)==IntPtr.Zero,"native fake library absent after FreeLibrary");
-                    if(mode=="normal" || mode=="indication") {
+                    if(mode=="normal" || mode=="indication" || mode=="timeoutdata") {
                         Check(report.Events.Any(x=>x.Contains("NativeRX")),"native raw payload evidence retained");
                         if(module=="EBCM")Check(report.Result.Codes.Single().Code=="B3902-00" && report.Result.Codes[0].RawStatus==0xD3,"exact original EBCM raw DTC/status through real PInvoke");
                     }
                     if(mode=="queueindication")Check(api.NativeWriteEntries==0 && report.Events.Count(x=>x=="PreWriteDrain=0")==4,"TX indications never masquerade as empty native queue");
-                    if(mode=="timeoutdata")Check(report.Events.Any(x=>x.Contains("RejectedNativeRX")),"timeout-with-data preserved only as rejected evidence");
+                    if(mode=="timeoutdata")Check(report.Events.Any(x=>x.Contains("status=9 count=2")) && report.Events.Count(x=>x.StartsWith("NativeRX slot="))==2,"partial timeout admitted with complete native metadata");
                     if(mode=="wrongsource")Check(report.ReadOutcome=="WrongResponder","wrong source not decoded as expected module");
                 }
             }

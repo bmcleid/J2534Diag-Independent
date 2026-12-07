@@ -1,0 +1,9 @@
+  Determining projects to restore...
+  Restored /workspace/scratch/d846c0fe6360/repair-build/NativeChecks.csproj (in 130 ms).
+  NativeChecks -> /workspace/scratch/d846c0fe6360/repair-build/bin/Release/net481/NativeWindows.exe
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.73

@@ -363,3 +363,5 @@ MigrationBackup/
 FodyWeavers.xsd
 # Local session-controller check outputs
 Tests/modules/bin-session/
+
+Tests/modules/bin-readbatch/

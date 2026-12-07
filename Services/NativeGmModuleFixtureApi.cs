@@ -104,20 +104,31 @@ namespace J2534Diag
             uint count=(uint)maximum;uint status=_read(channel,buffer,ref count,(uint)timeoutMilliseconds);
             LastReadCount=count;
             Trace("NativeRead status="+status+" count="+count+" timeout="+timeoutMilliseconds);
-            if(count>(uint)maximum)throw new InvalidDataException("Native count exceeds allocated slots.");
-            if(status!=0 && !((status==9 || status==0x10) && count==0)) {
-                for(int i=0;i<count;i++) {
-                    var rejected=buffer[i];
-                    Trace("RejectedNativeRX size="+rejected.DataSize+" raw="+BitConverter.ToString(rejected.Data.Take((int)Math.Min(rejected.DataSize,4128u)).ToArray()).Replace("-",""));
-                }
-                throw new InvalidDataException("Native read status/count unqualified: "+status+"/"+count);
+            return ValidateReadBatch(status,count,maximum,timeoutMilliseconds,buffer,Trace);
+        }
+        // A timeout can end a partially filled blocking read. Count and every
+        // frame still require the same validation as STATUS_NOERROR.
+        internal static IList<GmModuleFrame> ValidateReadBatch(uint status,uint count,int maximum,int timeoutMilliseconds,ModuleNativeMessage[] buffer,Action<string> journal)
+        {
+            if(maximum<1 || maximum>16 || timeoutMilliseconds<0 || timeoutMilliseconds>100 || buffer==null || buffer.Length<maximum || journal==null)
+                throw new InvalidDataException("Native batch bounds invalid.");
+            // Preserve all in-bounds ABI metadata before any status/frame rejection.
+            int retained=(int)Math.Min(count,(uint)maximum);
+            for(int i=0;i<retained;i++) {
+                var m=buffer[i];byte[] raw=m.Data==null?new byte[0]:m.Data.Take((int)Math.Min(m.DataSize,4128u)).ToArray();
+                journal("NativeRX slot="+i+" status="+status+" protocol="+m.ProtocolID+" flags="+m.RxStatus+" tx="+m.TxFlags+" timestamp="+m.Timestamp+
+                    " size="+m.DataSize+" extra="+m.ExtraDataIndex+" raw="+BitConverter.ToString(raw).Replace("-","")+" admission=pending");
             }
+            if(count>(uint)maximum)throw new InvalidDataException("Native count exceeds allocated slots.");
+            bool partialTimeout=status==9 && timeoutMilliseconds>0 && count>0 && count<(uint)maximum;
+            bool empty=(status==9 || status==0x10) && count==0;
+            if(status!=0 && !partialTimeout && !empty)
+                throw new InvalidDataException("Native read status/count unqualified: "+status+"/"+count);
             var frames=new List<GmModuleFrame>();
             for(int i=0;i<count;i++) {
                 var m=buffer[i];
                 if(m.DataSize>4128 || m.Data==null || m.Data.Length<m.DataSize)throw new InvalidDataException("Native data size invalid.");
                 byte[] raw=m.Data.Take((int)m.DataSize).ToArray();
-                Trace("NativeRX protocol="+m.ProtocolID+" flags="+m.RxStatus+" tx="+m.TxFlags+" extra="+m.ExtraDataIndex+" raw="+BitConverter.ToString(raw).Replace("-",""));
                 if(m.ProtocolID!=5 || m.TxFlags!=0 || m.ExtraDataIndex!=0 && m.ExtraDataIndex!=m.DataSize)
                     throw new InvalidDataException("Native receive metadata unqualified.");
                 if(m.RxStatus==1)continue; // TX indication is evidence, never a value.

@@ -1,0 +1,27 @@
+{
+  "run": 47941505062,
+  "job": 147055929513,
+  "source": "a921f993df26ef5fb5fab3dc62f4055da49333dd",
+  "zip_bytes": 2062762,
+  "zip_sha256": "00212c4badfe167cccc1ec6446f98907c220cbfd548d667912247e07a4f22c1e",
+  "zip_crc": "PASS",
+  "case": "timeoutdata-EBCM only",
+  "assertions": 9,
+  "native_trace": [
+    "OPEN",
+    "CONNECT",
+    "FILTER",
+    "READ",
+    "WRITE_ENTER",
+    "READ",
+    "STOP",
+    "DISCONNECT",
+    "CLOSE"
+  ],
+  "metadata_before_acceptance": "PASS",
+  "read_outcome": "SourceFormatComplete",
+  "cleanup_api": "Succeeded",
+  "fake_dll_reused_sha256": "eb21a5d4f51ed9777e92d79b731815fab4b6908f63cd02df3f341b2d2fc27e9d",
+  "development_exe_sha256": "d60d052a95ce46e01a953f558b5692b573e2410f80051aa095d6e66b90eb0bb3",
+  "scope": "compiled fake only; ordinary physical-disabled build, no new qualification package"
+}

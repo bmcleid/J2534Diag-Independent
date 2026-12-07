@@ -26,7 +26,8 @@ if (Test-Path -LiteralPath $zip) { throw 'Choose a new evidence filename; existi
 Compress-Archive -LiteralPath $files.FullName -DestinationPath $zip
 Write-Host ('Evidence saved: '+$zip)
 ''')
-(dest/'READ-ME.txt').write_text('''J2534Diag EBCM qualification candidate — NOT physically accepted. R35 stays unchanged.
+(dest/'READ-ME.txt').write_text('''J2534Diag EBCM qualification READFIX candidate — NOT physically accepted. R35 stays unchanged.
+Corrects partial-timeout batch handling and retains full native metadata. Prior failed attempt remains preserved.
 This standalone build permits ONE EBCM/ABS A9 mask12 snapshot attempt per build. No polling, retry, other module, clear/reset/program/security/routine/actuation/manual-send operation. General PhysicalQualified remains false. Do not use this as an accepted full-system scanner.
 
 Use the owner's established Windows11 / TOPDON RLinkX3 / V1.17 AMD64 configuration. Park safely, transmission PARK, ignition RUN, engine OFF. No parking-brake operation requested. Exactly one intended RLink; all other diagnostic apps closed (including OneApp/GDT/Vgate sessions). Do not start without owner-present scoped authorization.

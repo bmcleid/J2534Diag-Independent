@@ -15,10 +15,10 @@ static class SessionUiChecks
     static void Check(bool value,string label){if(!value)throw new Exception(label);checks++;Console.WriteLine("PASS "+label);}
     static void Confirm(GmModuleReviewForm form){foreach(string n in new[]{"_single","_closed","_engineOff","_consent"})Field<CheckBox>(form,n).Checked=true;}
     static async Task Wait(Func<bool> ready){var watch=Stopwatch.StartNew();while(!ready()){if(watch.ElapsedMilliseconds>10000)throw new TimeoutException("UI transition timeout");await Task.Delay(10);}}
-    static int Qualification(string dll,string root,bool remaining=false)
+    static int Qualification(string dll,string root,bool remaining=false,bool injectFailure=false)
     {
         int result=1;Environment.SetEnvironmentVariable("GM_MODULE_NATIVE_LOG",Path.Combine(root,"native.txt"));
-        Environment.SetEnvironmentVariable("GM_MODULE_CASE","normal");
+        Environment.SetEnvironmentVariable("GM_MODULE_CASE","timeoutdata");
         if(!remaining) {
         using(var defaults=new GmModuleReviewForm()) {
             Check(GmModuleQualification.Enabled && !GmModuleReadSession.PhysicalQualified,"candidate has separate qualification scope, no physical acceptance claim");
@@ -28,9 +28,18 @@ static class SessionUiChecks
         using(var form=new GmModuleReviewForm(controller,()=>new GmModuleWorkerSupervisor(typeof(BuildIdentity).Assembly.Location,"--gm-module-worker",root,5000,200))) {
             form.Shown+=async (sender,e)=> {
                 try {
+                    if(injectFailure){File.WriteAllText(Path.Combine(root,"negative-ui-phase-injected.txt"),"expected qualification harness guard probe");throw new InvalidOperationException("EXPECTED injected UI phase failure");}
                     Field<Button>(form,"_review").PerformClick();Check(!File.Exists(Path.Combine(root,"native.txt")),"candidate static review invokes no native export");
                     Confirm(form);Field<Button>(form,"_start").PerformClick();await Wait(()=>form.WorkerActive);await Wait(()=>!form.WorkerActive);
                     var plan=controller.PlanPath;Check(File.Exists(plan+".outcome.json") && Field<TextBox>(form,"_detail").Text.Contains("0000054381B90200D3"),"qualification-compiled product worker returns saved exact EBCM evidence");
+                    var stored=Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(plan+".outcome.json"));
+                    var reply=stored["Reply"];
+                    Check((string)stored["Outcome"]=="SourceFormatComplete" && (bool)stored["ChildExited"] && !(bool)stored["Quarantined"] && (string)reply["Cleanup"]=="Succeeded","partial-timeout result correlates with clean worker disposition");
+                    Check(reply["RawFrames"].Select(x=>(string)x).SequenceEqual(new[]{"0000054381B90200D3","0000054381000000F3"}),"packaged path retains both original-format response payloads");
+                    Check(reply["Trace"].Any(x=>((string)x).Contains("NativeRead status=9 count=2 timeout=100")) && reply["Trace"].Count(x=>((string)x).StartsWith("NativeRX slot="))==2,"packaged partial-timeout path retains all slot metadata");
+                    Check(!File.Exists(Path.Combine(root,"provider.lease.dirty")),"validated fake completion clears only its own cleanup marker");
+                    form.ExportReviewTo(Path.Combine(root,"qualification-review.txt"));
+                    Check(File.ReadAllText(Path.Combine(root,"qualification-review.txt")).Contains("NativeRX slot=1 status=9 protocol=5 flags=0 tx=0"),"export preserves partial-batch metadata");
                     Check(File.ReadAllLines(Path.Combine(root,"native.txt")).Count(x=>x=="WRITE_ENTER")==1,"qualified candidate enters exactly one native fake write");
                     Check(!Field<Button>(form,"_start").Enabled && !Field<CheckBox>(form,"_consent").Checked,"qualification consumes UI review and consent");
                     using(var bmp=new Bitmap(form.Width,form.Height)){form.DrawToBitmap(bmp,new Rectangle(Point.Empty,bmp.Size));bmp.Save(Path.Combine(root,"qualification-ui.png"));}
@@ -39,6 +48,7 @@ static class SessionUiChecks
             };
             Application.Run(form);
         }
+        if(result!=0)return result; // A later startup success must never mask an earlier UI failure.
         }
         using(var product=Process.Start(new ProcessStartInfo(typeof(BuildIdentity).Assembly.Location) {UseShellExecute=false})) {
             try {
@@ -60,6 +70,7 @@ static class SessionUiChecks
     internal static int Run(string mode,string dll,string root)
     {
         int exit=1;Directory.CreateDirectory(root);Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);
+        if(mode=="sessionqualificationnegative")return Qualification(dll,root,false,true);
         if(mode=="sessionqualificationremaining")return Qualification(dll,root,true);
         if(mode=="sessionqualification")return Qualification(dll,root);
         if(mode=="sessionunknown") {

@@ -1,0 +1,9 @@
+# Corrected EBCM qualification candidate — December7,2026
+
+Owner Part5/PR33,feature/gm-readonly-module-expansion-20261203. Prepare exact standalone qualification package using verified partial-timeout repair a921f99/ff5263f. No new physical authorization inferred from now what. Original owner attempt remains FAILED/consumed, with full audit at R36_EBCM_PHYSICAL_FAILURE_AND_READ_REPAIR_2026-12-07.md. R35/master unchanged; no merge.
+
+Runtime differs from verified repair baseline only in compile-profile release label R36-EBCM-qualification-readfix. Native/session/worker/controller/request/consent/retry/cleanup code stays byte-identical to5506bb5. Compile-gated EBCM-only/one-attempt-per-build qualification remains separate from PhysicalQualified=false. No target expansion,parking-brake operation or decoder change.
+
+Local assembled qualification product and actual UI harness crosscompilePASS,2existing product designer warnings/0harness warnings. Prior21batch/9native checks reused without rerun. One coherent changed artifact gets its first focused Windows assembly/package job: actual controls→product worker→same exact pinned fake timeoutdata→9/count2→strict metadata→rawreport/export→cleanup; actual standalone startup/Close; exact runtime packaging/PowerShell syntax. A negative test deliberately fails the asynchronous UI phase and requires nonzeroexit/no later startup/nativework. Source review added an early result guard so a later startup success cannot mask a failed asynchronous phase; no prior false pass is claimed.
+
+Pending Windows inspection and exact artifact preservation. No owner device/provider/vehicle operation,secondscan,acceptedreplacement or automatic retry. Deliver static-review-first candidate after verification; a future actual attempt needs explicit owner readiness and narrow authorization.

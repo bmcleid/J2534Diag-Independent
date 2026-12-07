@@ -45,30 +45,26 @@ jobs:
           $hash = (Get-FileHash $dll -Algorithm SHA256).Hash
           if ($hash -ne 'EB21A5D4F51ED9777E92D79B731815FAB4B6908F63CD02DF3F341B2D2FC27E9D') { throw 'Original fake DLL mismatch' }
           "ReusedFakeDLL_SHA256=$hash" | Set-Content diagnostics/fake-identity.txt
-      - name: Recover exact compiled candidate and build remaining startup harness only
+      - name: Compile corrected qualification product and focused worker UI harness
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $archive = (Resolve-Path docs/evidence/gm-ebcm-qualification-20261205/windows-first-startup-failure.zip).Path
-          if ((Get-FileHash $archive -Algorithm SHA256).Hash -ne '718516AB2ECE04B42F3DE255588472835A32EBD3717926CE5FA5A2CCFB85A7CF') { throw 'First artifact mismatch' }
-          Expand-Archive $archive first
-          New-Item -ItemType Directory -Force bin/Release | Out-Null
-          foreach ($name in @('J2534Diag.exe','J2534Diag.exe.config','J2534-Sharp.dll','Newtonsoft.Json.dll')) {
-            Copy-Item (Join-Path first/Tests/modules/bin/Release $name) (Join-Path bin/Release $name)
-          }
-          if ((Get-FileHash bin/Release/J2534Diag.exe -Algorithm SHA256).Hash -ne 'D5F969B6D46E9CA249CF2C973A949DF44985FFD0BF3645514625F77770102D0C') { throw 'Candidate bytes changed' }
-          New-Item -ItemType Directory -Force packages/Newtonsoft.Json.13.0.3/lib/net45 | Out-Null
-          Copy-Item bin/Release/Newtonsoft.Json.dll packages/Newtonsoft.Json.13.0.3/lib/net45/
+          nuget restore J2534Diag.sln -NonInteractive
+          if ($LASTEXITCODE -ne 0) { throw 'Restore failed' }
+          $identity=Get-Content Services/BuildIdentity.cs -Raw
+          $identity.Replace('SourceCommit = "workspace"',('SourceCommit = "'+$env:GITHUB_SHA+'"')) | Set-Content Services/BuildIdentity.cs -Encoding UTF8
+          & msbuild.exe J2534Diag.sln /p:Configuration=Release /p:DefineConstants=GM_EBCM_QUALIFICATION '/p:Platform=Any CPU' /verbosity:minimal 2>&1 | Tee-Object diagnostics/product-build.log
+          if ($LASTEXITCODE -ne 0) { throw 'Corrected product compile failed' }
           & msbuild.exe Tests/modules/ModuleWorkerChecks.csproj /p:Configuration=Release /verbosity:minimal 2>&1 | Tee-Object diagnostics/harness-build.log
-          if ($LASTEXITCODE -ne 0) { throw 'Remaining startup harness compile failed' }
+          if ($LASTEXITCODE -ne 0) { throw 'Focused UI harness compile failed' }
           Copy-Item bin/Release/* Tests/modules/bin/Release/ -Force
       - name: Exercise new provider, process and actual UI paths only
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
           $dll = (Resolve-Path fixtures/mock-gm-module.dll).Path
-          # Six passed candidate assertions reused; only remaining startup/Close and packaging.
-          foreach ($case in @('sessionqualificationremaining')) {
+          # First assembled readfix candidate path only; prior core/native/UI gates reused.
+          foreach ($case in @('sessionqualification')) {
             $directory = Join-Path $pwd "diagnostics/$case"
             New-Item -ItemType Directory -Force $directory | Out-Null
             $arguments = $case+' "'+$dll+'" "'+$directory+'"'
@@ -78,21 +74,30 @@ jobs:
             Get-Content "diagnostics/$case.error.txt"
             if ($p.ExitCode -ne 0) { throw "New worker case failed: $case ($($p.ExitCode))" }
           }
+          # Negative harness probe: intentionally fail the asynchronous UI phase.
+          # It must exit nonzero before startup, with no native/session operation.
+          $negative=Join-Path $pwd 'diagnostics/negative-ui-guard'
+          New-Item -ItemType Directory -Force $negative | Out-Null
+          $arguments='sessionqualificationnegative "'+$dll+'" "'+$negative+'"'
+          $p=Start-Process Tests/modules/bin/Release/ModuleWorkerChecks.exe -ArgumentList $arguments -PassThru -RedirectStandardOutput diagnostics/negative-ui-guard.log -RedirectStandardError diagnostics/negative-ui-guard.error.txt
+          if (-not $p.WaitForExit(10000)) { Stop-Process -Id $p.Id -Force; throw 'Negative harness guard timeout' }
+          if ($p.ExitCode -eq 0 -or -not (Test-Path (Join-Path $negative 'negative-ui-phase-injected.txt')) -or (Test-Path (Join-Path $negative 'startup-observation.txt')) -or (Test-Path (Join-Path $negative 'native.txt'))) { throw 'Async UI failure was masked or performed native/startup work' }
+          'PASS expected negative UI phase: exit nonzero, no later startup/native work' | Set-Content diagnostics/negative-ui-guard-check.txt
           Get-FileHash bin/Release/J2534Diag.exe -Algorithm SHA256 | Format-List | Out-File diagnostics/product-sha256.txt
       - name: Package exact qualification outputs without rebuilding
         shell: pwsh
         run: |
-          python tools/package_gm_qualification.py bin/Release qualification/J2534Diag-EBCM-Qualification
+          python tools/package_gm_qualification.py bin/Release qualification/J2534Diag-EBCM-Qualification-ReadFix
           if ($LASTEXITCODE -ne 0) { throw 'Qualification packaging failed' }
-          foreach ($script in Get-ChildItem qualification/J2534Diag-EBCM-Qualification/*.ps1) {
+          foreach ($script in Get-ChildItem qualification/J2534Diag-EBCM-Qualification-ReadFix/*.ps1) {
             $tokens=$null; $errors=$null
             [System.Management.Automation.Language.Parser]::ParseFile($script.FullName,[ref]$tokens,[ref]$errors) | Out-Null
             if ($errors.Count -ne 0) { throw ('Launcher/collector parse failed: '+$script.Name) }
           }
-          $manifest=Get-Content qualification/J2534Diag-EBCM-Qualification/SHA256.json -Raw | ConvertFrom-Json
+          $manifest=Get-Content qualification/J2534Diag-EBCM-Qualification-ReadFix/SHA256.json -Raw | ConvertFrom-Json
           foreach ($entry in $manifest.PSObject.Properties) {
             $original=Get-FileHash (Join-Path bin/Release $entry.Name) -Algorithm SHA256
-            $copy=Get-FileHash (Join-Path qualification/J2534Diag-EBCM-Qualification $entry.Name) -Algorithm SHA256
+            $copy=Get-FileHash (Join-Path qualification/J2534Diag-EBCM-Qualification-ReadFix $entry.Name) -Algorithm SHA256
             if ($original.Hash -ne $copy.Hash -or $copy.Hash.ToLowerInvariant() -ne $entry.Value) { throw 'Packaged runtime differs' }
           }
           'PASS exact package runtime and launcher/collector syntax' | Set-Content diagnostics/package-check.txt

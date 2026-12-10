@@ -1,3 +1,13 @@
+## December 10, 2026 — collected EBCM evidence offline recovery COMPLETE
+
+Part5/PR33 adds tools/recover_ebcm_evidence.py: bounded offline corrected0286 EBCM collector ZIP → existing SavedEvidence .module.txt. Explicit archive SHA/nonce, reviewed source/provider/consent/receipt chronology, child-parent-stage equality, exact one TX/native RX metadata/terminal/cleanup/exit guards; fail closed on failed session, inconsistency, dirty/truncation and ambiguous/oversized/non-flat ZIP. No extraction, driver, transport, reset or DTC decoder. Output is recorded historical evidence, not authentication or new physical acceptance.
+
+Original private ZIP libfile_13d81edce09c81919960fa51ff8007be/SHA2564add133c76a46553c67f7d84621e294d9f85d3579396e5015ce77cd902560363 unchanged. Derived owner-session-derived.module.txt SHA25690efcc6f26ecd0d87c6334cf479670d0ea3cabbb868210a2596b99999700363b. FIRST/ONLY19newPython cases PASS (17refusals including oldfailed session and consistently forgedmetadata/extraTX/terminal; exact output; exclusiveoutput/sourcepreservation). FIRST/ONLY new C# integration PASS,0warnings/errors: unchanged actual product reader/parser confirms historical B3902-00/rawD3/terminal/provenance/limits. Official10.0.404SDK archive SHA512 verified after pruning. Actual Windows GUI reopen is not claimed; no Windows build/Actions/old-suite rerun/newscan or acceptedbinary change.
+
+Report docs/EBCM_OFFLINE_EVIDENCE_RECOVERY_2026-12-10.md; derived output/log in docs/evidence/ebcm-offline-recovery-20261210/. Current Vgate main handoff read: standard-level broadcast meanings now exist for0F9/1F5/4C9, actualSRXphysicalvalues/4C9lengthconformance unresolved;19D unresolved. No diagnosticrequest/decoder promotion. GM PI0703B confirms applicable CCM diagnostic target but provides no wire address/read dictionary. AWD stays unresolved. GDT savedreader findings reused as design context without duplicate native transport or transferred acceptance.
+
+R35 and preserved READFIX unchanged; PR33 Draft/unmerged. No owner scan or parking-brake procedure needed. Full-system coverage remains unfinished; next module requires admissible applicable requests/definitions plus separately scoped qualification.
+
 # Part 4 — Analyze J2534Diag: current continuation handoff
 
 Updated December 3, 2026 Eastern. This checkpoint governs continuation; older entries below are cumulative history, including superseded partial findings.

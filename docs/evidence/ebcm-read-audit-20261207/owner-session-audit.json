@@ -1,0 +1,58 @@
+{
+  "library_file_id": "libfile_d3dbc6d8ef188191a34091c4258500eb",
+  "zip_bytes": 3373,
+  "zip_sha256": "debdc879b23b3aea3de580686237df68de5162975676115c55fec6ef492fc430",
+  "zip_crc": "PASS",
+  "members": {
+    "EBCM-qualification-d5de1fa1afb1572aef4128a041cf6a5e1372a35d.attempt-used": {
+      "bytes": 28,
+      "sha256": "53a2912541b454fab66eb85e1acc2a9ab33f0292e9642d3dc2fc4e272f298389"
+    },
+    "ffdd3939100842ce90c7198fc7e1cc94.launch-used": {
+      "bytes": 28,
+      "sha256": "8b04fe4d1821bed1b90a23d00c5b1b4234a183b31e82c311d290f4b8f806adf3"
+    },
+    "ffdd3939100842ce90c7198fc7e1cc94.plan.json": {
+      "bytes": 720,
+      "sha256": "c18d612faa20bb6dff8e727bc36c5861e0da6b6029551ec2e3097c68a6e174de"
+    },
+    "ffdd3939100842ce90c7198fc7e1cc94.plan.json.outcome.json": {
+      "bytes": 3195,
+      "sha256": "7f300b0ce7a7670a9521efe299093273f700d7127e724e255a6dc3353be9a621"
+    },
+    "ffdd3939100842ce90c7198fc7e1cc94.worker-output.txt": {
+      "bytes": 1022,
+      "sha256": "a324b03e04a0beba8c216444f5ec9b9a4fd996773bb82cada479530f2a9f8a9d"
+    },
+    "ffdd3939100842ce90c7198fc7e1cc94.worker-output.txt.stages.txt": {
+      "bytes": 1507,
+      "sha256": "c34761a8a8a696440a9338ff403d5feafa11b1dc677003b36bf10c1c06a8a275"
+    }
+  },
+  "nonce": "ffdd3939100842ce90c7198fc7e1cc94",
+  "runtime_source": "d5de1fa1afb1572aef4128a041cf6a5e1372a35d",
+  "worker_pid": 13348,
+  "plan_child_parent_stage_correlation": "PASS",
+  "origin": "Registered",
+  "module_route_label": "EBCM",
+  "native_write_status": 0,
+  "native_write_count": 1,
+  "request": "0000024303A9811200000000",
+  "read_status": 9,
+  "read_count": 2,
+  "read_timeout_ms": 100,
+  "retained_raw_payloads": [
+    "0000054381B90200D3",
+    "0000054381000000F3"
+  ],
+  "frame_metadata": "NOT RECORDED on rejected branch: ProtocolID/RxStatus/TxFlags/Timestamp/ExtraDataIndex",
+  "application_outcome": "TransportError",
+  "cleanup_api_outcome": "Succeeded",
+  "child_exited": true,
+  "quarantined": false,
+  "actual_physical_release": "UNVERIFIED",
+  "qualification": "FAILED; no retroactive promotion",
+  "one_attempt_receipt": "present; consumed",
+  "raw_semantics": "Matches existing source EBCM B3902-00/rawD3 plus terminal; raw status semantics unverified",
+  "source_archive": "Original remains private at existing Library identity; no username/session-path publication"
+}

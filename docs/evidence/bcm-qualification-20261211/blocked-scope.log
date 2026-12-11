@@ -1,0 +1,12 @@
+PASS ordinary physical release remains false
+PASS qualification enabled only in explicit profile
+PASS registered envelope denied: BCM
+PASS registered envelope denied: EBCM
+PASS registered envelope denied: AFL
+PASS registered envelope denied: Parking brake
+PASS registered envelope denied: AWD
+PASS new controller cannot start without review
+PASS other target denied before provider capture
+PASS profile checks never capture provider or load DLL
+PASS default build cannot consume qualification attempt
+PASS TOTAL 11 changed-profile checks; no provider/device operation

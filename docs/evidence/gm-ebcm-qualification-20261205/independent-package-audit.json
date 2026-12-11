@@ -1,0 +1,18 @@
+{
+  "runtime_source": "d5de1fa1afb1572aef4128a041cf6a5e1372a35d",
+  "recovery_source": "f08222ae91e11c4b30203613e01349d65da666f0",
+  "run": 47463946230,
+  "job": 145495960413,
+  "candidate_sha256": "4d0914e1ac495bd341796f118d0cca45720fbfb18f4cf37e1dd4079179d6d190",
+  "candidate_bytes": 1769704,
+  "manifest": {
+    "J2534Diag.exe": "d5f969b6d46e9ca249cf2c973a949df44985ffd0bf3645514625f77770102d0c",
+    "J2534Diag.exe.config": "a16bbbe33bcfcb4bf77c1f9c13454cd6789cc9f0344ef00d522ab2f144a89161",
+    "J2534-Sharp.dll": "b0444c96714c56cc2262aafd611dbfe6b1b532b2ab06e6141b7e2d27a7f354e3",
+    "Newtonsoft.Json.dll": "e1e27af7b07eeedf5ce71a9255f0422816a6fc5849a483c6714e1b472044fa9d"
+  },
+  "original_recovery_artifact_sha256": "55d04b80645a23fca4a12e0031224338d56be66f65e6a8e010d8ddbbe95e034e",
+  "derived_selected_evidence_sha256": "9a5b47153d48a8d025f2fbbff2d1ea9cbd54e7069312143095349ba181f03d8b",
+  "zip_crc_manifest_runtime_comparison": "PASS",
+  "recovery_evidence_note": "Derived archive stores exact selected member bytes; not the original full outer ZIP"
+}

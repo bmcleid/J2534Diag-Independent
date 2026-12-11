@@ -1,0 +1,3 @@
+Initial HARNESS reference list included System.EnterpriseServices.Thunk.dll (CS0009) and Wrapper.dll (CS1509), which lack managed metadata.
+Corrected to mscorlib/System/System.Core/System.Drawing/System.Windows.Forms. Roslyn compile of ModuleUiTests.cs against CrossCheck.exe and net481 references: EXIT0.
+No GUI runtime or provider operation.

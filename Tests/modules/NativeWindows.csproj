@@ -1,0 +1,5 @@
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<PropertyGroup><OutputType>Exe</OutputType><TargetFrameworkVersion>v4.8.1</TargetFrameworkVersion><AssemblyName>NativeWindows</AssemblyName><OutputPath>bin\Release\</OutputPath><LangVersion>7.3</LangVersion><Prefer32Bit>false</Prefer32Bit></PropertyGroup>
+<ItemGroup><Reference Include="System"/><Reference Include="System.Core"/><Reference Include="J2534Diag"><HintPath>..\..\bin\Release\J2534Diag.exe</HintPath></Reference><Compile Include="NativeWindowsTests.cs"/></ItemGroup>
+<Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets"/>
+</Project>

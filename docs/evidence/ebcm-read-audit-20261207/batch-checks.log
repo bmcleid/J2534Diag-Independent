@@ -1,0 +1,22 @@
+PASS partial timeout retains exact original-format payloads with synthetic valid metadata
+PASS journal precedes acceptance and identifies timeout metadata
+PASS successful batch still passes refactored validator
+PASS empty timeout/buffer-empty remain nonvalues
+PASS overflow with data rejected; metadata preserved
+PASS buffer-empty with nonzero count rejected; metadata preserved
+PASS other error with data rejected; metadata preserved
+PASS zero-timeout partial status rejected; metadata preserved
+PASS full count with timeout rejected; metadata preserved
+PASS over-capacity count rejected without out-of-bounds access; metadata preserved
+PASS wrong protocol rejected; metadata preserved
+PASS non-complete RX flags rejected; metadata preserved
+PASS TX flags rejected; metadata preserved
+PASS bad extra-data offset rejected; metadata preserved
+PASS oversize payload rejected with bounded raw journal; metadata preserved
+PASS null data rejected safely; metadata preserved
+PASS short ABI buffer rejected; metadata preserved
+PASS invalid second frame rejects entire batch; metadata preserved
+PASS timeout TX indication never becomes a value
+PASS timeout batch does not bypass responder parser
+PASS journal failure cannot publish frames
+PASS TOTAL 21 focused read-batch checks; no native/provider/vehicle access

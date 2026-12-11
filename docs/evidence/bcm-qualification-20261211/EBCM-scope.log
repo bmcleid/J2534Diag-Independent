@@ -1,0 +1,14 @@
+PASS ordinary physical release remains false
+PASS qualification enabled only in explicit profile
+PASS registered envelope denied: BCM
+PASS only selected registered envelope admitted: EBCM
+PASS registered envelope denied: AFL
+PASS registered envelope denied: Parking brake
+PASS registered envelope denied: AWD
+PASS new controller cannot start without review
+PASS other target denied before provider capture
+PASS profile checks never capture provider or load DLL
+PASS module-specific receipt scope
+PASS second attempt refused; original receipt preserved
+PASS module-specific runtime label
+PASS TOTAL 13 changed-profile checks; no provider/device operation

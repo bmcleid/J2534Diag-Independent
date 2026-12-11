@@ -1,3 +1,13 @@
+## December 8, 2026 — J2534Diag bounded EBCM acceptance preservation CLOSED
+
+Owner said “lets do it” after corrected-session audit. Unmodified tools/preserve_build.py executed on the exact tested J2534Diag-EBCM-Qualification-ReadFix.zip with --product j2534diag --version R36-EBCM-qualification-readfix --expected-sha256 9950daf84ee547a931572f40377b9cd27fb52ba947f7808f941720d29f4d966f --keep20. Hash/copy/checksum/local preserve commit a4faf9a passed. Published through authenticated Git Data API with guarded non-force feature-branch update: remote preserve commit e1fd5c7a91873b448442251f53d8ab088f3953a6, identical entire tree 1dc58ffa61d6f34ef41782ab36454e4038f4db52. API commit metadata differs from local; no CLI push attempted or claimed. Remote Git fetch/readback verifies 1769977-byte ZIP SHA256 above, embedded EXE 9ab49982be87c290dc4128f63bb04752ac54dfcbeded4fcfa6c0cbd8bf848e13, CRC, checksum blob and full tree identity.
+
+Exact accepted bounded qualification package now under preserved-builds/j2534diag/vR36-EBCM-qualification-readfix/. All six previous preserved versions R30–R35 retained, no rotation/deletion. This closes preservation plus the observed one-request EBCM source-format/API-process-cleanup acceptance only. Original failed d5de attempt remains failed; source0286 corrected original ZIP audit remains governing. No new vehicle operation, retry, rebuild, suite rerun, Actions run, runtime change or merge. Master/R35 unchanged; PR33 remains Draft/unmerged, preserve branch must not be deleted before preservation reaches master. No mirror refresh on another machine claimed.
+
+Full-system GM coverage remains incomplete: EBCM D3 status semantics, identification/interpreted live data, other-module qualification and AWD route/definitions still unresolved. Laptop shutdown cause and physical device release remain unverified. Next work is bounded offline coverage/evidence review, reusing Vgate-owned definitions and GDT saved-evidence findings without duplicate transport/inquiry or inherited physical acceptance. No additional owner scan needed for closeout.
+
+[Preservation commit](https://github.com/bmcleid/J2534Diag-Independent/commit/e1fd5c7a91873b448442251f53d8ab088f3953a6).
+
 # Accepted build preservation — J2534Diag
 
 Owner rule, 2026-11-28. The standing gate text lives in `AGENTS.md`

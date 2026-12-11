@@ -1,0 +1,11 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+/workspace/scratch/d846c0fe6360/j2534diag/Services/GmModuleWorker.cs(16,8): error CS1029: #error: 'Qualification builds must select exactly one module.' [/workspace/scratch/d846c0fe6360/j2534diag/Tests/modules/QualificationScope.csproj]
+
+Build FAILED.
+
+/workspace/scratch/d846c0fe6360/j2534diag/Services/GmModuleWorker.cs(16,8): error CS1029: #error: 'Qualification builds must select exactly one module.' [/workspace/scratch/d846c0fe6360/j2534diag/Tests/modules/QualificationScope.csproj]
+    0 Warning(s)
+    1 Error(s)
+
+Time Elapsed 00:00:01.37

@@ -1,0 +1,7 @@
+J2534Diag.GmModuleEvidence/1
+Origin=SavedEvidence
+VIN=3GYFNEE31CS519173
+Source=CarScanner-20261026-module-route-excerpt.txt
+SourceSHA256=0b12c6864ed7fe752bb1c949c362175c72ce52ab791a57474c6b9535c5fe2e86
+Module=AFL
+RX=000005498100000093FF0000;00000000

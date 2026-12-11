@@ -17,6 +17,7 @@ namespace J2534Diag
         private CanListenerForm canListenerForm;
         private MisfireForm misfireForm;
         private SavedSessionReviewForm _savedSessionReview;
+        private GmModuleReviewForm _moduleReview;
         private Action _disconnectForClose;
         private Action<Exception> _reportCloseFailure;
 
@@ -42,6 +43,9 @@ namespace J2534Diag
                 FormBorderStyle = FormBorderStyle.None };
             savedTab.Controls.Add(_savedSessionReview);
             _savedSessionReview.Show();
+            var moduleTab=new TabPage("GM module evidence") {Name="tabGmModuleEvidence"};
+            _moduleReview=new GmModuleReviewForm {TopLevel=false,Dock=DockStyle.Fill,FormBorderStyle=FormBorderStyle.None};
+            moduleTab.Controls.Add(_moduleReview);tabControl1.TabPages.Add(moduleTab);_moduleReview.Show();
         }
 
         public void UpdateSelectedVehicle(bool connected, string vin)
@@ -160,6 +164,9 @@ namespace J2534Diag
 
         protected override void OnFormClosing(FormClosingEventArgs e)
         {
+            if(_moduleReview!=null && _moduleReview.WorkerActive) {
+                e.Cancel=true;_moduleReview.StopForHostClose(()=>{if(!IsDisposed)Close();});return;
+            }
             // Stop in-process readers before disposing the shared J2534 channel.
             // A blocked driver read retains ownership; keep the application open
             // rather than unloading the driver beneath an active worker.

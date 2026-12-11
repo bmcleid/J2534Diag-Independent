@@ -1,3 +1,22 @@
+## December 11, 2026 — R37 BCM-only candidate OFFLINE QUALIFIED and preserved
+
+Part5/PR33 runtime/source2b059ee28d2d494bc2b9c91082ae0fd32c8eec44. Mutually exclusive GM_BCM_QUALIFICATION selects BCM only in parent/child/UI; default physical release remains false and combined EBCM+BCM symbols fail compilation. Source-observed241/541/A9mask12 unchanged, one request0000024103A9811200000000, own source-versioned durable attempt receipt, existing provider/consent/worker/transport/cleanup reused. No new native transport/decoder or guessed identifier. R35 and accepted EBCM package bytes unchanged.
+
+Local first/only changed-profile matrix BCM15/EBCM13/default11 PASS (39 checks), plus intentional combined-symbol compiler rejection (expected). Product-source net481 crosscompile PASS,2existingdesignerwarnings; UIharness crosscompile PASS,0warnings/errors. Synthetic packaging/manifest/CRC/module-specific instructions and syntax PASS. No old accepted/parser/native/worker/UI suite repeats. Official10.0.404SDK SHA512 verified after pruning; no uninterrupted workspace claim.
+
+ONE first Windows candidate gate48845176304/job150195490680 SUCCESS:14actual BCMcontrols→same pinned compiled fake→product worker→status9/count2/two12-byte replies→rawreport/export/cleanup/consent consumption, exactoneTX, standalone BCM startup/normalClose. Samefakeeb21a5d4...c27e9d reused,noCbuild. RegisteredProviders0; no installed provider or vehicle operation. Prior negative-harness guard reused,notrerun. Companion baseline48845176340 and offline48845176415 SKIPPED. No unexpected Windows failure.
+
+Original artifact16556615084,5667880bytes,SHA256f50863885922005fcec8bef5336105ddcebbf272c02d5707c84177edfcdf2d2f downloaded/digest/CRC checked. Independent runtime hashes/member-byte equality,plan/child/parent/stage/source/nonce correlation,raw000005418147652919000000 +0000054181000000FF000000,nativewireorder/fullmetadata/exactrequest/cleanup/14UI/export/startup checked. Initial independent auditor stopped at README UTF8 assumption (HARNESS); Windows file usescp1252. Remaining-only decoding/package/evidence checks passed on same original artifact; no rebuild/rerun and no product defect inferred. Failure retained. Actual UI screenshot visually reviewed.
+
+Exactcandidate J2534Diag-BCM-Qualification.zip,1770023bytes,SHA2567fbac9b7d164988ccc9464ae4309e50877cf613bf7466e789e464296307aff4d; EXESHA256434b1ee2a0eaab0e1bce5be0a24f0cfee1ec20d847bafd91ab5f81dd211dd687. Title BCM qualification — R37-BCM-qualification /2b059ee28d2d. Preserve literal candidate/checksum under qualification-builds/bcm-2b059ee2 plus independent audit/joblog/screenshot/original-selected-member hashes and DERIVED selected-windows-evidence.zip (not original fullouter archive). No accepted-build replacement or master merge.
+
+This prepares a reviewable one-attempt BCM qualification candidate, not physical BCM acceptance/full-system completion. Historical C0765-29/raw19 is the original source/fake example, NOT a new vehicle measurement or decoded current/history meaning. Before any future BCM read, owner-present separate scoped readiness/authorization is required; static launcher/provider review opens no device. No repeat R35/EBCM scan or parking-brake procedure. AWD/identity/interpretedlive-data/status definitions unresolved; AFL remains separately unqualified.
+
+Latest GDT saved EBCM GUI/admission findings reviewed without transferred acceptance or duplicate transport. Vgate4C9correction6a242b6 incorporated: all defined fields fit4bytes; previous byte4/missinglength blocker superseded. Temperature stays provisional; no broadcast decoder/request promotion. Vgate owns definition acquisition.
+
+
+Historical source checkpoint follows; pending Windows wording below is superseded by the result above.
+
 ## December 10, 2026 — collected EBCM evidence offline recovery COMPLETE
 
 Part5/PR33 adds tools/recover_ebcm_evidence.py: bounded offline corrected0286 EBCM collector ZIP → existing SavedEvidence .module.txt. Explicit archive SHA/nonce, reviewed source/provider/consent/receipt chronology, child-parent-stage equality, exact one TX/native RX metadata/terminal/cleanup/exit guards; fail closed on failed session, inconsistency, dirty/truncation and ambiguous/oversized/non-flat ZIP. No extraction, driver, transport, reset or DTC decoder. Output is recorded historical evidence, not authentication or new physical acceptance.

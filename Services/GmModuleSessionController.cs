@@ -45,7 +45,7 @@ namespace J2534Diag
         }
         internal GmWorkerRequest Begin(string module,bool consent,bool single,bool closed,bool engineOff)
         {
-            if(!_fixture && GmModuleQualification.Enabled && !GmModuleQualification.Allows(module))throw new InvalidDataException("Qualification permits EBCM only.");
+            if(!_fixture && GmModuleQualification.Enabled && !GmModuleQualification.Allows(module))throw new InvalidDataException("Qualification permits "+GmModuleQualification.Module+" only.");
             if(module!="EBCM" && module!="BCM" && module!="AFL")throw new InvalidDataException("Module is outside this UI release scope.");
             if(!consent || !single || !closed || !engineOff)throw new InvalidDataException("All scoped session confirmations are required.");
             if(!CanStart)throw new InvalidOperationException("Fresh review/release required, or recovery block is present.");

@@ -1,5 +1,7 @@
-"""Package exact Windows-tested standalone EBCM qualification outputs, no build."""
+"""Package exact Windows-tested standalone module qualification outputs, no build."""
 import hashlib,json,pathlib,shutil,sys,zipfile
+module=sys.argv[3] if len(sys.argv)>3 else "EBCM"
+if module not in ("EBCM","BCM"): raise ValueError("No reviewed qualification package profile")
 source=pathlib.Path(sys.argv[1]);dest=pathlib.Path(sys.argv[2]);dest.mkdir(parents=True,exist_ok=False)
 files=['J2534Diag.exe','J2534Diag.exe.config','J2534-Sharp.dll','Newtonsoft.Json.dll']
 manifest={}
@@ -40,6 +42,12 @@ Stop requests cancellation. If the worker cannot finish, termination does not pr
 
 Session evidence: %LOCALAPPDATA%\\J2534Diag\\ModuleWorkers\\Registered. After the worker ends, export the visible review when available. Run powershell -NoProfile -ExecutionPolicy Bypass -File .\\Collect-Evidence.ps1 and provide the resulting ZIP with the observed result. The collector reads evidence only, excludes the locked lease file, and does not clear any block. A plan VIN is owner-attested, not authenticated ECU identification.
 ''')
+if module=="BCM":
+    p=dest/'Collect-Evidence.ps1';p.write_text(p.read_text().replace('EBCM-Evidence-','BCM-Evidence-'))
+    p=dest/'READ-ME.txt';text=p.read_text().replace('EBCM/ABS','BCM/body').replace('EBCM','BCM').replace('READFIX candidate','candidate').replace('R35 stays unchanged.','R35 and accepted EBCM READFIX stay unchanged.')
+    text=text.replace('Corrects partial-timeout batch handling and retains full native metadata. Prior failed attempt remains preserved.','Uses the existing partial-timeout handling and full native metadata. Prior EBCM evidence remains preserved; this is a separate BCM-only candidate.')
+    text=text.replace('0000024303A9811200000000','0000024103A9811200000000').replace('expected source543','expected source541')
+    p.write_text(text)
 archive=dest.with_suffix('.zip')
 with zipfile.ZipFile(archive,'x',zipfile.ZIP_DEFLATED) as z:
     for p in sorted(dest.iterdir()):z.write(p,p.name)

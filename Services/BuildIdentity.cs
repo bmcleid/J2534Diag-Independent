@@ -7,7 +7,9 @@ namespace J2534Diag
 {
     public static class BuildIdentity
     {
-#if GM_EBCM_QUALIFICATION
+#if GM_BCM_QUALIFICATION
+        public const string Release = "R37-BCM-qualification";
+#elif GM_EBCM_QUALIFICATION
         public const string Release = "R36-EBCM-qualification-readfix";
 #else
         public const string Release = "R36-development";

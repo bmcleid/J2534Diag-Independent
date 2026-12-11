@@ -17,12 +17,14 @@ static class SessionUiChecks
     static async Task Wait(Func<bool> ready){var watch=Stopwatch.StartNew();while(!ready()){if(watch.ElapsedMilliseconds>10000)throw new TimeoutException("UI transition timeout");await Task.Delay(10);}}
     static int Qualification(string dll,string root,bool remaining=false,bool injectFailure=false)
     {
+        string module=GmModuleQualification.Module;
+        string[] raw=module=="BCM"?new[]{"000005418147652919000000","0000054181000000FF000000"}:new[]{"0000054381B90200D3","0000054381000000F3"};
         int result=1;Environment.SetEnvironmentVariable("GM_MODULE_NATIVE_LOG",Path.Combine(root,"native.txt"));
         Environment.SetEnvironmentVariable("GM_MODULE_CASE","timeoutdata");
         if(!remaining) {
         using(var defaults=new GmModuleReviewForm()) {
             Check(GmModuleQualification.Enabled && !GmModuleReadSession.PhysicalQualified,"candidate has separate qualification scope, no physical acceptance claim");
-            Check(Field<ComboBox>(defaults,"_module").Items.Cast<string>().SequenceEqual(new[]{"EBCM"}) && !Field<Button>(defaults,"_start").Enabled,"standalone candidate exposes only EBCM and starts unarmed");
+            Check(Field<ComboBox>(defaults,"_module").Items.Cast<string>().SequenceEqual(new[]{module}) && !Field<Button>(defaults,"_start").Enabled,"standalone candidate exposes only selected module and starts unarmed");
         }
         var controller=new GmModuleSessionController(()=>GmModuleProvider.Fixture(dll,GmModuleWorker.FixtureSha256),root,true);
         using(var form=new GmModuleReviewForm(controller,()=>new GmModuleWorkerSupervisor(typeof(BuildIdentity).Assembly.Location,"--gm-module-worker",root,5000,200))) {
@@ -31,12 +33,14 @@ static class SessionUiChecks
                     if(injectFailure){File.WriteAllText(Path.Combine(root,"negative-ui-phase-injected.txt"),"expected qualification harness guard probe");throw new InvalidOperationException("EXPECTED injected UI phase failure");}
                     Field<Button>(form,"_review").PerformClick();Check(!File.Exists(Path.Combine(root,"native.txt")),"candidate static review invokes no native export");
                     Confirm(form);Field<Button>(form,"_start").PerformClick();await Wait(()=>form.WorkerActive);await Wait(()=>!form.WorkerActive);
-                    var plan=controller.PlanPath;Check(File.Exists(plan+".outcome.json") && Field<TextBox>(form,"_detail").Text.Contains("0000054381B90200D3"),"qualification-compiled product worker returns saved exact EBCM evidence");
+                    var plan=controller.PlanPath;Check(File.Exists(plan+".outcome.json") && Field<TextBox>(form,"_detail").Text.Contains(raw[0]),"qualification-compiled product worker returns saved exact selected-module evidence");
                     var stored=Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(plan+".outcome.json"));
                     var reply=stored["Reply"];
                     Check((string)stored["Outcome"]=="SourceFormatComplete" && (bool)stored["ChildExited"] && !(bool)stored["Quarantined"] && (string)reply["Cleanup"]=="Succeeded","partial-timeout result correlates with clean worker disposition");
-                    Check(reply["RawFrames"].Select(x=>(string)x).SequenceEqual(new[]{"0000054381B90200D3","0000054381000000F3"}),"packaged path retains both original-format response payloads");
+                    Check(reply["RawFrames"].Select(x=>(string)x).SequenceEqual(raw),"packaged path retains both original-format response payloads");
                     Check(reply["Trace"].Any(x=>((string)x).Contains("NativeRead status=9 count=2 timeout=100")) && reply["Trace"].Count(x=>((string)x).StartsWith("NativeRX slot="))==2,"packaged partial-timeout path retains all slot metadata");
+                    string requestHex=BitConverter.ToString(GmModuleRoute.Named(module).RequestFrame()).Replace("-","");
+                    Check(reply["Trace"].Where(x=>((string)x).StartsWith("NativeWrite ")).Select(x=>(string)x).SequenceEqual(new[]{"NativeWrite status=0 count=1 frame="+requestHex}),"selected module exact request reaches sole native write");
                     Check(!File.Exists(Path.Combine(root,"provider.lease.dirty")),"validated fake completion clears only its own cleanup marker");
                     form.ExportReviewTo(Path.Combine(root,"qualification-review.txt"));
                     Check(File.ReadAllText(Path.Combine(root,"qualification-review.txt")).Contains("NativeRX slot=1 status=9 protocol=5 flags=0 tx=0"),"export preserves partial-batch metadata");
@@ -56,11 +60,11 @@ static class SessionUiChecks
                 var observed=Stopwatch.StartNew();string title="";
                 while(observed.ElapsedMilliseconds<5000) {
                     product.Refresh();if(product.HasExited)break;title=product.MainWindowTitle;
-                    if(product.MainWindowHandle!=IntPtr.Zero && title.StartsWith("EBCM qualification"))break;
+                    if(product.MainWindowHandle!=IntPtr.Zero && title.StartsWith(module+" qualification"))break;
                     System.Threading.Thread.Sleep(20);
                 }
                 File.WriteAllText(Path.Combine(root,"startup-observation.txt"),"Product="+typeof(BuildIdentity).Assembly.Location+"\r\nTitle="+title+"\r\nElapsedMs="+observed.ElapsedMilliseconds);
-                Check(title.StartsWith("EBCM qualification"),"actual no-argument executable opens standalone qualification UI");
+                Check(title.StartsWith(module+" qualification"),"actual no-argument executable opens standalone qualification UI");
                 product.CloseMainWindow();Check(product.WaitForExit(5000) && product.ExitCode==0,"standalone offline startup/Close needs no provider/device");
                 result=0;
             } finally {if(!product.HasExited){product.CloseMainWindow();if(!product.WaitForExit(2000)){product.Kill();product.WaitForExit(2000);}}}

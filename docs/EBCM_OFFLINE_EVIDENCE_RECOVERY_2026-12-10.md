@@ -1,3 +1,7 @@
+## December 11 correction — 4C9 field length
+
+The earlier length-conformance concern below is superseded: Vgate source review 6a242b6, docs/VGATE_4C9_FOUR_BYTE_DECISION_2026-12-11.md, confirms the reserved16-bit field starts at byte2 and ends at byte3. All defined fields fit four bytes. No missing-byte4/revision blocker remains. Temperature stays provisional because independent SRX physical qualification remains absent. No decoder/request change is implied.
+
 # Collected EBCM evidence recovery — December 10, 2026
 
 The corrected EBCM request/response gate and exact artifact preservation are

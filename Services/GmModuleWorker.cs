@@ -12,15 +12,25 @@ namespace J2534Diag
 {
     internal static class GmModuleQualification
     {
+#if GM_EBCM_QUALIFICATION && GM_BCM_QUALIFICATION
+#error Qualification builds must select exactly one module.
+#endif
+        internal static string Module {get {
+#if GM_BCM_QUALIFICATION
+            return "BCM";
+#else
+            return "EBCM";
+#endif
+        }}
         internal static bool Enabled {get {
-#if GM_EBCM_QUALIFICATION
+#if GM_EBCM_QUALIFICATION || GM_BCM_QUALIFICATION
             return true;
 #else
             return false;
 #endif
         }}
-        internal static bool Allows(string module) {return Enabled && module=="EBCM";}
-        internal static string AttemptPath(string root) {return Path.Combine(root,"EBCM-qualification-"+BuildIdentity.SourceCommit+".attempt-used");}
+        internal static bool Allows(string module) {return Enabled && module==Module;}
+        internal static string AttemptPath(string root) {return Path.Combine(root,Module+"-qualification-"+BuildIdentity.SourceCommit+".attempt-used");}
         internal static void ConsumeAttempt(string root)
         {
             if(!Enabled)throw new InvalidOperationException("No qualification build scope.");

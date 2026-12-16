@@ -1,3 +1,7 @@
+## December 16, 2026 — Innova observation retired from decision-making
+
+The owner has retired the Innova TFP4/TFP5 HIGH/HIGH-in-PARK display as a diagnostic input, development requirement, acceptance criterion and reason for further testing. Retain the original observation below as historical only. Do not request Innova replication or HIGH/HIGH reconciliation. The owner's working conclusion is an erroneous scanner reading; an independent scanner/decoder defect has not been proved. Separate historical DTCs and verified diagnostic definitions retain their own evidence status. This instruction supersedes any active wording below that treats HIGH/HIGH as determining evidence.
+
 ## December 11, 2026 — R37 BCM-only candidate OFFLINE QUALIFIED and preserved
 
 Part5/PR33 runtime/source2b059ee28d2d494bc2b9c91082ae0fd32c8eec44. Mutually exclusive GM_BCM_QUALIFICATION selects BCM only in parent/child/UI; default physical release remains false and combined EBCM+BCM symbols fail compilation. Source-observed241/541/A9mask12 unchanged, one request0000024103A9811200000000, own source-versioned durable attempt receipt, existing provider/consent/worker/transport/cleanup reused. No new native transport/decoder or guessed identifier. R35 and accepted EBCM package bytes unchanged.

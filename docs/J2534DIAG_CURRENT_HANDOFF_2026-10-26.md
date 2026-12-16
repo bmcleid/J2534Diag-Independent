@@ -1,3 +1,7 @@
+## December 16, 2026 — Innova observation retired from decision-making
+
+The owner has retired the Innova TFP4/TFP5 HIGH/HIGH-in-PARK display as a diagnostic input, development requirement, acceptance criterion and reason for further testing. Retain the original observation below as historical only. Do not request Innova replication or HIGH/HIGH reconciliation. The owner's working conclusion is an erroneous scanner reading; an independent scanner/decoder defect has not been proved. Separate historical DTCs and verified diagnostic definitions retain their own evidence status. This instruction supersedes any active wording below that treats HIGH/HIGH as determining evidence.
+
 # J2534Diag independent — CURRENT continuity handoff, October 26, 2026
 
 **Read this FIRST on the next J2534Diag chat / Part 2 continuation.** This is a GitHub source/evidence handoff, not a verbatim transcript or a channel to auto-sync ChatGPT chats. Owner: `bmcleid/J2534Diag-Independent`, active draft branch `feature/native-stdcall-simulator-gate`, [PR #27](https://github.com/bmcleid/J2534Diag-Independent/pull/27), stacked after PR #26 (native lifecycle), #25 (read-count boundary), #24 (synthetic partial-overflow preservation), #23 (memory/disk first-read parity), #22 (startup timings), #21 and earlier. **Do not merge or build simply to update documentation.**

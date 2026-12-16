@@ -1,0 +1,9 @@
+# J2534Diag HIGH/HIGH runtime audit — December 16, 2026
+
+Owner asked whether apps contain HIGH/HIGH material needing removal. Read both accepted master4815301045b915633442a9737057e8bb2fc04212 and PR33 head8fbe6867fcc6c9cd0c0b9e5572c0343aef43843b through authenticated GitHub file/tree APIs. Both recursive trees complete. Audited192unique text blobs including78C#/RESX source/resource blobs plus runtime scripts, project handoffs and documentation. All file responses matched listed Git blob SHAs; zero retrieval errors. Case-insensitive search covered HIGH/HIGH variants, Innova, TFP4/5, pressure-switch and Park/HIGH wording. Tests, archived evidence and preserved binary ZIP trees were excluded; this is a source/resource audit, not a new executable execution or a scan of other applications.
+
+CONFIRMED no matching app code, resource text, diagnostic logic, prompts, charts or runtime reports. No HIGH/HIGH feature or criterion exists in the acceptedR35 source or current EBCM/BCM candidate source requiring removal. TFP4/5 live readings are not implemented here. Historical DTCs are separate and remain retained.
+
+Matches were in AGENTS.md and three historical handoffs: docs/J2534DIAG_CURRENT_HANDOFF_2026-10-26.md, docs/NATIVE_GUI_PREVIEW_HANDOFF_2026-10-26.md and docs/PART2_ANALYZE_J2534DIAG_HANDOFF_2026-10-16.md. Correct active developer wording and prepend a controlling historical-only notice to those handoffs on master and the owning PR33 branch. Preserve original history; no source/runtime/package/accepted result is changed. No rebuild, accepted-suite replay, vehicle read, PR merge or sibling app edit. No claim that scanner error is independently proven.
+
+The shell clone route failed certificate validation; authenticated connector reads supplied the pinned source audit instead. No certificate verification was bypassed. This does not establish an audit of OneApp/Vgate/GDT; their owners must inspect their own shipped source and UI.

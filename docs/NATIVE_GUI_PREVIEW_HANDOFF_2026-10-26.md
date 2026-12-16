@@ -1,3 +1,7 @@
+## December 16, 2026 — Innova observation retired from decision-making
+
+The owner has retired the Innova TFP4/TFP5 HIGH/HIGH-in-PARK display as a diagnostic input, development requirement, acceptance criterion and reason for further testing. Retain the original observation below as historical only. Do not request Innova replication or HIGH/HIGH reconciliation. The owner's working conclusion is an erroneous scanner reading; an independent scanner/decoder defect has not been proved. Separate historical DTCs and verified diagnostic definitions retain their own evidence status. This instruction supersedes any active wording below that treats HIGH/HIGH as determining evidence.
+
 # Part 4 — Analyze J2534Diag: current continuation handoff
 
 Updated December 3, 2026 Eastern. This checkpoint governs continuation; older entries below are cumulative history, including superseded partial findings.
